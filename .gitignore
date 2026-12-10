@@ -1,0 +1,6 @@
+# Local raw database, full scraped text, and API call logs (kept out of public GitHub release)
+raw/
+__pycache__/
+*.pyc
+.env
+.DS_Store

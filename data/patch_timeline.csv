@@ -1,0 +1,7 @@
+event_id,date_utc,version_ps5,version_xbox,title_update_id,event_type,summary_notes
+launch_preload_1,2026-11-13,01.002.000,1.0.2.0,,pre_launch_patch,Early pre-load stability update (~1-2 GB)
+launch_preload_2,2026-11-16,01.002.001,1.0.2.1,,day_one_patch,Pre-launch day-one stability hotfix (~600 MB PS5 / 1.6 GB Xbox)
+official_launch,2026-11-19,01.002.001,1.0.2.1,,game_launch,Official worldwide release of Grand Theft Auto VI on PS5 and Xbox Series X|S
+patch_1_003_000,2026-11-30,01.003.000,1.0.3.0,,major_patch,First major post-launch Title Update with 117 fixes (story progression blockers; Chapter 3 character-switching bugs; weather and LOD fixes)
+patch_1_003_001,2026-12-08,01.003.001,1.0.3.1,930.087.001,exploit_and_bug_patch,Patched prominent money exploit; fixed phone-clipping out-of-bounds bug; fixed Joey's Mod Shop trap; fixed character invisibility/merging and incorrect wanted-level triggers; improved autosave reliability
+dataset_collection,2026-12-10,01.003.001,1.0.3.1,930.087.001,snapshot,Primary cross-platform data collection snapshot (~21 days post-launch; ~48 hours after Patch 1.003.001)

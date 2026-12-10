@@ -1,0 +1,514 @@
+{
+  "rubric_version": "gta6_abcs_v1",
+  "models": {
+    "gemini": "gemini-decision-1",
+    "openai": "gpt-6-luna",
+    "typesafe": "jev-latest"
+  },
+  "artifacts": {
+    "n_panel_ge2": 1317,
+    "n_tri_model": 1317,
+    "dimensions": {
+      "is_informal_learning": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "P: Participation",
+          "T: Teaching",
+          "Q: Question Driven"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.4951,
+        "mean_pairwise_r": 0.7348,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.6017,
+          "gemini_vs_typesafe": 0.7191,
+          "openai_vs_typesafe": 0.8836
+        },
+        "provider_means": {
+          "gemini": 0.426,
+          "openai": 0.7834,
+          "typesafe": 0.7144
+        }
+      },
+      "glitch_domain": {
+        "kind": "choice",
+        "abcs_chapters": [
+          "K: Knowledge",
+          "P: Participation"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.8876,
+        "mean_pairwise_exact": 0.916,
+        "exact_agree_3": 0.8778,
+        "pairwise_exact": {
+          "gemini_vs_openai": 0.9066,
+          "gemini_vs_typesafe": 0.9058,
+          "openai_vs_typesafe": 0.9355
+        }
+      },
+      "artifact_role": {
+        "kind": "choice",
+        "abcs_chapters": [
+          "T: Teaching",
+          "W: Worked Examples",
+          "Q: Question Driven",
+          "U: Undoing"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.7624,
+        "mean_pairwise_exact": 0.8461,
+        "exact_agree_3": 0.7745,
+        "pairwise_exact": {
+          "gemini_vs_openai": 0.8717,
+          "gemini_vs_typesafe": 0.8064,
+          "openai_vs_typesafe": 0.8603
+        }
+      },
+      "worked_example_quality": {
+        "kind": "score",
+        "abcs_chapters": [
+          "W: Worked Examples",
+          "O: Observation"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.85,
+        "mean_pairwise_r": 0.9039,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8661,
+          "gemini_vs_typesafe": 0.9423,
+          "openai_vs_typesafe": 0.9032
+        },
+        "provider_means": {
+          "gemini": 0.8924,
+          "openai": 0.7336,
+          "typesafe": 1.0121
+        }
+      },
+      "procedural_complexity": {
+        "kind": "score",
+        "abcs_chapters": [
+          "D: Deliberate Practice",
+          "H: Hands On"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.8337,
+        "mean_pairwise_r": 0.8611,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8219,
+          "gemini_vs_typesafe": 0.8232,
+          "openai_vs_typesafe": 0.9383
+        },
+        "provider_means": {
+          "gemini": 1.3834,
+          "openai": 1.1808,
+          "typesafe": 1.41
+        }
+      },
+      "causal_mechanism_depth": {
+        "kind": "score",
+        "abcs_chapters": [
+          "S: Self-Explanation",
+          "E: Elaboration",
+          "K: Knowledge (Efficiency vs. Innovation)"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.7598,
+        "mean_pairwise_r": 0.832,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.7978,
+          "gemini_vs_typesafe": 0.8886,
+          "openai_vs_typesafe": 0.8097
+        },
+        "provider_means": {
+          "gemini": 0.4226,
+          "openai": 0.1893,
+          "typesafe": 0.3667
+        }
+      },
+      "contrasting_cases": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "C: Contrasting Cases"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.6121,
+        "mean_pairwise_r": 0.7697,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.7662,
+          "gemini_vs_typesafe": 0.732,
+          "openai_vs_typesafe": 0.811
+        },
+        "provider_means": {
+          "gemini": 0.1714,
+          "openai": 0.3065,
+          "typesafe": 0.4145
+        }
+      },
+      "just_in_time_scaffolding": {
+        "kind": "score",
+        "abcs_chapters": [
+          "J: Just-in-Time Telling",
+          "F: Feedback"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.9005,
+        "mean_pairwise_r": 0.9244,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8962,
+          "gemini_vs_typesafe": 0.9458,
+          "openai_vs_typesafe": 0.9312
+        },
+        "provider_means": {
+          "gemini": 0.9939,
+          "openai": 0.9065,
+          "typesafe": 1.0429
+        }
+      },
+      "undoing_misconceptions": {
+        "kind": "score",
+        "abcs_chapters": [
+          "U: Undoing"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.8249,
+        "mean_pairwise_r": 0.8434,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8303,
+          "gemini_vs_typesafe": 0.8748,
+          "openai_vs_typesafe": 0.825
+        },
+        "provider_means": {
+          "gemini": 0.4748,
+          "openai": 0.4337,
+          "typesafe": 0.4844
+        }
+      },
+      "analogy_or_prior_knowledge": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "A: Analogy",
+          "E: Elaboration"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.78,
+        "mean_pairwise_r": 0.8715,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.9091,
+          "gemini_vs_typesafe": 0.851,
+          "openai_vs_typesafe": 0.8544
+        },
+        "provider_means": {
+          "gemini": 0.1216,
+          "openai": 0.1229,
+          "typesafe": 0.2532
+        }
+      },
+      "spatial_visual_structuring": {
+        "kind": "score",
+        "abcs_chapters": [
+          "V: Visualization"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.8711,
+        "mean_pairwise_r": 0.9217,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.9213,
+          "gemini_vs_typesafe": 0.9211,
+          "openai_vs_typesafe": 0.9227
+        },
+        "provider_means": {
+          "gemini": 0.8377,
+          "openai": 1.0483,
+          "typesafe": 0.9684
+        }
+      },
+      "extrinsic_hype_vs_mastery": {
+        "kind": "score",
+        "abcs_chapters": [
+          "R: Reward",
+          "X: eXcitement"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.8818,
+        "mean_pairwise_r": 0.9184,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8884,
+          "gemini_vs_typesafe": 0.9277,
+          "openai_vs_typesafe": 0.9392
+        },
+        "provider_means": {
+          "gemini": 1.3234,
+          "openai": 1.3606,
+          "typesafe": 1.3216
+        }
+      },
+      "community_norms_epistemic": {
+        "kind": "score",
+        "abcs_chapters": [
+          "N: Norms",
+          "P: Participation",
+          "B: Belonging"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.5841,
+        "mean_pairwise_r": 0.7813,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.7266,
+          "gemini_vs_typesafe": 0.8858,
+          "openai_vs_typesafe": 0.7316
+        },
+        "provider_means": {
+          "gemini": 0.4084,
+          "openai": 0.1178,
+          "typesafe": 0.4218
+        }
+      },
+      "adaptive_transfer_prompt": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "G: Generation",
+          "K: Knowledge (Innovation)"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.8461,
+        "mean_pairwise_r": 0.8754,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8371,
+          "gemini_vs_typesafe": 0.8987,
+          "openai_vs_typesafe": 0.8904
+        },
+        "provider_means": {
+          "gemini": 0.2778,
+          "openai": 0.2649,
+          "typesafe": 0.2962
+        }
+      },
+      "self_efficacy_framing": {
+        "kind": "score",
+        "abcs_chapters": [
+          "Y: Yes I Can"
+        ],
+        "n_panel": 1317,
+        "n_tri_model": 1317,
+        "krippendorff_alpha": 0.8394,
+        "mean_pairwise_r": 0.8725,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8352,
+          "gemini_vs_typesafe": 0.8922,
+          "openai_vs_typesafe": 0.8901
+        },
+        "provider_means": {
+          "gemini": 0.4097,
+          "openai": 0.4704,
+          "typesafe": 0.4292
+        }
+      }
+    }
+  },
+  "comments": {
+    "n_panel_ge2": 4252,
+    "n_tri_model": 4252,
+    "dimensions": {
+      "learner_response_type": {
+        "kind": "choice",
+        "abcs_chapters": [
+          "F: Feedback",
+          "T: Teaching",
+          "Q: Question Driven",
+          "S: Self-Explanation",
+          "U: Undoing",
+          "L: Listening & Sharing"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.7114,
+        "mean_pairwise_exact": 0.7618,
+        "exact_agree_3": 0.6616,
+        "pairwise_exact": {
+          "gemini_vs_openai": 0.758,
+          "gemini_vs_typesafe": 0.766,
+          "openai_vs_typesafe": 0.7613
+        }
+      },
+      "provides_corrective_feedback": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "F: Feedback",
+          "T: Teaching",
+          "J: Just-in-Time Telling"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.705,
+        "mean_pairwise_r": 0.8167,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.7484,
+          "gemini_vs_typesafe": 0.8602,
+          "openai_vs_typesafe": 0.8414
+        },
+        "provider_means": {
+          "gemini": 0.1782,
+          "openai": 0.3563,
+          "typesafe": 0.2948
+        }
+      },
+      "reports_empirical_test": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "H: Hands On",
+          "F: Feedback"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.8962,
+        "mean_pairwise_r": 0.9021,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8864,
+          "gemini_vs_typesafe": 0.9016,
+          "openai_vs_typesafe": 0.9183
+        },
+        "provider_means": {
+          "gemini": 0.3237,
+          "openai": 0.311,
+          "typesafe": 0.3365
+        }
+      },
+      "mentions_patch_or_version": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "K: Knowledge",
+          "N: Norms"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.8524,
+        "mean_pairwise_r": 0.8749,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8935,
+          "gemini_vs_typesafe": 0.9072,
+          "openai_vs_typesafe": 0.8241
+        },
+        "provider_means": {
+          "gemini": 0.1394,
+          "openai": 0.1112,
+          "typesafe": 0.1951
+        }
+      },
+      "challenges_or_debunks_claim": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "U: Undoing",
+          "C: Contrasting Cases"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.7566,
+        "mean_pairwise_r": 0.8194,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8039,
+          "gemini_vs_typesafe": 0.8182,
+          "openai_vs_typesafe": 0.8362
+        },
+        "provider_means": {
+          "gemini": 0.2013,
+          "openai": 0.2758,
+          "typesafe": 0.3404
+        }
+      },
+      "shows_self_explanation_or_mechanism": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "S: Self-Explanation",
+          "E: Elaboration"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.5202,
+        "mean_pairwise_r": 0.7093,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.7411,
+          "gemini_vs_typesafe": 0.7398,
+          "openai_vs_typesafe": 0.6469
+        },
+        "provider_means": {
+          "gemini": 0.0316,
+          "openai": 0.0216,
+          "typesafe": 0.0997
+        }
+      },
+      "shows_transfer_or_innovation": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "K: Knowledge (Innovation)",
+          "G: Generation"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.7419,
+        "mean_pairwise_r": 0.803,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.8344,
+          "gemini_vs_typesafe": 0.822,
+          "openai_vs_typesafe": 0.7527
+        },
+        "provider_means": {
+          "gemini": 0.1119,
+          "openai": 0.0972,
+          "typesafe": 0.1786
+        }
+      },
+      "self_efficacy_valence": {
+        "kind": "choice",
+        "abcs_chapters": [
+          "Y: Yes I Can"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.7132,
+        "mean_pairwise_exact": 0.834,
+        "exact_agree_3": 0.7561,
+        "pairwise_exact": {
+          "gemini_vs_openai": 0.8384,
+          "gemini_vs_typesafe": 0.8257,
+          "openai_vs_typesafe": 0.838
+        }
+      },
+      "collaborative_norm_signal": {
+        "kind": "binary",
+        "abcs_chapters": [
+          "L: Listening and Sharing",
+          "N: Norms",
+          "B: Belonging"
+        ],
+        "n_panel": 4252,
+        "n_tri_model": 4252,
+        "krippendorff_alpha": 0.7232,
+        "mean_pairwise_r": 0.7551,
+        "pairwise_r": {
+          "gemini_vs_openai": 0.7283,
+          "gemini_vs_typesafe": 0.7414,
+          "openai_vs_typesafe": 0.7955
+        },
+        "provider_means": {
+          "gemini": 0.1437,
+          "openai": 0.1322,
+          "typesafe": 0.183
+        }
+      }
+    }
+  }
+}

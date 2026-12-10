@@ -1,0 +1,2078 @@
+{
+  "corpus_counts": {
+    "artifacts_collected": 1489,
+    "artifacts_coded": 1317,
+    "artifacts_in_study": 922,
+    "artifacts_primary_unique_in_study": 902,
+    "artifacts_with_iso_date_in_study": 922,
+    "script_clone_clusters_found": 16,
+    "artifacts_by_platform_collected": {
+      "reddit": 378,
+      "tiktok": 440,
+      "x": 129,
+      "youtube": 542
+    },
+    "artifacts_by_platform_study": {
+      "reddit": 196,
+      "tiktok": 243,
+      "x": 52,
+      "youtube": 431
+    },
+    "artifacts_by_domain_study": {
+      "vehicle_registration_mechanics": 143,
+      "other_game_mechanic": 253,
+      "combat_movement_oob": 116,
+      "money_duplication": 266,
+      "unregisterable_vehicles": 144
+    },
+    "artifacts_by_role_study": {
+      "meta_discussion_or_other": 59,
+      "procedural_tutorial": 674,
+      "discovery_or_showcase": 96,
+      "troubleshooting_inquiry": 77,
+      "debunk_or_warning": 16
+    },
+    "artifacts_by_patch_era_study": {
+      "pre_launch": 22,
+      "launch_1_002": 374,
+      "patch_1_003_000": 253,
+      "patch_1_003_001": 273
+    },
+    "comments_in_release": 15956,
+    "comments_by_platform": {
+      "reddit": 2101,
+      "tiktok": 3945,
+      "x": 547,
+      "youtube": 9363
+    },
+    "comments_by_stream": {
+      "thread": 2101,
+      "top": 9084,
+      "reply": 2642,
+      "replies": 547,
+      "newest": 1582
+    },
+    "comments_by_depth": {
+      "reddit_d0": 1189,
+      "reddit_d1": 693,
+      "reddit_d2": 219,
+      "tiktok_d0": 2536,
+      "tiktok_d1": 1409,
+      "x_d1": 547,
+      "youtube_d0": 8130,
+      "youtube_d1": 1233
+    },
+    "linked_parent_child_edges": 3427,
+    "op_replies_in_release": 532,
+    "unique_artifacts_with_comments": 618,
+    "comments_tri_model_panel": 4052
+  },
+  "platform_abcs_profiles": {
+    "is_informal_learning": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.8394,
+        "sd": 0.0903,
+        "median": 0.8407
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.8219,
+        "sd": 0.108,
+        "median": 0.8315
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.7639,
+        "sd": 0.0752,
+        "median": 0.7639
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.7153,
+        "sd": 0.0785,
+        "median": 0.695
+      }
+    },
+    "worked_example_quality": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.492,
+        "sd": 0.4997,
+        "median": 1.4905
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.6003,
+        "sd": 0.6518,
+        "median": 0.3116
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 1.3268,
+        "sd": 0.4109,
+        "median": 1.3375
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.4071,
+        "sd": 0.4256,
+        "median": 0.1324
+      }
+    },
+    "procedural_complexity": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.7693,
+        "sd": 0.8078,
+        "median": 1.8823
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 1.0518,
+        "sd": 0.7695,
+        "median": 0.8883
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 2.0637,
+        "sd": 0.628,
+        "median": 2.1347
+      },
+      "x": {
+        "n": 52,
+        "mean": 1.1654,
+        "sd": 0.3791,
+        "median": 1.1152
+      }
+    },
+    "causal_mechanism_depth": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.5348,
+        "sd": 0.4554,
+        "median": 0.3876
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.2763,
+        "sd": 0.3839,
+        "median": 0.152
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.2724,
+        "sd": 0.2396,
+        "median": 0.1709
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.1315,
+        "sd": 0.1361,
+        "median": 0.0991
+      }
+    },
+    "contrasting_cases": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.5444,
+        "sd": 0.2883,
+        "median": 0.6077
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.2064,
+        "sd": 0.2143,
+        "median": 0.1172
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.223,
+        "sd": 0.2179,
+        "median": 0.1385
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.1184,
+        "sd": 0.1807,
+        "median": 0.0418
+      }
+    },
+    "just_in_time_scaffolding": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.7695,
+        "sd": 0.7173,
+        "median": 1.9548
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.7269,
+        "sd": 0.7967,
+        "median": 0.2849
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 1.2245,
+        "sd": 0.7373,
+        "median": 1.2718
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.2899,
+        "sd": 0.3434,
+        "median": 0.1363
+      }
+    },
+    "undoing_misconceptions": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.7644,
+        "sd": 0.3739,
+        "median": 0.7575
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.3849,
+        "sd": 0.3752,
+        "median": 0.2238
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.427,
+        "sd": 0.3508,
+        "median": 0.3038
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.2169,
+        "sd": 0.2624,
+        "median": 0.1363
+      }
+    },
+    "analogy_or_prior_knowledge": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.2796,
+        "sd": 0.3131,
+        "median": 0.121
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.0851,
+        "sd": 0.1522,
+        "median": 0.0349
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.0763,
+        "sd": 0.1095,
+        "median": 0.0438
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.0372,
+        "sd": 0.0406,
+        "median": 0.0282
+      }
+    },
+    "spatial_visual_structuring": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.362,
+        "sd": 0.2777,
+        "median": 1.383
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.8635,
+        "sd": 0.494,
+        "median": 0.8059
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 1.2044,
+        "sd": 0.3163,
+        "median": 1.1468
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.6693,
+        "sd": 0.5393,
+        "median": 0.4321
+      }
+    },
+    "extrinsic_hype_vs_mastery": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.7385,
+        "sd": 0.7996,
+        "median": 1.8401
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.5572,
+        "sd": 0.6746,
+        "median": 0.214
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 1.856,
+        "sd": 0.7437,
+        "median": 1.9744
+      },
+      "x": {
+        "n": 52,
+        "mean": 1.5715,
+        "sd": 0.9014,
+        "median": 1.6889
+      }
+    },
+    "community_norms_epistemic": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.41,
+        "sd": 0.3635,
+        "median": 0.2622
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.3561,
+        "sd": 0.3726,
+        "median": 0.1946
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.3531,
+        "sd": 0.3077,
+        "median": 0.2397
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.2718,
+        "sd": 0.2834,
+        "median": 0.1167
+      }
+    },
+    "adaptive_transfer_prompt": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.4849,
+        "sd": 0.2617,
+        "median": 0.5061
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.2016,
+        "sd": 0.2147,
+        "median": 0.111
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.3463,
+        "sd": 0.2476,
+        "median": 0.2846
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.1061,
+        "sd": 0.0606,
+        "median": 0.0876
+      }
+    },
+    "self_efficacy_framing": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.7688,
+        "sd": 0.3444,
+        "median": 0.7807
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.2884,
+        "sd": 0.3253,
+        "median": 0.1476
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.5393,
+        "sd": 0.4129,
+        "median": 0.423
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.1245,
+        "sd": 0.1279,
+        "median": 0.0863
+      }
+    }
+  },
+  "platform_kruskal_wallis": {
+    "is_informal_learning": {
+      "H": 143.392,
+      "df": 3,
+      "p": 7.016e-31
+    },
+    "worked_example_quality": {
+      "H": 288.155,
+      "df": 3,
+      "p": 3.641e-62
+    },
+    "procedural_complexity": {
+      "H": 184.171,
+      "df": 3,
+      "p": 1.108e-39
+    },
+    "causal_mechanism_depth": {
+      "H": 182.6,
+      "df": 3,
+      "p": 2.421e-39
+    },
+    "contrasting_cases": {
+      "H": 300.158,
+      "df": 3,
+      "p": 9.198e-65
+    },
+    "just_in_time_scaffolding": {
+      "H": 282.9,
+      "df": 3,
+      "p": 4.991e-61
+    },
+    "undoing_misconceptions": {
+      "H": 233.946,
+      "df": 3,
+      "p": 1.939e-50
+    },
+    "analogy_or_prior_knowledge": {
+      "H": 257.575,
+      "df": 3,
+      "p": 1.504e-55
+    },
+    "spatial_visual_structuring": {
+      "H": 197.446,
+      "df": 3,
+      "p": 1.503e-42
+    },
+    "extrinsic_hype_vs_mastery": {
+      "H": 270.389,
+      "df": 3,
+      "p": 2.543e-58
+    },
+    "community_norms_epistemic": {
+      "H": 17.537,
+      "df": 3,
+      "p": 0.0005481
+    },
+    "adaptive_transfer_prompt": {
+      "H": 237.335,
+      "df": 3,
+      "p": 3.587e-51
+    },
+    "self_efficacy_framing": {
+      "H": 301.132,
+      "df": 3,
+      "p": 5.659e-65
+    }
+  },
+  "domain_abcs_profiles": {
+    "combat_movement_oob": {
+      "n": 116,
+      "worked_example_quality": 1.1667,
+      "procedural_complexity": 1.8446,
+      "causal_mechanism_depth": 0.2706,
+      "contrasting_cases": 0.2238,
+      "just_in_time_scaffolding": 1.1243,
+      "undoing_misconceptions": 0.3816,
+      "extrinsic_hype_vs_mastery": 1.5481,
+      "community_norms_epistemic": 0.329,
+      "adaptive_transfer_prompt": 0.3659,
+      "self_efficacy_framing": 0.5815
+    },
+    "money_duplication": {
+      "n": 266,
+      "worked_example_quality": 1.3714,
+      "procedural_complexity": 2.2043,
+      "causal_mechanism_depth": 0.3423,
+      "contrasting_cases": 0.4236,
+      "just_in_time_scaffolding": 1.4507,
+      "undoing_misconceptions": 0.5499,
+      "extrinsic_hype_vs_mastery": 2.2736,
+      "community_norms_epistemic": 0.4884,
+      "adaptive_transfer_prompt": 0.39,
+      "self_efficacy_framing": 0.6642
+    },
+    "other_game_mechanic": {
+      "n": 253,
+      "worked_example_quality": 1.0246,
+      "procedural_complexity": 1.0721,
+      "causal_mechanism_depth": 0.4893,
+      "contrasting_cases": 0.4388,
+      "just_in_time_scaffolding": 1.267,
+      "undoing_misconceptions": 0.6836,
+      "extrinsic_hype_vs_mastery": 1.0658,
+      "community_norms_epistemic": 0.3908,
+      "adaptive_transfer_prompt": 0.324,
+      "self_efficacy_framing": 0.5217
+    },
+    "unregisterable_vehicles": {
+      "n": 144,
+      "worked_example_quality": 1.3706,
+      "procedural_complexity": 2.028,
+      "causal_mechanism_depth": 0.3401,
+      "contrasting_cases": 0.2629,
+      "just_in_time_scaffolding": 1.4733,
+      "undoing_misconceptions": 0.4828,
+      "extrinsic_hype_vs_mastery": 1.5282,
+      "community_norms_epistemic": 0.3354,
+      "adaptive_transfer_prompt": 0.4156,
+      "self_efficacy_framing": 0.6458
+    },
+    "vehicle_registration_mechanics": {
+      "n": 143,
+      "worked_example_quality": 1.032,
+      "procedural_complexity": 1.1694,
+      "causal_mechanism_depth": 0.4368,
+      "contrasting_cases": 0.3351,
+      "just_in_time_scaffolding": 1.1799,
+      "undoing_misconceptions": 0.6081,
+      "extrinsic_hype_vs_mastery": 0.8191,
+      "community_norms_epistemic": 0.2181,
+      "adaptive_transfer_prompt": 0.3506,
+      "self_efficacy_framing": 0.3935
+    }
+  },
+  "efficiency_innovation_gap": {
+    "overall_mean_procedural_complexity": 1.6603,
+    "overall_mean_causal_mechanism_depth": 0.3879,
+    "overall_mean_worked_example_quality": 1.1977,
+    "n_high_complexity_artifacts": 529,
+    "pct_high_complexity_artifacts": 57.38,
+    "pct_high_complexity_with_low_causal_lt1": 93.95,
+    "pct_high_complexity_with_deep_causal_ge2": 0.0,
+    "technical_benchmark_stress_test": {
+      "n_technical_benchmark": 110,
+      "technical_mean_causal_depth": 0.7269,
+      "mainstream_mean_causal_depth": 0.342,
+      "pct_technical_ge2_causal": 7.27,
+      "welch_t": 5.887,
+      "p": 3.899e-08
+    }
+  },
+  "patch_era_artifact_profiles": {
+    "launch_1_002": {
+      "n": 374,
+      "mean_procedural_complexity": 1.428,
+      "mean_causal_depth": 0.455,
+      "mean_jit_scaffolding": 1.333,
+      "mean_epistemic_norms": 0.356,
+      "pct_mentions_patch_kw": 20.6
+    },
+    "patch_1_003_000": {
+      "n": 253,
+      "mean_procedural_complexity": 1.731,
+      "mean_causal_depth": 0.351,
+      "mean_jit_scaffolding": 1.356,
+      "mean_epistemic_norms": 0.366,
+      "pct_mentions_patch_kw": 33.6
+    },
+    "patch_1_003_001": {
+      "n": 273,
+      "mean_procedural_complexity": 1.983,
+      "mean_causal_depth": 0.295,
+      "mean_jit_scaffolding": 1.285,
+      "mean_epistemic_norms": 0.42,
+      "pct_mentions_patch_kw": 50.9
+    }
+  },
+  "gtaglitches_community_of_practice": {
+    "n_gtaglitches": 24,
+    "n_other_reddit": 172,
+    "dimensions": {
+      "worked_example_quality": {
+        "gtaglitches_mean": 1.4641,
+        "other_reddit_mean": 0.4798,
+        "welch_t": 7.72,
+        "p": 1.635e-08
+      },
+      "procedural_complexity": {
+        "gtaglitches_mean": 2.0336,
+        "other_reddit_mean": 0.9149,
+        "welch_t": 8.979,
+        "p": 1.706e-10
+      },
+      "causal_mechanism_depth": {
+        "gtaglitches_mean": 0.209,
+        "other_reddit_mean": 0.2856,
+        "welch_t": -1.599,
+        "p": 0.1148
+      },
+      "just_in_time_scaffolding": {
+        "gtaglitches_mean": 1.3067,
+        "other_reddit_mean": 0.646,
+        "welch_t": 3.688,
+        "p": 0.0009274
+      },
+      "community_norms_epistemic": {
+        "gtaglitches_mean": 0.6483,
+        "other_reddit_mean": 0.3154,
+        "welch_t": 3.414,
+        "p": 0.002037
+      },
+      "undoing_misconceptions": {
+        "gtaglitches_mean": 0.4232,
+        "other_reddit_mean": 0.3796,
+        "welch_t": 0.605,
+        "p": 0.5492
+      },
+      "contrasting_cases": {
+        "gtaglitches_mean": 0.1998,
+        "other_reddit_mean": 0.2073,
+        "welch_t": -0.177,
+        "p": 0.8607
+      },
+      "extrinsic_hype_vs_mastery": {
+        "gtaglitches_mean": 0.8325,
+        "other_reddit_mean": 0.5188,
+        "welch_t": 2.254,
+        "p": 0.03142
+      }
+    }
+  },
+  "comment_response_type_overall": {
+    "social_appreciation_or_hype": 0.2452,
+    "troubleshooting_failure": 0.2162,
+    "patch_or_edge_case_audit": 0.1809,
+    "peer_teaching_scaffolding": 0.1571,
+    "off_topic_or_spam": 0.0884,
+    "replication_success": 0.0654,
+    "causal_theorizing_or_transfer": 0.0468
+  },
+  "comment_response_type_by_platform_all": {
+    "youtube": {
+      "social_appreciation_or_hype": 0.2612,
+      "troubleshooting_failure": 0.2093,
+      "peer_teaching_scaffolding": 0.1722,
+      "patch_or_edge_case_audit": 0.1722,
+      "off_topic_or_spam": 0.0834,
+      "replication_success": 0.0615,
+      "causal_theorizing_or_transfer": 0.0402
+    },
+    "reddit": {
+      "troubleshooting_failure": 0.2275,
+      "peer_teaching_scaffolding": 0.2223,
+      "social_appreciation_or_hype": 0.2085,
+      "patch_or_edge_case_audit": 0.1361,
+      "off_topic_or_spam": 0.0766,
+      "replication_success": 0.0657,
+      "causal_theorizing_or_transfer": 0.0633
+    },
+    "tiktok": {
+      "troubleshooting_failure": 0.2362,
+      "patch_or_edge_case_audit": 0.2302,
+      "social_appreciation_or_hype": 0.2177,
+      "peer_teaching_scaffolding": 0.0946,
+      "off_topic_or_spam": 0.092,
+      "replication_success": 0.0773,
+      "causal_theorizing_or_transfer": 0.052
+    },
+    "x": {
+      "social_appreciation_or_hype": 0.309,
+      "off_topic_or_spam": 0.1938,
+      "patch_or_edge_case_audit": 0.1481,
+      "troubleshooting_failure": 0.1444,
+      "peer_teaching_scaffolding": 0.0987,
+      "causal_theorizing_or_transfer": 0.0603,
+      "replication_success": 0.0457
+    }
+  },
+  "comment_response_type_by_platform_depth0_only": {
+    "reddit": {
+      "n": 1189,
+      "dist": {
+        "troubleshooting_failure": 0.2582,
+        "peer_teaching_scaffolding": 0.2086,
+        "social_appreciation_or_hype": 0.2061,
+        "patch_or_edge_case_audit": 0.1337,
+        "causal_theorizing_or_transfer": 0.0664,
+        "off_topic_or_spam": 0.0648,
+        "replication_success": 0.0622
+      },
+      "mean_corrective_fb": 0.2609
+    },
+    "youtube": {
+      "n": 8130,
+      "dist": {
+        "social_appreciation_or_hype": 0.2642,
+        "troubleshooting_failure": 0.2181,
+        "patch_or_edge_case_audit": 0.1707,
+        "peer_teaching_scaffolding": 0.1692,
+        "off_topic_or_spam": 0.0797,
+        "replication_success": 0.0593,
+        "causal_theorizing_or_transfer": 0.0387
+      },
+      "mean_corrective_fb": 0.2073
+    },
+    "tiktok": {
+      "n": 2536,
+      "dist": {
+        "troubleshooting_failure": 0.3005,
+        "social_appreciation_or_hype": 0.2263,
+        "patch_or_edge_case_audit": 0.2082,
+        "off_topic_or_spam": 0.0864,
+        "replication_success": 0.0662,
+        "peer_teaching_scaffolding": 0.0615,
+        "causal_theorizing_or_transfer": 0.0509
+      },
+      "mean_corrective_fb": 0.1528
+    }
+  },
+  "depth0_vs_depth1_peer_tutoring_lift": {
+    "reddit": {
+      "n_depth0": 1189,
+      "n_depth1plus": 912,
+      "peer_teaching_d0_pct": 20.86,
+      "peer_teaching_d1_pct": 24.01,
+      "peer_teaching_z": 1.724,
+      "peer_teaching_p": 0.08469,
+      "corrective_fb_d0_pct": 26.09,
+      "corrective_fb_d1_pct": 26.89,
+      "corrective_fb_t": 0.657,
+      "corrective_fb_p": 0.5111,
+      "op_reply_d1_pct": 34.76
+    },
+    "youtube": {
+      "n_depth0": 8130,
+      "n_depth1plus": 1233,
+      "peer_teaching_d0_pct": 16.92,
+      "peer_teaching_d1_pct": 19.14,
+      "peer_teaching_z": 1.92,
+      "peer_teaching_p": 0.05485,
+      "corrective_fb_d0_pct": 20.73,
+      "corrective_fb_d1_pct": 17.61,
+      "corrective_fb_t": -4.118,
+      "corrective_fb_p": 3.824e-05,
+      "op_reply_d1_pct": 3.16
+    },
+    "tiktok": {
+      "n_depth0": 2536,
+      "n_depth1plus": 1409,
+      "peer_teaching_d0_pct": 6.15,
+      "peer_teaching_d1_pct": 15.4,
+      "peer_teaching_z": 9.514,
+      "peer_teaching_p": 1.834e-21,
+      "corrective_fb_d0_pct": 15.28,
+      "corrective_fb_d1_pct": 18.24,
+      "corrective_fb_t": 4.086,
+      "corrective_fb_p": 4.385e-05,
+      "op_reply_d1_pct": 5.96
+    }
+  },
+  "peer_tutoring_dyad_transitions": {
+    "n_linked_dyads": 3427,
+    "dyads_by_platform": {
+      "reddit": 879,
+      "tiktok": 1322,
+      "youtube": 1226
+    },
+    "by_parent_type": {
+      "causal_theorizing_or_transfer": {
+        "n_replies": 230,
+        "child_dist": {
+          "patch_or_edge_case_audit": 0.287,
+          "social_appreciation_or_hype": 0.2174,
+          "causal_theorizing_or_transfer": 0.1739,
+          "peer_teaching_scaffolding": 0.113,
+          "troubleshooting_failure": 0.0826,
+          "replication_success": 0.0783,
+          "off_topic_or_spam": 0.0478
+        },
+        "child_corrective_fb_pct": 19.63,
+        "child_op_reply_pct": 14.78
+      },
+      "off_topic_or_spam": {
+        "n_replies": 224,
+        "child_dist": {
+          "social_appreciation_or_hype": 0.3705,
+          "off_topic_or_spam": 0.2321,
+          "patch_or_edge_case_audit": 0.192,
+          "peer_teaching_scaffolding": 0.0625,
+          "replication_success": 0.058,
+          "causal_theorizing_or_transfer": 0.0491,
+          "troubleshooting_failure": 0.0357
+        },
+        "child_corrective_fb_pct": 8.78,
+        "child_op_reply_pct": 13.84
+      },
+      "patch_or_edge_case_audit": {
+        "n_replies": 551,
+        "child_dist": {
+          "patch_or_edge_case_audit": 0.3194,
+          "peer_teaching_scaffolding": 0.1416,
+          "social_appreciation_or_hype": 0.1361,
+          "replication_success": 0.1325,
+          "troubleshooting_failure": 0.1198,
+          "off_topic_or_spam": 0.1016,
+          "causal_theorizing_or_transfer": 0.049
+        },
+        "child_corrective_fb_pct": 20.2,
+        "child_op_reply_pct": 9.98
+      },
+      "peer_teaching_scaffolding": {
+        "n_replies": 521,
+        "child_dist": {
+          "troubleshooting_failure": 0.2821,
+          "peer_teaching_scaffolding": 0.2188,
+          "social_appreciation_or_hype": 0.1727,
+          "patch_or_edge_case_audit": 0.1497,
+          "replication_success": 0.0883,
+          "off_topic_or_spam": 0.0518,
+          "causal_theorizing_or_transfer": 0.0365
+        },
+        "child_corrective_fb_pct": 23.94,
+        "child_op_reply_pct": 14.78
+      },
+      "replication_success": {
+        "n_replies": 110,
+        "child_dist": {
+          "troubleshooting_failure": 0.2273,
+          "social_appreciation_or_hype": 0.2273,
+          "replication_success": 0.1727,
+          "peer_teaching_scaffolding": 0.1182,
+          "patch_or_edge_case_audit": 0.1091,
+          "off_topic_or_spam": 0.0818,
+          "causal_theorizing_or_transfer": 0.0636
+        },
+        "child_corrective_fb_pct": 17.58,
+        "child_op_reply_pct": 10.0
+      },
+      "social_appreciation_or_hype": {
+        "n_replies": 857,
+        "child_dist": {
+          "social_appreciation_or_hype": 0.4061,
+          "patch_or_edge_case_audit": 0.2042,
+          "off_topic_or_spam": 0.1412,
+          "peer_teaching_scaffolding": 0.0898,
+          "causal_theorizing_or_transfer": 0.063,
+          "troubleshooting_failure": 0.0548,
+          "replication_success": 0.0408
+        },
+        "child_corrective_fb_pct": 10.51,
+        "child_op_reply_pct": 8.28
+      },
+      "troubleshooting_failure": {
+        "n_replies": 934,
+        "child_dist": {
+          "peer_teaching_scaffolding": 0.3544,
+          "troubleshooting_failure": 0.1991,
+          "patch_or_edge_case_audit": 0.1713,
+          "social_appreciation_or_hype": 0.0974,
+          "replication_success": 0.0739,
+          "off_topic_or_spam": 0.0717,
+          "causal_theorizing_or_transfer": 0.0321
+        },
+        "child_corrective_fb_pct": 30.47,
+        "child_op_reply_pct": 15.31
+      }
+    }
+  },
+  "comment_response_type_by_domain": {
+    "combat_movement_oob": {
+      "social_appreciation_or_hype": 0.3247,
+      "troubleshooting_failure": 0.1719,
+      "patch_or_edge_case_audit": 0.1596,
+      "off_topic_or_spam": 0.1157,
+      "peer_teaching_scaffolding": 0.1112,
+      "replication_success": 0.0697,
+      "causal_theorizing_or_transfer": 0.0472
+    },
+    "money_duplication": {
+      "troubleshooting_failure": 0.2333,
+      "patch_or_edge_case_audit": 0.2284,
+      "social_appreciation_or_hype": 0.1871,
+      "peer_teaching_scaffolding": 0.1613,
+      "off_topic_or_spam": 0.0963,
+      "replication_success": 0.068,
+      "causal_theorizing_or_transfer": 0.0256
+    },
+    "other_game_mechanic": {
+      "social_appreciation_or_hype": 0.3242,
+      "troubleshooting_failure": 0.1695,
+      "peer_teaching_scaffolding": 0.1617,
+      "patch_or_edge_case_audit": 0.1469,
+      "off_topic_or_spam": 0.0855,
+      "replication_success": 0.0574,
+      "causal_theorizing_or_transfer": 0.0549
+    },
+    "unregisterable_vehicles": {
+      "social_appreciation_or_hype": 0.2268,
+      "troubleshooting_failure": 0.2127,
+      "patch_or_edge_case_audit": 0.1897,
+      "peer_teaching_scaffolding": 0.1231,
+      "replication_success": 0.0878,
+      "causal_theorizing_or_transfer": 0.0868,
+      "off_topic_or_spam": 0.0731
+    },
+    "vehicle_registration_mechanics": {
+      "troubleshooting_failure": 0.3046,
+      "peer_teaching_scaffolding": 0.1999,
+      "social_appreciation_or_hype": 0.199,
+      "patch_or_edge_case_audit": 0.1376,
+      "off_topic_or_spam": 0.0842,
+      "replication_success": 0.0462,
+      "causal_theorizing_or_transfer": 0.0286
+    }
+  },
+  "comment_binary_means_by_platform": {
+    "youtube": {
+      "provides_corrective_feedback": 0.2032,
+      "reports_empirical_test": 0.3441,
+      "mentions_patch_or_version": 0.1419,
+      "challenges_or_debunks_claim": 0.2075,
+      "shows_self_explanation_or_mechanism": 0.032,
+      "shows_transfer_or_innovation": 0.1233,
+      "collaborative_norm_signal": 0.1469
+    },
+    "reddit": {
+      "provides_corrective_feedback": 0.2644,
+      "reports_empirical_test": 0.3575,
+      "mentions_patch_or_version": 0.1568,
+      "challenges_or_debunks_claim": 0.2057,
+      "shows_self_explanation_or_mechanism": 0.0555,
+      "shows_transfer_or_innovation": 0.1209,
+      "collaborative_norm_signal": 0.1603
+    },
+    "tiktok": {
+      "provides_corrective_feedback": 0.1634,
+      "reports_empirical_test": 0.2801,
+      "mentions_patch_or_version": 0.1094,
+      "challenges_or_debunks_claim": 0.2591,
+      "shows_self_explanation_or_mechanism": 0.0281,
+      "shows_transfer_or_innovation": 0.0971,
+      "collaborative_norm_signal": 0.1233
+    },
+    "x": {
+      "provides_corrective_feedback": 0.1882,
+      "reports_empirical_test": 0.209,
+      "mentions_patch_or_version": 0.1991,
+      "challenges_or_debunks_claim": 0.2536,
+      "shows_self_explanation_or_mechanism": 0.0404,
+      "shows_transfer_or_innovation": 0.0792,
+      "collaborative_norm_signal": 0.1621
+    }
+  },
+  "comment_binary_means_by_domain": {
+    "combat_movement_oob": {
+      "provides_corrective_feedback": 0.1685,
+      "reports_empirical_test": 0.2741,
+      "mentions_patch_or_version": 0.1024,
+      "challenges_or_debunks_claim": 0.1779,
+      "shows_self_explanation_or_mechanism": 0.0311,
+      "shows_transfer_or_innovation": 0.1094,
+      "collaborative_norm_signal": 0.1266
+    },
+    "money_duplication": {
+      "provides_corrective_feedback": 0.2165,
+      "reports_empirical_test": 0.3901,
+      "mentions_patch_or_version": 0.1485,
+      "challenges_or_debunks_claim": 0.259,
+      "shows_self_explanation_or_mechanism": 0.0326,
+      "shows_transfer_or_innovation": 0.1363,
+      "collaborative_norm_signal": 0.1644
+    },
+    "other_game_mechanic": {
+      "provides_corrective_feedback": 0.1919,
+      "reports_empirical_test": 0.2857,
+      "mentions_patch_or_version": 0.1354,
+      "challenges_or_debunks_claim": 0.1937,
+      "shows_self_explanation_or_mechanism": 0.0356,
+      "shows_transfer_or_innovation": 0.0861,
+      "collaborative_norm_signal": 0.125
+    },
+    "unregisterable_vehicles": {
+      "provides_corrective_feedback": 0.1787,
+      "reports_empirical_test": 0.2967,
+      "mentions_patch_or_version": 0.0884,
+      "challenges_or_debunks_claim": 0.2272,
+      "shows_self_explanation_or_mechanism": 0.0331,
+      "shows_transfer_or_innovation": 0.1358,
+      "collaborative_norm_signal": 0.1351
+    },
+    "vehicle_registration_mechanics": {
+      "provides_corrective_feedback": 0.2255,
+      "reports_empirical_test": 0.3136,
+      "mentions_patch_or_version": 0.1966,
+      "challenges_or_debunks_claim": 0.2031,
+      "shows_self_explanation_or_mechanism": 0.0396,
+      "shows_transfer_or_innovation": 0.1034,
+      "collaborative_norm_signal": 0.1509
+    }
+  },
+  "youtube_top_vs_newest_patch_decay": {
+    "n_dual_stream_videos": 145,
+    "n_top_comments": 4402,
+    "n_newest_comments": 1582,
+    "response_types": {
+      "troubleshooting_failure": {
+        "top_pct": 19.76,
+        "newest_pct": 20.29,
+        "diff_pp": 0.53,
+        "z": 0.45,
+        "p": 0.6525
+      },
+      "patch_or_edge_case_audit": {
+        "top_pct": 13.65,
+        "newest_pct": 25.92,
+        "diff_pp": 12.26,
+        "z": 11.165,
+        "p": 6.047e-29
+      },
+      "replication_success": {
+        "top_pct": 6.22,
+        "newest_pct": 5.18,
+        "diff_pp": -1.04,
+        "z": -1.502,
+        "p": 0.1332
+      },
+      "peer_teaching_scaffolding": {
+        "top_pct": 19.01,
+        "newest_pct": 11.13,
+        "diff_pp": -7.89,
+        "z": -7.177,
+        "p": 7.15e-13
+      },
+      "causal_theorizing_or_transfer": {
+        "top_pct": 4.04,
+        "newest_pct": 3.29,
+        "diff_pp": -0.76,
+        "z": -1.343,
+        "p": 0.1794
+      },
+      "social_appreciation_or_hype": {
+        "top_pct": 31.39,
+        "newest_pct": 20.61,
+        "diff_pp": -10.79,
+        "z": -8.149,
+        "p": 3.671e-16
+      }
+    },
+    "binary_metrics": {
+      "provides_corrective_feedback": {
+        "top_pct": 21.8,
+        "newest_pct": 16.38,
+        "diff_pp": -5.43,
+        "welch_t": -7.442,
+        "p": 9.912e-14
+      },
+      "reports_empirical_test": {
+        "top_pct": 35.49,
+        "newest_pct": 31.61,
+        "diff_pp": -3.88,
+        "welch_t": -3.73,
+        "p": 0.0001918
+      },
+      "mentions_patch_or_version": {
+        "top_pct": 12.87,
+        "newest_pct": 13.11,
+        "diff_pp": 0.24,
+        "welch_t": 0.31,
+        "p": 0.7564
+      },
+      "challenges_or_debunks_claim": {
+        "top_pct": 18.51,
+        "newest_pct": 27.13,
+        "diff_pp": 8.62,
+        "welch_t": 9.573,
+        "p": 1.041e-21
+      },
+      "shows_self_explanation_or_mechanism": {
+        "top_pct": 3.37,
+        "newest_pct": 2.51,
+        "diff_pp": -0.86,
+        "welch_t": -5.318,
+        "p": 0.001101
+      },
+      "shows_transfer_or_innovation": {
+        "top_pct": 13.45,
+        "newest_pct": 8.8,
+        "diff_pp": -4.65,
+        "welch_t": -8.799,
+        "p": 1.379e-18
+      },
+      "collaborative_norm_signal": {
+        "top_pct": 14.09,
+        "newest_pct": 11.31,
+        "diff_pp": -2.79,
+        "welch_t": -5.281,
+        "p": 1.285e-07
+      }
+    },
+    "efficacy": {
+      "mastery_confident": {
+        "top_pct": 15.74,
+        "newest_pct": 10.43,
+        "diff_pp": -5.31,
+        "z": -5.172,
+        "p": 2.32e-07
+      },
+      "persisting_engaged": {
+        "top_pct": 13.49,
+        "newest_pct": 11.63,
+        "diff_pp": -1.86,
+        "z": -1.89,
+        "p": 0.05879
+      },
+      "frustrated_stuck": {
+        "top_pct": 10.65,
+        "newest_pct": 16.06,
+        "diff_pp": 5.4,
+        "z": 5.654,
+        "p": 1.571e-08
+      },
+      "neutral_or_na": {
+        "top_pct": 60.11,
+        "newest_pct": 61.88,
+        "diff_pp": 1.77,
+        "z": 1.239,
+        "p": 0.2154
+      }
+    }
+  },
+  "pedagogy_to_discourse_spearman_n_ge_5": {
+    "n_artifacts_with_ge5_comments": 512,
+    "top_associations": [
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3651,
+        "p_value": 8.319e-19
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.334,
+        "p_value": 1.221e-15
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3258,
+        "p_value": 7.058e-15
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3203,
+        "p_value": 2.243e-14
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.314,
+        "p_value": 8.056e-14
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3067,
+        "p_value": 3.387e-13
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3025,
+        "p_value": 7.704e-13
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2986,
+        "p_value": 1.61e-12
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2785,
+        "p_value": 5.854e-11
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.278,
+        "p_value": 6.37e-11
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.273,
+        "p_value": 1.466e-10
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2548,
+        "p_value": 2.678e-09
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2517,
+        "p_value": 4.273e-09
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2461,
+        "p_value": 9.752e-09
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2359,
+        "p_value": 4.204e-08
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2202,
+        "p_value": 3.442e-07
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.214,
+        "p_value": 7.533e-07
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2064,
+        "p_value": 1.905e-06
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2009,
+        "p_value": 3.653e-06
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1988,
+        "p_value": 4.607e-06
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1977,
+        "p_value": 5.263e-06
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1924,
+        "p_value": 9.543e-06
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.1845,
+        "p_value": 2.239e-05
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1799,
+        "p_value": 3.638e-05
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1777,
+        "p_value": 4.547e-05
+      }
+    ],
+    "all_associations": [
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3651,
+        "p_value": 8.319e-19
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.334,
+        "p_value": 1.221e-15
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3258,
+        "p_value": 7.058e-15
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3203,
+        "p_value": 2.243e-14
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.314,
+        "p_value": 8.056e-14
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3067,
+        "p_value": 3.387e-13
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.3025,
+        "p_value": 7.704e-13
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2986,
+        "p_value": 1.61e-12
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2785,
+        "p_value": 5.854e-11
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.278,
+        "p_value": 6.37e-11
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.273,
+        "p_value": 1.466e-10
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2548,
+        "p_value": 2.678e-09
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2517,
+        "p_value": 4.273e-09
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2461,
+        "p_value": 9.752e-09
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2359,
+        "p_value": 4.204e-08
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2202,
+        "p_value": 3.442e-07
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.214,
+        "p_value": 7.533e-07
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2064,
+        "p_value": 1.905e-06
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": 0.2009,
+        "p_value": 3.653e-06
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1988,
+        "p_value": 4.607e-06
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1977,
+        "p_value": 5.263e-06
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1924,
+        "p_value": 9.543e-06
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.1845,
+        "p_value": 2.239e-05
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1799,
+        "p_value": 3.638e-05
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1777,
+        "p_value": 4.547e-05
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1773,
+        "p_value": 4.754e-05
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1714,
+        "p_value": 8.561e-05
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1619,
+        "p_value": 0.0002106
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1619,
+        "p_value": 0.0002108
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1608,
+        "p_value": 0.0002336
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1588,
+        "p_value": 0.0002813
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1554,
+        "p_value": 0.0003798
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1529,
+        "p_value": 0.0004773
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1525,
+        "p_value": 0.0004924
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1519,
+        "p_value": 0.0005201
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1494,
+        "p_value": 0.0006436
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1402,
+        "p_value": 0.001386
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": -0.1393,
+        "p_value": 0.001486
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1392,
+        "p_value": 0.001506
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1382,
+        "p_value": 0.00163
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1264,
+        "p_value": 0.003998
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1258,
+        "p_value": 0.004184
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": -0.1152,
+        "p_value": 0.008838
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "rate_mastery",
+        "n_artifacts": 512,
+        "spearman_rho": 0.1123,
+        "p_value": 0.01069
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": -0.1017,
+        "p_value": 0.0209
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0992,
+        "p_value": 0.02442
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0983,
+        "p_value": 0.02565
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0978,
+        "p_value": 0.02652
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.096,
+        "p_value": 0.02942
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0956,
+        "p_value": 0.03003
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.095,
+        "p_value": 0.03116
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0922,
+        "p_value": 0.03652
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0897,
+        "p_value": 0.04199
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.089,
+        "p_value": 0.04358
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0863,
+        "p_value": 0.0504
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0861,
+        "p_value": 0.05107
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0853,
+        "p_value": 0.05322
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "rate_audit",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0836,
+        "p_value": 0.05804
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0834,
+        "p_value": 0.05875
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": -0.083,
+        "p_value": 0.05984
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0818,
+        "p_value": 0.06381
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0802,
+        "p_value": 0.06916
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": 0.077,
+        "p_value": 0.08108
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.076,
+        "p_value": 0.08524
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0749,
+        "p_value": 0.08979
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0736,
+        "p_value": 0.0954
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0729,
+        "p_value": 0.09862
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0726,
+        "p_value": 0.1003
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0713,
+        "p_value": 0.1065
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0704,
+        "p_value": 0.1111
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0691,
+        "p_value": 0.1179
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.064,
+        "p_value": 0.1474
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0638,
+        "p_value": 0.1486
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0621,
+        "p_value": 0.1598
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0588,
+        "p_value": 0.1838
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0543,
+        "p_value": 0.219
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0532,
+        "p_value": 0.2291
+      },
+      {
+        "predictor": "extrinsic_hype_vs_mastery",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.051,
+        "p_value": 0.2485
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0496,
+        "p_value": 0.2624
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0496,
+        "p_value": 0.2625
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0478,
+        "p_value": 0.2798
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0475,
+        "p_value": 0.2825
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0464,
+        "p_value": 0.2941
+      },
+      {
+        "predictor": "just_in_time_scaffolding",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0462,
+        "p_value": 0.2963
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0457,
+        "p_value": 0.3013
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0424,
+        "p_value": 0.3377
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0404,
+        "p_value": 0.3614
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0394,
+        "p_value": 0.3727
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0388,
+        "p_value": 0.3801
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "rate_frustrated",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0386,
+        "p_value": 0.3827
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0377,
+        "p_value": 0.3943
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0371,
+        "p_value": 0.4016
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0315,
+        "p_value": 0.4768
+      },
+      {
+        "predictor": "worked_example_quality",
+        "outcome": "rate_causal_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0313,
+        "p_value": 0.479
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0297,
+        "p_value": 0.5023
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "rate_peer_teach",
+        "n_artifacts": 512,
+        "spearman_rho": -0.027,
+        "p_value": 0.5412
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0259,
+        "p_value": 0.5581
+      },
+      {
+        "predictor": "procedural_complexity",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0258,
+        "p_value": 0.5604
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "rate_success",
+        "n_artifacts": 512,
+        "spearman_rho": -0.025,
+        "p_value": 0.5727
+      },
+      {
+        "predictor": "contrasting_cases",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.025,
+        "p_value": 0.5723
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0205,
+        "p_value": 0.6428
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0141,
+        "p_value": 0.7497
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "rate_troubleshoot",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0132,
+        "p_value": 0.7652
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "mean_transfer",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0128,
+        "p_value": 0.7726
+      },
+      {
+        "predictor": "community_norms_epistemic",
+        "outcome": "mean_self_explain",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0097,
+        "p_value": 0.8258
+      },
+      {
+        "predictor": "undoing_misconceptions",
+        "outcome": "mean_debunk",
+        "n_artifacts": 512,
+        "spearman_rho": -0.0043,
+        "p_value": 0.9229
+      },
+      {
+        "predictor": "adaptive_transfer_prompt",
+        "outcome": "mean_empirical_test",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0041,
+        "p_value": 0.9269
+      },
+      {
+        "predictor": "causal_mechanism_depth",
+        "outcome": "mean_corrective_fb",
+        "n_artifacts": 512,
+        "spearman_rho": 0.0032,
+        "p_value": 0.9425
+      }
+    ]
+  }
+}
