@@ -120,4 +120,16 @@ print(pd.crosstab(pairs["parent_type"], pairs["learner_response_type"], normaliz
 ## Privacy & Citation
 
 - **Privacy:** Public URLs, channel names, creator handles, and subreddit names are kept for provenance. Individual Reddit post authors, commenter usernames, platform comment IDs, raw transcripts, raw comment text, and media files are **omitted** from the public release.
-- **Suggested Citation:** *GTA 6 Informal Learning Dataset: Teaching Brittle Glitches Against a Live Patch Clock (v3.0, December 2026)*.
+- **Citation:** Walton, D. (2026). *GTA 6 Informal Learning Dataset: Teaching Brittle Glitches Against a Live Patch Clock* (Version 3.0) [Data set]. GitHub. https://github.com/devanwaltonai-blip/gta6-learning-dataset (machine-readable citation in [CITATION.cff](CITATION.cff)).
+
+```bibtex
+@dataset{walton_2026_gta6_learning,
+  author  = {Walton, Devan},
+  title   = {GTA 6 Informal Learning Dataset: Teaching Brittle Glitches Against a Live Patch Clock},
+  version = {3.0},
+  year    = {2026},
+  month   = dec,
+  url     = {https://github.com/devanwaltonai-blip/gta6-learning-dataset},
+  note    = {922 posts and videos, 15,956 coded comments, 3,427 direct reply pairs}
+}
+```

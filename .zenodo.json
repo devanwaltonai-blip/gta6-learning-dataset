@@ -1,0 +1,22 @@
+{
+  "title": "GTA 6 Informal Learning Dataset: Teaching Brittle Glitches Against a Live Patch Clock (v3.0)",
+  "upload_type": "dataset",
+  "description": "A multi-platform informal learning dataset pairing 922 timestamped GTA 6 glitch tutorials and discussions across YouTube, Reddit, TikTok, and X/Twitter with 15,956 coded community comments and 3,427 anonymized comment-to-reply pairs aligned to verified Rockstar Title Update dates.",
+  "creators": [
+    {
+      "name": "Walton, Devan"
+    }
+  ],
+  "keywords": [
+    "informal learning",
+    "learning sciences",
+    "GTA 6",
+    "video game glitches",
+    "peer tutoring",
+    "CSCW",
+    "social media dataset"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "3.0.0"
+}

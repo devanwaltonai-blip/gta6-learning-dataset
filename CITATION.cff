@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "GTA 6 Informal Learning Dataset: Teaching Brittle Glitches Against a Live Patch Clock"
+message: "If you use this dataset in your research, please cite it using the metadata below."
+type: dataset
+authors:
+  - family-names: "Walton"
+    given-names: "Devan"
+version: "3.0.0"
+date-released: "2026-12-10"
+repository-code: "https://github.com/devanwaltonai-blip/gta6-learning-dataset"
+url: "https://devanwaltonai-blip.github.io/gta6-learning-dataset/"
+license: "CC-BY-4.0"
+keywords:
+  - "informal learning"
+  - "learning sciences"
+  - "video games"
+  - "GTA 6"
+  - "peer tutoring"
+  - "social media"
+  - "dataset"
+abstract: >-
+  A multi-platform informal learning dataset pairing 922 timestamped GTA 6 glitch
+  tutorials and discussions across YouTube, Reddit, TikTok, and X/Twitter with
+  15,956 coded player comments and 3,427 direct comment-to-reply pairs aligned to
+  verified Rockstar Title Update dates.

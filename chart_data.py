@@ -102,6 +102,7 @@ def main() -> None:
     zip_path = ROOT / "gta6-learning-v3.zip"
     bundle_files = [
         "README.md",
+        "CITATION.cff",
         "CODEBOOK.md",
         "RUBRIC.md",
         "DATASET_CARD.md",

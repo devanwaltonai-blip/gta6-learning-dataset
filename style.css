@@ -254,7 +254,7 @@ details.tech-drawer .drawer-body{margin-top:12px}
 .era-btn[aria-pressed="true"] b{color:var(--slate-ink)}
 .era-detail{
   margin-top:12px;padding:12px 14px;
-  background:var(--stone-bg);border-left:3px solid var(--ink);
+  background:var(--stone-bg);border:1px solid var(--stone-bd);
   font:400 14px/1.55 var(--sans);color:var(--ink-2);
 }
 .era-detail b{color:var(--ink)}
@@ -264,7 +264,7 @@ details.tech-drawer .drawer-body{margin-top:12px}
 .scatter-dot{cursor:pointer}
 .inspector{display:flex;flex-direction:column;gap:14px}
 .summary-callout{
-  padding:15px 16px;background:var(--stone-bg);border-left:3px solid var(--clay-ink);
+  padding:15px 16px;background:var(--stone-bg);border:1px solid var(--stone-bd);
   font:400 14px/1.55 var(--sans);color:var(--ink-2);
 }
 .summary-callout b{display:block;font-size:22px;line-height:1.15;color:var(--clay-ink);margin-bottom:4px;font-variant-numeric:tabular-nums}
@@ -297,12 +297,12 @@ details.tech-drawer .drawer-body{margin-top:12px}
 .shift-btn[aria-selected="true"] span{color:var(--slate-ink);font-weight:600}
 
 .decay-callout{
-  background:var(--stone-bg);border:1px solid var(--stone-bd);border-left:3px solid var(--clay-ink);
+  background:var(--stone-bg);border:1px solid var(--stone-bd);
   padding:16px 18px;margin-top:14px;
 }
 .decay-callout h3{font-size:17px;margin:0 0 8px}
 .decay-callout blockquote{
-  margin:10px 0;padding:10px 14px;background:var(--white);border-left:2.5px solid var(--ink);
+  margin:10px 0;padding:12px 15px;background:var(--white);border:1px solid var(--rule);
   font:italic 15px/1.55 var(--serif);color:var(--ink);
 }
 .decay-callout p{margin:0;font:400 13.5px/1.55 var(--sans);color:var(--ink-2)}
@@ -360,7 +360,7 @@ details.tech-drawer .drawer-body{margin-top:12px}
   text-decoration:none;transition:border-color .15s,background .15s;
 }
 .file-item:hover{border-color:var(--ink);background:var(--paper)}
-.file-item.zip{background:var(--slate-bg);border-color:var(--slate-ink);border-left:3.5px solid var(--ink)}
+.file-item.zip{background:var(--slate-bg);border:1.5px solid var(--slate-ink)}
 .file-item b{display:block;font:600 14.5px/1.25 var(--sans);color:var(--ink)}
 .file-item span{display:block;font:400 12.5px/1.4 var(--sans);color:var(--muted);margin-top:2px}
 .file-badge{
