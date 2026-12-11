@@ -350,14 +350,6 @@
       "text-anchor": "middle", transform: `rotate(-90 18 ${(sy(0) + sy(3)) / 2})`,
     }, "Causal Mechanism Depth (0 = blind recipe · 3 = systems model)"));
 
-    // Quadrant labels (clean, restrained muted ink)
-    scatterSvg.appendChild(el("text", {
-      x: sx(3) - 10, y: sy(3) + 18, fill: "#325039", "font-size": 10.5, "font-weight": 700, "font-family": SANS, "text-anchor": "end",
-    }, "ADAPTIVE EXPERTISE ZONE (0.0% of glitches)"));
-    scatterSvg.appendChild(el("text", {
-      x: sx(3) - 10, y: sy(1.5) + 17, fill: "#75423a", "font-size": 10.5, "font-weight": 700, "font-family": SANS, "text-anchor": "end",
-    }, "BLIND “SYMBOL PUSHING” ZONE"));
-
     // Top boxed legend for platform shapes
     scatterSvg.appendChild(el("rect", { x: 66, y: 10, width: 546, height: 28, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
     const legSpecs = [
@@ -391,6 +383,23 @@
       });
       scatterSvg.appendChild(m);
     });
+
+    // Draw crisp quadrant badges on top of points so marks never obscure labels
+    scatterSvg.appendChild(el("rect", {
+      x: sx(3) - 242, y: sy(3) + 6, width: 234, height: 18, rx: 2,
+      fill: "rgba(242,246,243,0.92)", stroke: "#bed0c2", "stroke-width": 0.8,
+    }));
+    scatterSvg.appendChild(el("text", {
+      x: sx(3) - 14, y: sy(3) + 18.5, fill: "#325039", "font-size": 10, "font-weight": 700, "font-family": SANS, "text-anchor": "end",
+    }, "ADAPTIVE EXPERTISE ZONE (0.0% of glitches)"));
+
+    scatterSvg.appendChild(el("rect", {
+      x: sx(3) - 186, y: sy(1.5) + 6, width: 178, height: 18, rx: 2,
+      fill: "rgba(250,242,240,0.94)", stroke: "#d7bab3", "stroke-width": 0.8,
+    }));
+    scatterSvg.appendChild(el("text", {
+      x: sx(3) - 14, y: sy(1.5) + 18.5, fill: "#75423a", "font-size": 10, "font-weight": 700, "font-family": SANS, "text-anchor": "end",
+    }, "BLIND “SYMBOL PUSHING” ZONE"));
 
     // Update live slice stats
     const highC = activePts.filter(([p]) => p[3] >= 1.5);
@@ -449,7 +458,7 @@
   // =========================================================================
   const DECAY_ROWS = [
     { key: "patch_or_edge_case_audit", src: "response_types", short: ["Patch /", "Edge Audit"], lbl: "Patch / Edge-Case Audit", abcs: "ABCs Ch. C & U", quote: "“Patched in 1.003.001 on PS5 — the trailer police truck no longer lets you drive into Pay ’n’ Spray.”", note: "Patch auditing nearly doubles (+12.3 pp) as latecomers discover exploits broken by Title Update 1.003.001." },
-    { key: "challenges_or_debunks_claim", src: "binary_metrics", short: ["Debunks", "Claim"], lbl: "Challenges / Debunks Claim", abcs: "ABCs Ch. U (Undoing)", quote: "“Clickbait — Rockstar hotfixed this two days ago and the pinned comment still claims it works.”", note: "Skepticism and claim debunking surge by +8.7 pp in newest comments as outdated tutorials remain top-ranked." },
+    { key: "challenges_or_debunks_claim", src: "binary_metrics", short: ["Debunks", "Claim"], lbl: "Challenges / Debunks Claim", abcs: "ABCs Ch. U (Undoing)", quote: "“Clickbait — Rockstar hotfixed this two days ago and the pinned comment still claims it works.”", note: "Skepticism and claim debunking surge by +8.6 pp in newest comments as outdated tutorials remain top-ranked." },
     { key: "frustrated_stuck", src: "efficacy", short: ["Frustrated", "/ Stuck"], lbl: "Frustrated / Stuck Efficacy", abcs: "ABCs Ch. Y (Yes I Can)", quote: "“Spent an hour farming the sheriff spawn in Port Gellhorn and it despawned anyway. Giving up.”", note: "Learner frustration rises nearly 50% relative (10.7% → 15.9%) when brittle recipes fail without causal mental models." },
     { key: "mastery_confident", src: "efficacy", short: ["Mastery", "Efficacy"], lbl: "Mastery / Confident Efficacy", abcs: "ABCs Ch. Y (Yes I Can)", quote: "“Got the unmarked Bison registered on my second attempt — stored safely in my La Perle garage!”", note: "Expressed mastery drops sharply (−5.5 pp) between the early upvoted wave and post-patch arrivals." },
     { key: "peer_teaching_scaffolding", src: "response_types", short: ["Peer", "Teaching"], lbl: "Peer Teaching / Scaffolding", abcs: "ABCs Ch. T & L", quote: "“You have to finish Randy’s Chapter 3 mission for the Keyless Cloner first, then unhook the trailer outside.”", note: "Early helpful peers move on to newer glitches, causing peer-scaffolding rates to fall by −7.9 pp right when novices need help most." },
@@ -869,19 +878,18 @@
     self_efficacy_framing: "Self-Efficacy Framing (0–2)",
     procedural_complexity: "Procedural Complexity (0–3)",
     undoing_misconceptions: "Undoing Misconceptions (0–2)",
-    analogy_or_mental_model: "Analogy / Mental Model (0–2)",
-    pedagogical_role: "Pedagogical Role (categorical)",
+    analogy_or_prior_knowledge: "Analogy / Prior Knowledge (0–2)",
+    artifact_role: "Artifact Role (categorical)",
     causal_mechanism_depth: "Causal Mechanism Depth (0–3)",
     contrasting_cases: "Contrasting Cases (0–1)",
     community_norms_epistemic: "Epistemic Norms (0–2)",
-    retrieval_or_self_test_prompt: "Retrieval / Self-Test (0–1)",
     // Comments
     reports_empirical_test: "Reports Empirical Test (0–1)",
-    mentions_patch_or_update: "Mentions Patch / Update (0–1)",
+    mentions_patch_or_version: "Mentions Patch / Version (0–1)",
     challenges_or_debunks_claim: "Challenges / Debunks Claim (0–1)",
-    proposes_transfer_or_variant: "Proposes Transfer Variant (0–1)",
+    shows_transfer_or_innovation: "Transfer / Innovation Variant (0–1)",
     collaborative_norm_signal: "Collaborative Norm Signal (0–1)",
-    self_efficacy_signal: "Self-Efficacy Signal (4-class)",
+    self_efficacy_valence: "Self-Efficacy Valence (4-class)",
     learner_response_type: "Learner Response Type (7-class)",
     provides_corrective_feedback: "Corrective Feedback (0–2)",
     shows_self_explanation_or_mechanism: "Causal / Self-Explanation (0–1)",
