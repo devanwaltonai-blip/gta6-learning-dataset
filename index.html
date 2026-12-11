@@ -3,192 +3,292 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Gamers Learn Complex Exploits · GTA 6 Informal Learning Dataset</title>
-<meta name="description" content="Explore 922 GTA 6 glitch tutorials & inquiries and 15,956 coded community responses across YouTube, Reddit, TikTok, and X/Twitter, grounded in The ABCs of How We Learn.">
+<title>Leonida Exploit Lab · GTA 6 Informal Learning Dataset (v3.0)</title>
+<meta name="description" content="Interactive learning-science explorer for 922 GTA 6 glitch tutorials & inquiries and 15,956 coded community responses across YouTube, Reddit, TikTok, and X/Twitter.">
 <link rel="stylesheet" href="style.css">
 <script src="site_data.js" defer></script>
 <script src="explore.js" defer></script>
 </head>
 <body>
+<div class="grid-backdrop" aria-hidden="true"></div>
+
 <header>
   <a class="brand" href="#">
-    <svg viewBox="0 0 44 36" width="40" height="34" aria-hidden="true">
-      <path fill="#007653" d="M2 10Q2 2 11 2H23Q31 2 31 10V15Q31 23 22 23H13L5 30V22Q2 20 2 15Z"/>
-      <path fill="#c85a17" d="M16 15Q16 8 25 8H35Q43 8 43 17V21Q43 27 39 29V35L31 29H25Q16 29 16 21Z"/>
-      <path fill="#142b29" d="M16 23V15Q16 8 25 8H31V15Q31 23 22 23Z"/>
+    <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+      <rect x="2" y="2" width="36" height="36" rx="10" fill="#121625" stroke="#2ee6d6" stroke-width="1.6"/>
+      <path d="M10 27 L17 16 L23 21 L30 11" fill="none" stroke="#2ee6d6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 17 L18 22 L24 24 L30 27" fill="none" stroke="#ff4f79" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 2.5"/>
+      <circle cx="30" cy="11" r="3.2" fill="#ffbe46"/>
     </svg>
-    GTA 6 Informal Learning
+    <span>
+      Leonida Exploit Lab
+      <span class="brand-sub">GTA 6 Informal Learning · v3.0</span>
+    </span>
   </a>
   <nav>
-    <a href="#explore">Patch Decay</a>
-    <a href="#ratchet">Ratchet</a>
-    <a href="#dyads">Peer Tutoring</a>
-    <a href="#figures">Figures</a>
-    <a href="#files">Files</a>
-    <a href="https://github.com/devanwaltonai-blip/gta6-learning-dataset">GitHub ↗</a>
+    <a href="#quadrant">922-Artifact Map</a>
+    <a href="#decay">Patch Decay</a>
+    <a href="#dyads">Peer Dyads</a>
+    <a href="#platforms">ABCs Radar</a>
+    <a href="#files">Download</a>
+    <a class="nav-gh" href="https://github.com/devanwaltonai-blip/gta6-learning-dataset">GitHub ↗</a>
   </nav>
 </header>
 
 <main>
+<!-- HERO -->
 <div class="hero">
-  <div class="intro">
-    <div class="edition">Learning science dataset <span>Version 3.0</span></div>
-    <h1>How gamers learn<br>complex exploits</h1>
-    <p>When players try to register normally <strong>unregisterable vehicles</strong> in <em>GTA 6</em>—police cruisers, Rhino tanks, monster trucks, locked race cars—they rely on brittle multi-step glitches while Rockstar ships patches every week.</p>
-    <p>Grounded in <em>The ABCs of How We Learn</em>, this open dataset links <strong>922 study artifacts</strong> across <strong>YouTube, Reddit, TikTok, and X/Twitter</strong> with <strong>15,956 coded community responses</strong> and <strong>3,427 multi-turn peer-tutoring dyads</strong>.</p>
+  <div>
+    <div class="kicker"><span class="dot"></span>Open Learning Science Dataset · Dec 2026</div>
+    <h1>Teaching <em>brittle exploits</em> against a live patch clock</h1>
+    <p class="hero-lead">How do gamers learn to register normally <strong>unregisterable vehicles</strong> in <em>GTA 6</em>—police cruisers, Rhino tanks, monster trucks, locked race cars—while Rockstar ships hotfixes every week?</p>
+    <p>Grounded in <em>The ABCs of How We Learn</em> (Schwartz, Tsang, &amp; Blair, 2016), this multi-platform corpus pairs <strong>922 timestamped study artifacts</strong> across <strong>YouTube, Reddit, TikTok, and X/Twitter</strong> with <strong>15,956 coded learner responses</strong> and <strong>3,427 multi-turn peer-tutoring dyads</strong>.</p>
     <div class="actions">
-      <a class="primary" href="gta6-learning-v3.zip" download>Download v3.0 bundle <span>↓</span></a>
-      <a href="#figures">Inspect 6 figures ↓</a>
+      <a class="btn-primary" href="gta6-learning-v3.zip" download>Download v3.0 Bundle (ZIP) <span>↓</span></a>
+      <a class="btn-ghost" href="#quadrant">Explore all 922 artifacts ↓</a>
     </div>
-    <div class="stats-strip">
-      <div class="stat"><b>922</b><span>In-study artifacts (100% ISO dates)</span></div>
-      <div class="stat"><b>15,956</b><span>Coded learner comments &amp; replies</span></div>
-      <div class="stat"><b>3,427</b><span>Linked parent → reply dyads</span></div>
-      <div class="stat"><b>4</b><span>Platforms (YT, Reddit, TT, X)</span></div>
+    <div class="kpi-strip">
+      <div class="kpi"><b class="c-cyan">922</b><span>In-study artifacts (100% ISO dates)</span></div>
+      <div class="kpi"><b class="c-coral">94.0%</b><span>High-complexity glitches &lt;1.0 causal</span></div>
+      <div class="kpi"><b class="c-gold">15,956</b><span>Coded learner comments &amp; replies</span></div>
+      <div class="kpi"><b>3,427</b><span>Anonymized parent → reply dyads</span></div>
     </div>
   </div>
 
-  <figure class="widget" id="explore">
-    <h2>What happens after a patch?</h2>
-    <label for="reaction">Compare top (early) vs. newest (post-patch) comments on 145 matched YouTube glitch videos</label>
-    <select id="reaction">
-      <option value="patch_or_edge_case_audit">Audit patch status or edge cases</option>
-      <option value="challenges_or_debunks_claim">Challenge or debunk the tutorial</option>
-      <option value="peer_teaching_scaffolding">Teach or scaffold another learner</option>
-      <option value="frustrated_stuck">Express frustration or getting stuck</option>
-      <option value="mastery_confident">Report mastery or confidence</option>
-      <option value="reports_empirical_test">Report a firsthand empirical test</option>
-    </select>
-    <div id="example" aria-live="polite"></div>
-    <div class="pair" aria-live="polite" aria-atomic="true">
-      <div class="group">
-        <h3>Top comments (early)</h3>
-        <div class="rate"></div>
-        <div class="grid" aria-hidden="true"></div>
-        <div class="base"></div>
-      </div>
-      <div class="group">
-        <h3>Newest (post-patch)</h3>
-        <div class="rate"></div>
-        <div class="grid" aria-hidden="true"></div>
-        <div class="base"></div>
-      </div>
+  <!-- HERO INTERACTIVE TELEMETRY: PATCH COMPLEXITY RATCHET -->
+  <div class="panel" id="ratchet">
+    <div class="panel-head">
+      <span class="tag-mono">Telemetry 01 · Patch Complexity Ratchet</span>
+      <span style="font:600 12px/1 var(--mono);color:var(--muted)">Nov 19 → Dec 10, 2026</span>
     </div>
-    <div id="delta-pill" class="delta-pill"></div>
-    <figcaption>Each bubble represents 1% of top-level comments in that stream across the same 145 YouTube videos, captured 48 hours after Rockstar Title Update 1.003.001 (Dec 8, 2026).</figcaption>
-    <details>
-      <summary>Compare across all four platforms &amp; nested replies</summary>
-      <div id="all-platforms"></div>
-    </details>
-    <noscript>Patch/edge-case auditing rose from 13.7% in top comments (n=4,402) to 25.9% in newest comments (n=1,582) on the same 145 YouTube glitch videos (p &lt; 10⁻²⁸). Enable JavaScript to explore all metrics.</noscript>
-  </figure>
+    <svg id="ratchet-svg" viewBox="0 0 560 220" role="img" aria-label="Procedural complexity rises across Rockstar patch eras while causal mechanism depth falls"></svg>
+    <div class="era-tabs" role="group" aria-label="Select Rockstar patch era">
+      <button type="button" class="era-btn" data-era="launch_1_002" aria-pressed="false">
+        <small>Nov 19–29</small>
+        <b>Launch v1.002</b>
+        <span>n=374 · Comp 1.43</span>
+      </button>
+      <button type="button" class="era-btn" data-era="patch_1_003_000" aria-pressed="false">
+        <small>Nov 30–Dec 7</small>
+        <b>Patch 1.003.000</b>
+        <span>n=253 · Comp 1.73</span>
+      </button>
+      <button type="button" class="era-btn" data-era="patch_1_003_001" aria-pressed="true">
+        <small>Dec 8–10</small>
+        <b>Patch 1.003.001</b>
+        <span>n=273 · Comp 1.98</span>
+      </button>
+    </div>
+    <div id="era-detail" class="era-detail" aria-live="polite"></div>
+  </div>
 </div>
 
-<section id="ratchet" class="wide">
-  <h2>The complexity ratchet &amp; “symbol pushing” gap</h2>
-  <p>In <em>The ABCs of How We Learn</em> (Ch. K &amp; W), Schwartz, Tsang, &amp; Blair warn that teaching procedures without explaining <em>why</em> they work produces fragile routine efficiency that breaks when conditions change. Across 529 high-complexity GTA 6 glitch tutorials (complexity ≥ 1.5/3), <strong>94.0% score below 1.0/3 on causal mechanism depth</strong>—and complexity climbs with every Rockstar patch.</p>
-  <div class="picker" role="group" aria-label="Choose comparison view">
-    <button type="button" data-mode="eras" aria-pressed="true">By Rockstar Patch Era</button>
-    <button type="button" data-mode="domains" aria-pressed="false">By GTA 6 Glitch Domain</button>
-    <button type="button" data-mode="benchmark" aria-pressed="false">Technical Benchmark &amp; r/gtaglitches</button>
-  </div>
-  <div class="card panel-grid">
+<!-- SECTION 1: LIVE 922-ARTIFACT EFFICIENCY VS INNOVATION QUADRANT -->
+<section id="quadrant">
+  <div class="sec-head">
     <div>
-      <h3 id="ratchet-title"></h3>
-      <div id="ratchet-bars"></div>
+      <span class="sec-num">01 · Efficiency vs. Innovation (ABCs Ch. K &amp; W)</span>
+      <h2>Every study artifact, plotted live</h2>
     </div>
-    <div>
-      <h3>How to read the bars</h3>
-      <p><span style="color:#4c72b0;font-weight:700">Blue bar</span> = <strong>Procedural Complexity</strong> (0–3): chained steps, RNG triggers, and state-machine fragility.</p>
-      <p><span style="color:#c44e52;font-weight:700">Red bar</span> = <strong>Causal Mechanism Depth</strong> (0–3): explaining <em>why</em> the game engine allows or blocks the exploit.</p>
-      <div id="ratchet-note" class="callout warn"></div>
+    <p>Filter all <strong>922 study artifacts</strong> by platform, glitch domain, or specialized community. Hover any point to inspect its tri-model ABCs scores—or click to open the original YouTube, Reddit, TikTok, or X source.</p>
+  </div>
+
+  <div class="panel">
+    <div class="chips" id="scatter-filters" role="group" aria-label="Filter artifacts on scatter plot">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All 922 Artifacts</button>
+      <button type="button" class="chip" data-filter="dom:0" aria-pressed="false">Unregisterable Vehicles (144)</button>
+      <button type="button" class="chip" data-filter="dom:2" aria-pressed="false">Money Duplication (266)</button>
+      <button type="button" class="chip" data-filter="dom:3" aria-pressed="false">God Mode &amp; OOB (116)</button>
+      <button type="button" class="chip" data-filter="dom:1" aria-pressed="false">Vehicle Reg. Mechanics (143)</button>
+      <button type="button" class="chip gold-active" data-filter="flag:tech" aria-pressed="false">Technical Benchmark (110)</button>
+      <button type="button" class="chip coral-active" data-filter="flag:gtagl" aria-pressed="false">r/gtaglitches (24)</button>
+      <button type="button" class="chip" data-filter="plat:0" aria-pressed="false">YouTube</button>
+      <button type="button" class="chip" data-filter="plat:1" aria-pressed="false">Reddit</button>
+      <button type="button" class="chip" data-filter="plat:2" aria-pressed="false">TikTok</button>
+      <button type="button" class="chip" data-filter="plat:3" aria-pressed="false">X / Twitter</button>
+    </div>
+
+    <div class="quad-layout">
+      <svg id="scatter-svg" viewBox="0 0 640 420" role="img" aria-label="Interactive scatter plot of Procedural Complexity versus Causal Mechanism Depth across 922 GTA 6 artifacts"></svg>
+      <div class="inspector">
+        <div class="metric-box">
+          <div id="quad-count" class="big cyan">922</div>
+          <span id="quad-sub" class="lbl">artifacts matching filter</span>
+        </div>
+        <div class="metric-box">
+          <div id="quad-blind" class="big coral">94.0%</div>
+          <span id="quad-blind-lbl" class="lbl">of high-complexity items (≥1.5) score &lt;1.0 on causal depth (“blind symbol pushing”)</span>
+        </div>
+        <div class="point-card" id="point-card" aria-live="polite">
+          <h4>Artifact Inspector</h4>
+          <p>Hover or click any dot on the map to inspect its platform, glitch domain, ABCs scores, and source link.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="dyads" class="wide">
-  <h2>Multi-turn peer tutoring inside nested replies</h2>
-  <p>Collecting matched nested replies (<code>reply_depth = 1</code>) on YouTube (1,233) and TikTok (1,409) alongside Reddit’s threaded trees (912 depth 1–2) revealed <strong>TikTok’s hidden peer tutoring</strong> (jumping 2.5× from 6.2% at depth 0 to 15.4% in nested replies) and yielded <strong>3,427 anonymized parent → reply dyads</strong>.</p>
-  <div class="picker" role="group" aria-label="Choose parent comment move">
-    <button type="button" data-parent="troubleshooting_failure" aria-pressed="true">Stuck / Question (n=934)</button>
-    <button type="button" data-parent="peer_teaching_scaffolding" aria-pressed="false">Peer Teaching (n=521)</button>
-    <button type="button" data-parent="patch_or_edge_case_audit" aria-pressed="false">Patch Audit (n=551)</button>
-    <button type="button" data-parent="causal_theorizing_or_transfer" aria-pressed="false">Causal / Transfer Idea (n=230)</button>
-    <button type="button" data-parent="replication_success" aria-pressed="false">Success Report (n=110)</button>
-  </div>
-  <div class="card panel-grid">
+<!-- SECTION 2: TOP VS NEWEST POST-PATCH DECAY DUMBBELL CHART -->
+<section id="decay">
+  <div class="sec-head">
     <div>
-      <h3>Direct reply distribution (Depth + 1)</h3>
-      <div id="dyad-bars"></div>
+      <span class="sec-num">02 · Temporal Decay Under Adversarial Change</span>
+      <h2>What breaks 48 hours after a Rockstar patch</h2>
     </div>
+    <p>Across <strong>145 matched YouTube glitch tutorials</strong>, comparing early upvoted <code>top</code> comments (n=4,402) against recent <code>newest</code> comments (n=1,582) after Title Update 1.003.001 reveals a double collapse: recipes break right as early peer helpers move on.</p>
+  </div>
+
+  <div class="panel decay-layout">
+    <div id="dumbbell-list" role="listbox" aria-label="Post-patch comment shifts"></div>
+    <div class="decay-quote" id="decay-detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- SECTION 3: MULTI-TURN PEER TUTORING DYADS & DEPTH-1 LIFT -->
+<section id="dyads">
+  <div class="sec-head">
     <div>
-      <h3>What learners do next</h3>
-      <div id="dyad-summary" class="callout"></div>
-      <p style="margin-top:16px">Every dyad edge is linked via release-local anonymized keys (<code>parent_comment_key</code> → <code>comment_key</code>) with zero usernames or platform comment IDs, plus an <code>is_op_reply</code> indicator showing that <strong>34.8%</strong> of nested Reddit replies come from the original poster versus <strong>6.0%</strong> on TikTok and <strong>3.2%</strong> on YouTube.</p>
+      <span class="sec-num">03 · Distributed Peer Tutoring (ABCs Ch. F, L, T)</span>
+      <h2>Inside 3,427 multi-turn reply dyads</h2>
+    </div>
+    <p>Collecting matched <code>reply_depth = 1</code> replies across YouTube (1,233) and TikTok (1,409) alongside Reddit (912) exposed <strong>TikTok’s hidden peer tutoring</strong> (2.5× higher inside nested replies) and mapped how learners rescue stuck peers.</p>
+  </div>
+
+  <div class="panel">
+    <div class="chips" id="dyad-chips" role="group" aria-label="Choose parent learner move">
+      <button type="button" class="chip" data-parent="troubleshooting_failure" aria-pressed="true">Stuck / Question (934)</button>
+      <button type="button" class="chip" data-parent="peer_teaching_scaffolding" aria-pressed="false">Peer Teaching (521)</button>
+      <button type="button" class="chip coral-active" data-parent="patch_or_edge_case_audit" aria-pressed="false">Patch Audit (551)</button>
+      <button type="button" class="chip gold-active" data-parent="causal_theorizing_or_transfer" aria-pressed="false">Causal / Transfer (230)</button>
+      <button type="button" class="chip" data-parent="replication_success" aria-pressed="false">Success Report (110)</button>
+    </div>
+
+    <div class="dyad-layout">
+      <div>
+        <svg id="dyad-svg" viewBox="0 0 680 330" role="img" aria-label="Flow diagram from parent comment move to direct reply moves"></svg>
+        <div id="dyad-callout" style="margin-top:12px;font-size:14.5px;color:var(--muted)" aria-live="polite"></div>
+      </div>
+      <div>
+        <span class="tag-mono">Depth-0 → Depth ≥ 1 Peer-Teaching Lift</span>
+        <div class="lift-grid" id="lift-grid"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="figures" class="wide">
-  <h2>Six publication figures</h2>
-  <p>Switch through all six high-resolution charts generated directly from the v3.0 public release tables. Each figure is available as PNG and vector PDF in the repository.</p>
-  <div class="picker" role="group" aria-label="Choose publication figure">
-    <button type="button" aria-pressed="true">1. Four-Platform ABCs</button>
-    <button type="button" aria-pressed="false">2. Efficiency vs. Innovation</button>
-    <button type="button" aria-pressed="false">3. Post-Patch Decay</button>
-    <button type="button" aria-pressed="false">4. Depth Lift &amp; Dyads</button>
-    <button type="button" aria-pressed="false">5. Learner Discourse</button>
-    <button type="button" aria-pressed="false">6. Pedagogy → Discourse</button>
-  </div>
-  <div class="fig-stage">
-    <img id="fig-img" src="figures/fig1_platform_abcs.png" alt="Cross-Platform ABCs Learning Mechanics">
-    <div class="fig-meta">
-      <h3 id="fig-title"></h3>
-      <a id="fig-pdf" href="figures/fig1_platform_abcs.pdf" download>Download vector PDF ↓</a>
+<!-- SECTION 4: 4-PLATFORM ABCS RADAR + 6 PUBLICATION FIGURES -->
+<section id="platforms">
+  <div class="sec-head">
+    <div>
+      <span class="sec-num">04 · Media Affordances &amp; Publication Figures</span>
+      <h2>Four platforms, nine ABCs mechanics</h2>
     </div>
-    <p id="fig-cap"></p>
+    <p>Toggle platforms on the 9-axis radar to compare pedagogical footprints directly, or browse all six publication-grade figures (available as PNG and vector PDF).</p>
+  </div>
+
+  <div class="radar-gallery">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="tag-mono">9-Axis ABCs Radar (Normalized 0–1)</span>
+      </div>
+      <div class="chips" id="radar-toggles" role="group" aria-label="Toggle platforms on radar chart">
+        <button type="button" class="chip" data-plat="youtube" aria-pressed="true">YouTube (431)</button>
+        <button type="button" class="chip" data-plat="reddit" aria-pressed="true">Reddit (196)</button>
+        <button type="button" class="chip" data-plat="tiktok" aria-pressed="true">TikTok (243)</button>
+        <button type="button" class="chip" data-plat="x" aria-pressed="false">X / Twitter (52)</button>
+      </div>
+      <svg id="radar-svg" viewBox="0 0 460 400" role="img" aria-label="Nine-axis radar chart comparing ABCs learning mechanics across platforms"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="tag-mono gold">Publication Figures (PNG + Vector PDF)</span>
+      </div>
+      <div class="chips" id="fig-chips" role="group" aria-label="Choose publication figure">
+        <button type="button" class="chip gold-active" aria-pressed="true">1. 4-Platform ABCs</button>
+        <button type="button" class="chip gold-active" aria-pressed="false">2. Efficiency Gap</button>
+        <button type="button" class="chip gold-active" aria-pressed="false">3. Patch Decay</button>
+        <button type="button" class="chip gold-active" aria-pressed="false">4. Dyads &amp; Lift</button>
+        <button type="button" class="chip gold-active" aria-pressed="false">5. Discourse</button>
+        <button type="button" class="chip gold-active" aria-pressed="false">6. Pedagogy → Reply</button>
+      </div>
+      <div class="fig-frame">
+        <img id="fig-img" src="figures/fig1_platform_abcs.png" alt="Cross-Platform ABCs Learning Mechanics">
+      </div>
+      <div class="fig-bar">
+        <h3 id="fig-title"></h3>
+        <a id="fig-pdf" href="figures/fig1_platform_abcs.pdf" download>Vector PDF ↓</a>
+      </div>
+      <p id="fig-cap" style="margin-top:8px;font-size:14.5px"></p>
+    </div>
   </div>
 </section>
 
+<!-- SECTION 5: RELIABILITY, PATCH LOG & DOWNLOADS -->
 <section id="files">
-  <h2>Download the data</h2>
-  <div>
-    <a class="file" download href="gta6-learning-v3.zip"><div><b>Complete v3.0 release bundle</b><span>All CSV/JSON tables, patch log, docs, verify.py, and quickstart script</span></div><span class="tag">ZIP ↓</span></a>
-    <a class="file" download href="data/artifacts.csv"><div><b>Artifacts table</b><span>1,489 collected, 1,317 tri-model coded, 922 in-study across YouTube, Reddit, TikTok &amp; X</span></div><span class="tag">CSV ↓</span></a>
-    <a class="file" download href="data/comments.csv"><div><b>Community responses &amp; reply dyads</b><span>15,956 coded comments across 618 study artifacts with 3,427 anonymized parent links</span></div><span class="tag">CSV ↓</span></a>
-    <a class="file" download href="data/patch_timeline.csv"><div><b>GTA 6 Rockstar patch timeline</b><span>Verified Nov 19 launch and Title Updates 1.003.000 (Nov 30) &amp; 1.003.001 (Dec 8)</span></div><span class="tag">CSV ↓</span></a>
-    <a class="file" download href="data/reliability.json"><div><b>Tri-model agreement &amp; calibration</b><span>Krippendorff’s α, pairwise r, and per-provider means (1,317 artifacts &amp; 4,252 comments)</span></div><span class="tag">JSON ↓</span></a>
-    <a class="file" href="https://github.com/devanwaltonai-blip/gta6-learning-dataset/blob/main/CODEBOOK.md"><div><b>Codebook &amp; field definitions</b><span>Schema, join keys, duplicate flags, clone clusters, and missingness conventions</span></div><span class="tag">Read ↗</span></a>
-    <a class="file" href="https://github.com/devanwaltonai-blip/gta6-learning-dataset/blob/main/RUBRIC.md"><div><b>ABCs learning-science rubric</b><span>Exact prompts and scale anchors for 15 artifact and 9 comment dimensions</span></div><span class="tag">Read ↗</span></a>
+  <div class="sec-head">
+    <div>
+      <span class="sec-num">05 · Open Data, Reliability &amp; Patch Ground Truth</span>
+      <h2>Inspect, verify, and download</h2>
+    </div>
+    <p>Every artifact (1,317) and a 4-platform comment panel (4,252) were coded independently by <code>gemini-decision-1</code>, <code>gpt-6-luna</code>, and <code>jev-latest</code>. Raw text and commenter IDs are stripped for privacy.</p>
   </div>
-</section>
 
-<section id="methods">
-  <h2>How the dataset was built</h2>
-  <div>
-    <h3>1,489 multi-platform artifacts collected</h3>
-    <p>Collected via Monid AI across YouTube (542), TikTok (440), Reddit (378, including <code>r/gtaglitches</code>), and X/Twitter (129), spanning unregisterable-vehicle glitches, vehicle-registration mechanics, duplication exploits, OOB/speedrun skips, debunking/mythbusters, creator catalogs, and a dedicated technical/engine benchmark.</p>
-    <h3>1,317 artifacts &amp; 4,252 comments tri-model coded</h3>
-    <p>Three independent calibrated decision models (<code>gemini-decision-1</code>, <code>gpt-6-luna</code>, <code>jev-latest</code>) independently scored every text-complete artifact and a stratified 4-platform comment panel. Krippendorff’s α reaches <strong>0.90</strong> (JIT scaffolding), <strong>0.89</strong> (glitch domain, empirical test reports), <strong>0.85</strong> (worked examples, patch mentions), and <strong>0.76</strong> (causal mechanism depth).</p>
-    <h3>922 in-study artifacts &amp; 15,956 linked responses</h3>
-    <p>Filter <code>in_study == 1</code> (and optionally <code>is_primary_copy == 1</code> for the 902 deduplicated primary copies) and join <code>comments.csv</code> on exact <code>artifact_id</code>. Blind human-validation audit sheets and <code>pipeline/eval_human_audit.py</code> are included for human-vs-model calibration.</p>
-    <p><a href="https://github.com/devanwaltonai-blip/gta6-learning-dataset#quickstart">Run verify.py and the Python quickstart ↗</a></p>
-  </div>
-</section>
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="tag-mono">Tri-Model Krippendorff’s α</span>
+        <div class="chips" style="margin:0" id="rel-tabs">
+          <button type="button" class="chip" data-rel="artifacts" aria-pressed="true">Artifacts (1,317)</button>
+          <button type="button" class="chip" data-rel="comments" aria-pressed="false">Comments (4,252)</button>
+        </div>
+      </div>
+      <div id="rel-bars"></div>
 
-<section>
-  <h2>Privacy &amp; citation</h2>
-  <div>
-    <p>Public creator handles, subreddit names, and canonical URLs are retained for provenance. Individual Reddit post authors, commenter usernames, original platform comment IDs, raw transcripts, raw comment text, and media files are omitted from the public release. Please do not attempt to re-identify anonymous commenters.</p>
-    <p><strong>Theoretical grounding</strong><br>Schwartz, D. L., Tsang, J. M., &amp; Blair, K. P. (2016). <em>The ABCs of How We Learn: 26 Scientifically Proven Approaches, How They Work, and When to Use Them</em>. W. W. Norton &amp; Company.</p>
-    <p><strong>Suggested dataset citation</strong><br>How Gamers Learn Complex Exploits: A Multi-Platform Informal Learning Dataset of GTA 6 Glitches (Version 3.0, December 2026). <a href="https://github.com/devanwaltonai-blip/gta6-learning-dataset">GitHub repository ↗</a></p>
+      <h3 style="margin-top:26px;font-size:16px">Verified Rockstar Patch Log (<code>patch_timeline.csv</code>)</h3>
+      <table class="patch-table">
+        <thead><tr><th>Date (UTC)</th><th>Version</th><th>Milestone</th></tr></thead>
+        <tbody id="patch-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="file-list">
+      <a class="file-item zip" download href="gta6-learning-v3.zip">
+        <div><b>Complete v3.0 Release Bundle</b><span>All CSV/JSON tables, patch log, docs, verify.py &amp; Python explorer (831 KB)</span></div>
+        <span class="file-badge">ZIP ↓</span>
+      </a>
+      <a class="file-item" download href="data/artifacts.csv">
+        <div><b>artifacts.csv</b><span>1,489 collected · 1,317 tri-model coded · 922 in-study · exact ISO dates &amp; clone clusters</span></div>
+        <span class="file-badge">CSV ↓</span>
+      </a>
+      <a class="file-item" download href="data/comments.csv">
+        <div><b>comments.csv</b><span>15,956 coded comments across 618 artifacts · 3,427 anonymized parent_comment_key edges</span></div>
+        <span class="file-badge">CSV ↓</span>
+      </a>
+      <a class="file-item" download href="data/patch_timeline.csv">
+        <div><b>patch_timeline.csv</b><span>GTA 6 launch &amp; Rockstar Title Update dates (1.002 → 1.003.000 → 1.003.001)</span></div>
+        <span class="file-badge">CSV ↓</span>
+      </a>
+      <a class="file-item" download href="data/reliability.json">
+        <div><b>reliability.json</b><span>Krippendorff’s α, pairwise r, exact agreement &amp; per-provider calibration means</span></div>
+        <span class="file-badge">JSON ↓</span>
+      </a>
+      <a class="file-item" href="https://github.com/devanwaltonai-blip/gta6-learning-dataset/blob/main/CODEBOOK.md">
+        <div><b>CODEBOOK.md &amp; RUBRIC.md</b><span>Full field schema and ABCs-grounded scoring prompts with chapter citations</span></div>
+        <span class="file-badge">Docs ↗</span>
+      </a>
+      <a class="file-item" href="https://github.com/devanwaltonai-blip/gta6-learning-dataset/blob/main/DATASET_CARD.md">
+        <div><b>DATASET_CARD.md &amp; Human Validation Protocol</b><span>Sampling frame, privacy redactions, calibration notes &amp; blind audit evaluator</span></div>
+        <span class="file-badge">Card ↗</span>
+      </a>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <span>GTA 6 Informal Learning Dataset · v3.0 · December 2026</span>
-  <a href="#">Back to top ↑</a>
+  <span><strong>Leonida Exploit Lab</strong> · GTA 6 Informal Learning Dataset v3.0 · Grounded in Schwartz, Tsang, &amp; Blair (2016)</span>
+  <span>Public links retained; viewer PII, raw transcripts &amp; comment text omitted · <a href="https://github.com/devanwaltonai-blip/gta6-learning-dataset">GitHub ↗</a></span>
 </footer>
 </body>
 </html>
