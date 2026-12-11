@@ -87,8 +87,8 @@
       kNode.addEventListener("click", () => selectEra(k));
       ratchetSvg.appendChild(cNode);
       ratchetSvg.appendChild(kNode);
-      ratchetSvg.appendChild(el("text", { x: cx, y: cy - 12, fill: "#2ee6d6", "font-size": 12, "font-weight": 700, "font-family": "ui-monospace,monospace", "text-anchor": "middle" }, cv.toFixed(2)));
-      ratchetSvg.appendChild(el("text", { x: kx, y: ky - 11, fill: "#ff4f79", "font-size": 12, "font-weight": 700, "font-family": "ui-monospace,monospace", "text-anchor": "middle" }, kv.toFixed(2)));
+      ratchetSvg.appendChild(el("text", { x: cx, y: cy - 12, fill: "#2ee6d6", "font-size": 12, "font-weight": 700, "font-family": "ui-monospace,monospace", "text-anchor": "middle" }, (cv + 1e-9).toFixed(2)));
+      ratchetSvg.appendChild(el("text", { x: kx, y: ky - 11, fill: "#ff4f79", "font-size": 12, "font-weight": 700, "font-family": "ui-monospace,monospace", "text-anchor": "middle" }, (kv + 1e-9).toFixed(2)));
     });
   }
 
@@ -406,7 +406,7 @@
 
   function renderRadar() {
     radarSvg.innerHTML = "";
-    const cx = 230, cy = 200, maxR = 136;
+    const cx = 270, cy = 210, maxR = 132;
     const n = RADAR_AXES.length;
     const angle = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
 
@@ -420,9 +420,9 @@
       const a = angle(i);
       const x2 = cx + Math.cos(a) * maxR, y2 = cy + Math.sin(a) * maxR;
       radarSvg.appendChild(el("line", { x1: cx, y1: cy, x2, y2, stroke: "#1f2740" }));
-      const lx = cx + Math.cos(a) * (maxR + 24), ly = cy + Math.sin(a) * (maxR + 18);
+      const lx = cx + Math.cos(a) * (maxR + 22), ly = cy + Math.sin(a) * (maxR + 18);
       const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : Math.cos(a) > 0 ? "start" : "end";
-      radarSvg.appendChild(el("text", { x: lx, y: ly + 4, fill: "#9aa5bf", "font-size": 10.5, "font-weight": 600, "text-anchor": anchor }, lbl));
+      radarSvg.appendChild(el("text", { x: lx, y: ly + 4, fill: "#9aa5bf", "font-size": 11, "font-weight": 600, "text-anchor": anchor }, lbl));
     });
 
     // Platform polygons

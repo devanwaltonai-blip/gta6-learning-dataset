@@ -263,8 +263,8 @@ section{padding:64px 0;border-top:1px solid var(--border);scroll-margin-top:76px
 
 /* Section 6: Reliability + Downloads */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.rel-row{display:grid;grid-template-columns:190px 1fr 48px;gap:10px;align-items:center;margin-bottom:9px;font-size:13.5px}
-.rel-row code{font:500 12px/1 var(--mono);color:var(--ink);background:none;padding:0}
+.rel-row{display:grid;grid-template-columns:255px 1fr 48px;gap:12px;align-items:center;margin-bottom:9px;font-size:13.5px}
+.rel-row code{font:500 11.5px/1.2 var(--mono);color:var(--ink);background:none;padding:0;overflow-wrap:anywhere}
 .rel-track{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
 .rel-track div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
 .rel-val{font:700 12.5px/1 var(--mono);color:var(--cyan);text-align:right}
