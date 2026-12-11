@@ -46,27 +46,31 @@
   }
 
   function stepsBand(v) {
-    if (v >= 2.25) return "Fragile 5+ step chain";
-    if (v >= 1.5) return "Multi-step exploit";
-    if (v >= 0.75) return "Simple 1–2 step trick";
+    const r = Math.round(v * 10) / 10;
+    if (r >= 2.3) return "Fragile 5+ step chain";
+    if (r >= 1.5) return "Multi-step exploit";
+    if (r >= 0.8) return "Simple 1–2 step trick";
     return "Single normal action";
   }
 
   function whyBand(v) {
-    if (v >= 2.0) return "Explains game logic";
-    if (v >= 1.0) return "Gives a brief hint";
+    const r = Math.round(v * 10) / 10;
+    if (r >= 2.0) return "Explains game logic";
+    if (r >= 1.0) return "Gives a brief hint";
     return "Steps only (no “why”)";
   }
 
   function demoBand(v) {
-    if (v >= 2.0) return "Full step-by-step demo";
-    if (v >= 1.0) return "Partial walkthrough";
+    const r = Math.round(v * 10) / 10;
+    if (r >= 2.0) return "Full step-by-step demo";
+    if (r >= 1.0) return "Partial walkthrough";
     return "No full walkthrough";
   }
 
   function hypeBand(v) {
-    if (v >= 2.0) return "Heavy clickbait hype";
-    if (v >= 1.0) return "Moderate hype";
+    const r = Math.round(v * 10) / 10;
+    if (r >= 2.0) return "Heavy clickbait hype";
+    if (r >= 1.0) return "Moderate hype";
     return "Calm / matter-of-fact";
   }
 
