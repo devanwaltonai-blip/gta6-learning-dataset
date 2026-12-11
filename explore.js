@@ -7,13 +7,13 @@
 
   const PLAT_NAMES = ["YouTube", "Reddit", "TikTok", "X / Twitter"];
   const DOM_NAMES = [
-    "Unregisterable Vehicles",
-    "Vehicle Reg. Mechanics",
-    "Money Duplication",
-    "God Mode & OOB",
-    "Other / Technical",
+    "Blocked Vehicles",
+    "Car Registration Rules",
+    "Money Glitches",
+    "God Mode & Wall Breaches",
+    "Other Mechanics & Deep Dives",
   ];
-  const ERA_NAMES = ["Pre-Launch", "Launch v1.002", "Patch 1.003.000", "Patch 1.003.001"];
+  const ERA_NAMES = ["Before Launch", "Game Launch", "Update 1.003.000", "Hotfix 1.003.001"];
 
   function el(tag, attrs = {}, text = null) {
     const n = document.createElementNS(SVG_NS, tag);
@@ -39,59 +39,55 @@
 
   function fmtP(p) {
     if (p == null) return "—";
-    if (p < 1e-12) return "< 10⁻¹²";
-    if (p < 1e-6) return "< 10⁻⁶";
+    if (p < 1e-6) return "< 0.000001";
     if (p < 0.001) return "< 0.001";
     if (p < 0.01) return "< 0.01";
     return p.toFixed(3);
   }
 
-  function complexityBand(v) {
+  function stepsBand(v) {
     if (v >= 2.25) return "Fragile 5+ step chain";
     if (v >= 1.5) return "Multi-step exploit";
-    if (v >= 0.75) return "1–2 step quirk / guide";
-    return "Simple / single action";
+    if (v >= 0.75) return "Simple 1–2 step trick";
+    return "Single normal action";
   }
 
-  function causalBand(v) {
-    if (v >= 2.0) return "Systems mental model";
-    if (v >= 1.0) return "Partial state hint";
-    return "Blind recipe (steps only)";
+  function whyBand(v) {
+    if (v >= 2.0) return "Explains game logic";
+    if (v >= 1.0) return "Gives a brief hint";
+    return "Steps only (no “why”)";
   }
 
-  function workedBand(v) {
-    if (v >= 2.0) return "Complete step-by-step";
+  function demoBand(v) {
+    if (v >= 2.0) return "Full step-by-step demo";
     if (v >= 1.0) return "Partial walkthrough";
-    return "No worked example";
+    return "No full walkthrough";
   }
 
   function hypeBand(v) {
-    if (v >= 2.0) return "Heavy clickbait / hype";
-    if (v >= 1.0) return "Moderate hype framing";
-    return "Matter-of-fact / mastery";
+    if (v >= 2.0) return "Heavy clickbait hype";
+    if (v >= 1.0) return "Moderate hype";
+    return "Calm / matter-of-fact";
   }
 
   // =========================================================================
-  // 1. FIGURE 1: OPEN-L MONOCHROME PATCH COMPLEXITY RATCHET
+  // 1. FIGURE 1: OPEN-L PATCH COMPLEXITY RATCHET
   // =========================================================================
   const ERA_META = {
     launch_1_002: {
-      short: "Launch v1.002",
+      short: "Game Launch",
       dates: "Nov 19–29",
-      title: "Launch Window · v1.002 (Nov 19–29, 2026)",
-      note: "Early discovery phase: simpler 1–2 step exploits and registration guides dominate (complexity 1.43/3), with the highest baseline causal explanation (0.46/3). Only 20.6% mention patches.",
+      note: "During launch week, simpler 1–2 step glitches dominate (1.43 out of 3), and explanations of why mechanics work start at their highest point (0.46 out of 3). Only 1 in 5 posts mention patches.",
     },
     patch_1_003_000: {
-      short: "Patch 1.003.000",
+      short: "Update 1.003.000",
       dates: "Nov 30–Dec 7",
-      title: "First Major Title Update · v1.003.000 (Nov 30–Dec 7, 2026)",
-      note: "Rockstar ships 117 fixes targeting Chapter 3 character-switching and progression bugs. Surviving exploit recipes climb in procedural complexity (1.73/3) while causal explanation drops (0.35/3).",
+      note: "Rockstar ships 117 bug fixes. The tricks that still work require more fragile steps (rising to 1.73), while explanations of why they work dip to 0.35.",
     },
     patch_1_003_001: {
-      short: "Patch 1.003.001",
+      short: "Hotfix 1.003.001",
       dates: "Dec 8–10",
-      title: "Exploit Hotfix · v1.003.001 (Dec 8–10, 2026)",
-      note: "Rockstar patches a major money exploit, phone-clipping OOB bugs, and Mod Shop traps. Post-patch workarounds hit peak complexity (1.98/3) and 50.9% mention patches, yet causal explanation falls to 0.30/3.",
+      note: "Rockstar patches a major money exploit and garage bugs. Surviving workarounds climb to 1.98 out of 3 in step fragility—and half mention patches—yet explanation depth falls to 0.30.",
     },
   };
 
@@ -105,41 +101,32 @@
     eraBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.era === activeEra)));
     ratchetSvg.innerHTML = "";
 
-    const ml = 58, mr = 24, mt = 38, mb = 44;
-    const W = 540, H = 245;
+    const ml = 56, mr = 22, mt = 38, mb = 44;
+    const W = 540, H = 235;
     const xPos = [122, 286, 450];
     const yScale = (v) => (H - mb) - (v / 3.0) * (H - mt - mb);
 
-    // Subtle highlight column for active era (muted pastel slate tint)
     const activeIdx = eraKeys.indexOf(activeEra);
     if (activeIdx >= 0) {
       ratchetSvg.appendChild(el("rect", {
-        x: xPos[activeIdx] - 32,
-        y: mt - 4,
-        width: 64,
-        height: (H - mb) - mt + 4,
-        fill: "#ebf0f3",
+        x: xPos[activeIdx] - 34, y: mt - 4, width: 68, height: (H - mb) - mt + 4, fill: "#ebf0f3",
       }));
     }
 
-    // Open-L Axes ONLY (Zero gridlines per Schwartz & Greeno line-chart rule)
+    // Open-L Axes ONLY (Zero gridlines)
     ratchetSvg.appendChild(el("line", { x1: ml, y1: mt, x2: ml, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
     ratchetSvg.appendChild(el("line", { x1: ml, y1: H - mb, x2: W - mr, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
 
-    // Outward Y ticks (4 clean ticks: 0, 1, 2, 3)
     [0, 1, 2, 3].forEach((v) => {
       const y = yScale(v);
       ratchetSvg.appendChild(el("line", { x1: ml - 5, y1: y, x2: ml, y2: y, stroke: "#111111", "stroke-width": 1.2 }));
-      ratchetSvg.appendChild(el("text", {
-        x: ml - 10, y: y + 4, fill: "#111111", "font-size": 11.5, "font-family": SANS, "text-anchor": "end",
-      }, v.toFixed(0)));
+      ratchetSvg.appendChild(el("text", { x: ml - 10, y: y + 4, fill: "#111111", "font-size": 11.5, "font-family": SANS, "text-anchor": "end" }, v.toFixed(0)));
     });
     ratchetSvg.appendChild(el("text", {
       x: 16, y: (mt + H - mb) / 2, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS,
       "text-anchor": "middle", transform: `rotate(-90 16 ${(mt + H - mb) / 2})`,
-    }, "Mean Rubric Score (0–3)"));
+    }, "Average Rating (0 to 3)"));
 
-    // Outward X ticks + labels
     eraKeys.forEach((k, i) => {
       const x = xPos[i];
       const isAct = k === activeEra;
@@ -152,21 +139,12 @@
       }, ERA_META[k].dates));
     });
 
-    const compPts = eraKeys.map((k, i) => [xPos[i], yScale(D.patch_eras[k].mean_procedural_complexity), D.patch_eras[k].mean_procedural_complexity]);
-    const causPts = eraKeys.map((k, i) => [xPos[i], yScale(D.patch_eras[k].mean_causal_depth), D.patch_eras[k].mean_causal_depth]);
+    const compPts = eraKeys.map((k, i) => [xPos[i], yScale(D.patch_eras[k].mean_procedural_complexity)]);
+    const causPts = eraKeys.map((k, i) => [xPos[i], yScale(D.patch_eras[k].mean_causal_depth)]);
 
-    // Series 1: Solid Black line (Procedural Complexity)
-    ratchetSvg.appendChild(el("polyline", {
-      points: compPts.map((p) => `${p[0]},${p[1]}`).join(" "),
-      fill: "none", stroke: "#000000", "stroke-width": 2.2,
-    }));
-    // Series 2: Dotted Black line (Causal Mechanism Depth)
-    ratchetSvg.appendChild(el("polyline", {
-      points: causPts.map((p) => `${p[0]},${p[1]}`).join(" "),
-      fill: "none", stroke: "#111111", "stroke-width": 1.9, "stroke-dasharray": "4 4",
-    }));
+    ratchetSvg.appendChild(el("polyline", { points: compPts.map((p) => `${p[0]},${p[1]}`).join(" "), fill: "none", stroke: "#000000", "stroke-width": 2.2 }));
+    ratchetSvg.appendChild(el("polyline", { points: causPts.map((p) => `${p[0]},${p[1]}`).join(" "), fill: "none", stroke: "#111111", "stroke-width": 1.9, "stroke-dasharray": "4 4" }));
 
-    // Markers (filled ● vs hollow ○)
     eraKeys.forEach((k, i) => {
       const isAct = k === activeEra;
       const [cx, cy] = compPts[i];
@@ -183,47 +161,41 @@
       ratchetSvg.appendChild(kDot);
     });
 
-    // Clean Boxed Legend (top-left inside whitespace)
-    ratchetSvg.appendChild(el("rect", { x: 68, y: 10, width: 392, height: 26, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
-    ratchetSvg.appendChild(el("line", { x1: 78, y1: 23, x2: 104, y2: 23, stroke: "#000000", "stroke-width": 2.2 }));
-    ratchetSvg.appendChild(el("circle", { cx: 91, cy: 23, r: 4, fill: "#000000" }));
-    ratchetSvg.appendChild(el("text", { x: 112, y: 27, fill: "#111111", "font-size": 11, "font-weight": 600, "font-family": SANS }, "Procedural Complexity (↑)"));
+    // Clean Boxed Legend
+    ratchetSvg.appendChild(el("rect", { x: 66, y: 8, width: 398, height: 26, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
+    ratchetSvg.appendChild(el("line", { x1: 78, y1: 21, x2: 104, y2: 21, stroke: "#000000", "stroke-width": 2.2 }));
+    ratchetSvg.appendChild(el("circle", { cx: 91, cy: 21, r: 4, fill: "#000000" }));
+    ratchetSvg.appendChild(el("text", { x: 112, y: 25, fill: "#111111", "font-size": 11, "font-weight": 600, "font-family": SANS }, "How many fragile steps (rising)"));
 
-    ratchetSvg.appendChild(el("line", { x1: 264, y1: 23, x2: 290, y2: 23, stroke: "#111111", "stroke-width": 1.9, "stroke-dasharray": "4 3" }));
-    ratchetSvg.appendChild(el("circle", { cx: 277, cy: 23, r: 4, fill: "#ffffff", stroke: "#000000", "stroke-width": 1.8 }));
-    ratchetSvg.appendChild(el("text", { x: 298, y: 27, fill: "#111111", "font-size": 11, "font-weight": 600, "font-family": SANS }, "Causal Mechanism Depth (↓)"));
+    ratchetSvg.appendChild(el("line", { x1: 288, y1: 21, x2: 314, y2: 21, stroke: "#111111", "stroke-width": 1.9, "stroke-dasharray": "4 3" }));
+    ratchetSvg.appendChild(el("circle", { cx: 301, cy: 21, r: 4, fill: "#ffffff", stroke: "#000000", "stroke-width": 1.8 }));
+    ratchetSvg.appendChild(el("text", { x: 322, y: 25, fill: "#111111", "font-size": 11, "font-weight": 600, "font-family": SANS }, "Explains why (falling)"));
 
-    // Paired Precision Table
     ratchetTbody.innerHTML = eraKeys.map((k) => {
       const st = D.patch_eras[k];
       const m = ERA_META[k];
       return `
-        <tr class="clickable" data-era="${k}" aria-selected="${k === activeEra}">
+        <tr>
           <td>${m.short} (${m.dates})</td>
           <td class="num">${st.n}</td>
           <td class="num">${(st.mean_procedural_complexity + 1e-9).toFixed(2)}</td>
           <td class="num">${(st.mean_causal_depth + 1e-9).toFixed(2)}</td>
-          <td class="num">${st.pct_mentions_patch_kw.toFixed(1)}%</td>
+          <td class="num">${st.pct_mentions_patch_kw.toFixed(0)}%</td>
         </tr>`;
     }).join("");
-    ratchetTbody.querySelectorAll("tr").forEach((tr) => {
-      tr.addEventListener("click", () => renderRatchet(tr.dataset.era));
-    });
 
-    const info = ERA_META[activeEra];
-    const st = D.patch_eras[activeEra];
-    eraDetail.innerHTML = `<b>${info.title}:</b> ${info.note} <span style="display:block;margin-top:5px;color:#544738;font-weight:600">n = ${st.n} artifacts &middot; Epistemic Norms ${st.mean_epistemic_norms.toFixed(2)}/2 &middot; Patch keywords ${st.pct_mentions_patch_kw.toFixed(1)}%</span>`;
+    const m = ERA_META[activeEra];
+    eraDetail.innerHTML = `<b>${m.short} (${m.dates}):</b> ${m.note}`;
   }
   eraBtns.forEach((b) => b.addEventListener("click", () => renderRatchet(b.dataset.era)));
   renderRatchet("patch_1_003_001");
 
   // =========================================================================
-  // 2. FIGURE 2: MONOCHROME 922-ARTIFACT SCATTERPLOT + PAIRED DOMAIN TABLE
+  // 2. FIGURE 2: 922-POST SCATTERPLOT (PLAIN ENGLISH)
   // =========================================================================
   const scatterSvg = document.getElementById("scatter-svg");
-  const quadCount = document.getElementById("quad-count");
-  const quadBlind = document.getElementById("quad-blind");
-  const quadBlindLbl = document.getElementById("quad-blind-lbl");
+  const quadHeadline = document.getElementById("quad-headline");
+  const quadSub = document.getElementById("quad-sub");
   const pointCard = document.getElementById("point-card");
   const filterBtns = document.querySelectorAll("#scatter-filters .chip");
   const domainTbody = document.getElementById("domain-tbody");
@@ -233,15 +205,14 @@
     return (x - Math.floor(x) - 0.5) * 0.08;
   }
 
-  const sx = (v) => 66 + (Math.max(0, Math.min(3, v)) / 3) * 546;
-  const sy = (v) => 388 - (Math.max(0, Math.min(3, v)) / 3) * 336;
+  const sx = (v) => 64 + (Math.max(0, Math.min(3, v)) / 3) * 548;
+  const sy = (v) => 384 - (Math.max(0, Math.min(3, v)) / 3) * 332;
 
   function matchesFilter(pt, flt) {
     if (flt === "all") return true;
     if (flt.startsWith("plat:")) return pt[0] === Number(flt.split(":")[1]);
     if (flt.startsWith("dom:")) return pt[1] === Number(flt.split(":")[1]);
     if (flt === "flag:tech") return (pt[7] & 1) !== 0;
-    if (flt === "flag:gtagl") return (pt[7] & 2) !== 0;
     return true;
   }
 
@@ -255,77 +226,43 @@
       <h4>${plat} &middot; ${dom}</h4>
       <p class="meta"><strong>${creator}</strong> &middot; ${era}</p>
       <div class="p-stats">
-        <div class="p-stat"><small>Procedural Complexity</small><b>${pt[3].toFixed(2)} / 3.0</b><em>${complexityBand(pt[3])}</em></div>
-        <div class="p-stat"><small>Causal Mechanism Depth</small><b>${pt[4].toFixed(2)} / 3.0</b><em>${causalBand(pt[4])}</em></div>
-        <div class="p-stat"><small>Worked Example Quality</small><b>${pt[5].toFixed(2)} / 3.0</b><em>${workedBand(pt[5])}</em></div>
-        <div class="p-stat"><small>Clickbait / Hype Framing</small><b>${pt[6].toFixed(2)} / 3.0</b><em>${hypeBand(pt[6])}</em></div>
+        <div class="p-stat"><small>Fragile Steps</small><b>${pt[3].toFixed(1)} / 3</b><em>${stepsBand(pt[3])}</em></div>
+        <div class="p-stat"><small>Explains Why</small><b>${pt[4].toFixed(1)} / 3</b><em>${whyBand(pt[4])}</em></div>
+        <div class="p-stat"><small>Walkthrough</small><b>${pt[5].toFixed(1)} / 3</b><em>${demoBand(pt[5])}</em></div>
+        <div class="p-stat"><small>Clickbait Hype</small><b>${pt[6].toFixed(1)} / 3</b><em>${hypeBand(pt[6])}</em></div>
       </div>
-      ${url ? `<a class="src-link" href="${url}" target="_blank" rel="noopener noreferrer">Open original public ${plat} artifact ↗</a>` : ""}
+      ${url ? `<a class="src-link" href="${url}" target="_blank" rel="noopener noreferrer">Open original ${plat} post ↗</a>` : ""}
     `;
   }
 
   function drawScatterMark(platIdx, cx, cy, r, active) {
-    const op = active ? 0.85 : 0.16;
-    if (platIdx === 0) {
-      // YouTube: filled black circle ●
-      return el("circle", { cx, cy, r, fill: active ? "#111111" : "#999999", opacity: op });
-    }
+    const op = active ? 0.85 : 0.14;
+    if (platIdx === 0) return el("circle", { cx, cy, r, fill: active ? "#111111" : "#999999", opacity: op });
     if (platIdx === 2) {
-      // TikTok: filled charcoal diamond ◆
       const d = r * 1.18;
-      return el("polygon", {
-        points: `${cx},${cy - d} ${cx + d},${cy} ${cx},${cy + d} ${cx - d},${cy}`,
-        fill: active ? "#555555" : "#aaaaaa",
-        opacity: op,
-      });
+      return el("polygon", { points: `${cx},${cy - d} ${cx + d},${cy} ${cx},${cy + d} ${cx - d},${cy}`, fill: active ? "#555555" : "#aaaaaa", opacity: op });
     }
     if (platIdx === 1) {
-      // Reddit: hollow white circle ○
-      return el("circle", {
-        cx, cy, r: r * 1.04,
-        fill: active ? "#ffffff" : "none",
-        stroke: active ? "#111111" : "#999999",
-        "stroke-width": active ? 1.3 : 0.9,
-        opacity: active ? 0.92 : 0.2,
-      });
+      return el("circle", { cx, cy, r: r * 1.04, fill: active ? "#ffffff" : "none", stroke: active ? "#111111" : "#999999", "stroke-width": active ? 1.3 : 0.9, opacity: active ? 0.92 : 0.18 });
     }
-    // X: hollow triangle △
     const h = r * 1.25;
-    return el("polygon", {
-      points: `${cx},${cy - h} ${cx + h},${cy + h * 0.85} ${cx - h},${cy + h * 0.85}`,
-      fill: active ? "#ffffff" : "none",
-      stroke: active ? "#2c4454" : "#999999",
-      "stroke-width": active ? 1.3 : 0.9,
-      opacity: active ? 0.92 : 0.2,
-    });
+    return el("polygon", { points: `${cx},${cy - h} ${cx + h},${cy + h * 0.85} ${cx - h},${cy + h * 0.85}`, fill: active ? "#ffffff" : "none", stroke: active ? "#2c4454" : "#999999", "stroke-width": active ? 1.3 : 0.9, opacity: active ? 0.92 : 0.18 });
   }
 
   function renderScatter(flt) {
     filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === flt)));
     scatterSvg.innerHTML = "";
 
-    // Restrained pastel zone washes inside white plot frame
     scatterSvg.appendChild(el("rect", { x: sx(0), y: sy(3), width: sx(3) - sx(0), height: sy(0) - sy(3), fill: "#ffffff" }));
     scatterSvg.appendChild(el("rect", { x: sx(1.5), y: sy(1.5), width: sx(3) - sx(1.5), height: sy(0) - sy(1.5), fill: "#faf2f0" }));
     scatterSvg.appendChild(el("rect", { x: sx(1.5), y: sy(3), width: sx(3) - sx(1.5), height: sy(1.5) - sy(3), fill: "#f2f6f3" }));
 
-    // Thin light-gray gridlines & 1.5 dotted midpoint lines
     [0, 1, 1.5, 2, 3].forEach((v) => {
       const x = sx(v), y = sy(v);
       const isMid = v === 1.5;
       if (v > 0 && v < 3) {
-        scatterSvg.appendChild(el("line", {
-          x1: sx(0), x2: sx(3), y1: y, y2: y,
-          stroke: isMid ? "#7d838a" : "#e8ebe6",
-          "stroke-dasharray": isMid ? "4 4" : "",
-          "stroke-width": isMid ? 1.1 : 0.8,
-        }));
-        scatterSvg.appendChild(el("line", {
-          x1: x, x2: x, y1: sy(3), y2: sy(0),
-          stroke: isMid ? "#7d838a" : "#e8ebe6",
-          "stroke-dasharray": isMid ? "4 4" : "",
-          "stroke-width": isMid ? 1.1 : 0.8,
-        }));
+        scatterSvg.appendChild(el("line", { x1: sx(0), x2: sx(3), y1: y, y2: y, stroke: isMid ? "#7d838a" : "#e8ebe6", "stroke-dasharray": isMid ? "4 4" : "", "stroke-width": isMid ? 1.1 : 0.8 }));
+        scatterSvg.appendChild(el("line", { x1: x, x2: x, y1: sy(3), y2: sy(0), stroke: isMid ? "#7d838a" : "#e8ebe6", "stroke-dasharray": isMid ? "4 4" : "", "stroke-width": isMid ? 1.1 : 0.8 }));
       }
       if (!isMid) {
         scatterSvg.appendChild(el("line", { x1: sx(0) - 5, x2: sx(0), y1: y, y2: y, stroke: "#111111", "stroke-width": 1.2 }));
@@ -335,42 +272,26 @@
       }
     });
 
-    // Complete 1:1 plot border (standard scatter frame)
-    scatterSvg.appendChild(el("rect", {
-      x: sx(0), y: sy(3), width: sx(3) - sx(0), height: sy(0) - sy(3),
-      fill: "none", stroke: "#111111", "stroke-width": 1.2,
-    }));
+    scatterSvg.appendChild(el("rect", { x: sx(0), y: sy(3), width: sx(3) - sx(0), height: sy(0) - sy(3), fill: "none", stroke: "#111111", "stroke-width": 1.2 }));
+    scatterSvg.appendChild(el("text", { x: (sx(0) + sx(3)) / 2, y: 422, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle" }, "How Many Fragile Steps? (0 = Simple action · 3 = Fragile 5+ step chain)"));
+    scatterSvg.appendChild(el("text", { x: 18, y: (sy(0) + sy(3)) / 2, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle", transform: `rotate(-90 18 ${(sy(0) + sy(3)) / 2})` }, "Explains Why It Works? (0 = Steps only · 3 = Game logic)"));
 
-    // Axis titles with explicit scale anchors
-    scatterSvg.appendChild(el("text", {
-      x: (sx(0) + sx(3)) / 2, y: 424, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle",
-    }, "Procedural Complexity (0 = single action · 3 = fragile 5+ step chain)"));
-    scatterSvg.appendChild(el("text", {
-      x: 18, y: (sy(0) + sy(3)) / 2, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS,
-      "text-anchor": "middle", transform: `rotate(-90 18 ${(sy(0) + sy(3)) / 2})`,
-    }, "Causal Mechanism Depth (0 = blind recipe · 3 = systems model)"));
-
-    // Top boxed legend for platform shapes
-    scatterSvg.appendChild(el("rect", { x: 66, y: 10, width: 546, height: 28, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
-    const legSpecs = [
-      { idx: 0, label: "YouTube (video)", x: 88 },
-      { idx: 2, label: "TikTok (short clip)", x: 222 },
-      { idx: 1, label: "Reddit (text thread)", x: 364 },
-      { idx: 3, label: "X / Twitter", x: 512 },
-    ];
-    legSpecs.forEach((sp) => {
+    // Top boxed legend
+    scatterSvg.appendChild(el("rect", { x: 64, y: 10, width: 548, height: 28, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
+    [
+      { idx: 0, label: "YouTube", x: 96 },
+      { idx: 2, label: "TikTok", x: 224 },
+      { idx: 1, label: "Reddit", x: 350 },
+      { idx: 3, label: "X / Twitter", x: 478 },
+    ].forEach((sp) => {
       scatterSvg.appendChild(drawScatterMark(sp.idx, sp.x, 24, 4.2, true));
-      scatterSvg.appendChild(el("text", { x: sp.x + 10, y: 28, fill: "#111111", "font-size": 11, "font-family": SANS }, sp.label));
+      scatterSvg.appendChild(el("text", { x: sp.x + 10, y: 28, fill: "#111111", "font-size": 11.2, "font-family": SANS }, sp.label));
     });
 
-    // Plot dimmed background points first, then active points
     const activePts = [];
     D.points.forEach((pt, idx) => {
-      const hit = matchesFilter(pt, flt);
-      if (hit) activePts.push([pt, idx]);
-      else {
-        scatterSvg.appendChild(drawScatterMark(pt[0], sx(pt[3] + jitter(idx, 1)), sy(pt[4] + jitter(idx, 2)), 2.5, false));
-      }
+      if (matchesFilter(pt, flt)) activePts.push([pt, idx]);
+      else scatterSvg.appendChild(drawScatterMark(pt[0], sx(pt[3] + jitter(idx, 1)), sy(pt[4] + jitter(idx, 2)), 2.4, false));
     });
 
     activePts.forEach(([pt, idx]) => {
@@ -384,46 +305,35 @@
       scatterSvg.appendChild(m);
     });
 
-    // Draw crisp quadrant badges on top of points so marks never obscure labels
-    scatterSvg.appendChild(el("rect", {
-      x: sx(3) - 242, y: sy(3) + 6, width: 234, height: 18, rx: 2,
-      fill: "rgba(242,246,243,0.92)", stroke: "#bed0c2", "stroke-width": 0.8,
-    }));
-    scatterSvg.appendChild(el("text", {
-      x: sx(3) - 14, y: sy(3) + 18.5, fill: "#325039", "font-size": 10, "font-weight": 700, "font-family": SANS, "text-anchor": "end",
-    }, "ADAPTIVE EXPERTISE ZONE (0.0% of glitches)"));
+    // Opaque quadrant badges drawn above points so nothing obscures them
+    scatterSvg.appendChild(el("rect", { x: sx(3) - 210, y: sy(3) + 6, width: 202, height: 20, rx: 2, fill: "rgba(242,246,243,0.95)", stroke: "#bed0c2", "stroke-width": 0.8 }));
+    scatterSvg.appendChild(el("text", { x: sx(3) - 14, y: sy(3) + 19.5, fill: "#325039", "font-size": 10.2, "font-weight": 700, "font-family": SANS, "text-anchor": "end" }, "EXPLAINS WHY IT WORKS (0%)"));
 
-    scatterSvg.appendChild(el("rect", {
-      x: sx(3) - 186, y: sy(1.5) + 6, width: 178, height: 18, rx: 2,
-      fill: "rgba(250,242,240,0.94)", stroke: "#d7bab3", "stroke-width": 0.8,
-    }));
-    scatterSvg.appendChild(el("text", {
-      x: sx(3) - 14, y: sy(1.5) + 18.5, fill: "#75423a", "font-size": 10, "font-weight": 700, "font-family": SANS, "text-anchor": "end",
-    }, "BLIND “SYMBOL PUSHING” ZONE"));
+    scatterSvg.appendChild(el("rect", { x: sx(3) - 224, y: sy(1.5) + 6, width: 216, height: 20, rx: 2, fill: "rgba(250,242,240,0.95)", stroke: "#d9beb7", "stroke-width": 0.8 }));
+    scatterSvg.appendChild(el("text", { x: sx(3) - 14, y: sy(1.5) + 19.5, fill: "#75423a", "font-size": 10.2, "font-weight": 700, "font-family": SANS, "text-anchor": "end" }, "STEPS ONLY — BREAKS WHEN PATCHED"));
 
-    // Update live slice stats
     const highC = activePts.filter(([p]) => p[3] >= 1.5);
     const lowCaus = highC.filter(([p]) => p[4] < 1.0);
-    quadCount.textContent = activePts.length.toLocaleString();
     if (highC.length > 0) {
-      quadBlind.textContent = ((100 * lowCaus.length) / highC.length).toFixed(1) + "%";
-      quadBlindLbl.textContent = `of ${highC.length} high-complexity items (≥1.5) in this slice score <1.0 causal`;
+      const pct = Math.round((100 * lowCaus.length) / highC.length);
+      quadHeadline.textContent = `${pct}% give steps only`;
+      quadSub.textContent = `Showing ${activePts.length.toLocaleString()} posts. Among the ${highC.length} complex glitches here, ${lowCaus.length} offer little or no explanation of why the trick works.`;
     } else {
       const meanC = activePts.reduce((a, [p]) => a + p[4], 0) / Math.max(1, activePts.length);
-      quadBlind.textContent = meanC.toFixed(2);
-      quadBlindLbl.textContent = "mean causal mechanism depth (0–3) in this slice";
+      quadHeadline.textContent = `${meanC.toFixed(2)} / 3 avg. explanation`;
+      quadSub.textContent = `Showing ${activePts.length.toLocaleString()} posts in this slice.`;
     }
   }
   filterBtns.forEach((b) => b.addEventListener("click", () => renderScatter(b.dataset.filter)));
   renderScatter("all");
 
-  // Populate Paired Domain Precision Table (Table 1)
+  // Topic table inside <details>
   const domRows = [
-    { label: "Unregisterable Vehicles (Primary Focus)", flt: "dom:0", key: "unregisterable_vehicles" },
-    { label: "Money Duplication Glitches", flt: "dom:2", key: "money_duplication" },
-    { label: "God Mode & Out-of-Bounds (OOB)", flt: "dom:3", key: "combat_movement_oob" },
-    { label: "Vehicle Registration Mechanics", flt: "dom:1", key: "vehicle_registration_mechanics" },
-    { label: "Other Game Mechanics / Technical", flt: "dom:4", key: "other_game_mechanic" },
+    { label: "Blocked Vehicles (police, tanks, monster trucks)", key: "unregisterable_vehicles" },
+    { label: "Money Glitches (duplication & cash)", key: "money_duplication" },
+    { label: "God Mode & Wall Breaches", key: "combat_movement_oob" },
+    { label: "Car Registration Rules", key: "vehicle_registration_mechanics" },
+    { label: "Other Mechanics & Deep Dives", key: "other_game_mechanic" },
   ];
   const techPts = D.points.filter((p) => (p[7] & 1) !== 0);
   const avg = (arr, col) => arr.reduce((s, p) => s + p[col], 0) / Math.max(1, arr.length);
@@ -431,41 +341,23 @@
   domainTbody.innerHTML =
     domRows.map((r) => {
       const d = D.domains[r.key];
-      return `
-        <tr class="clickable" data-flt="${r.flt}">
-          <td>${r.label}</td>
-          <td class="num">${d.n}</td>
-          <td class="num">${d.procedural_complexity.toFixed(2)}</td>
-          <td class="num">${d.causal_mechanism_depth.toFixed(2)}</td>
-          <td class="num">${d.worked_example_quality.toFixed(2)}</td>
-          <td class="num">${d.extrinsic_hype_vs_mastery.toFixed(2)}</td>
-        </tr>`;
+      return `<tr><td>${r.label}</td><td class="num">${d.n}</td><td class="num">${d.procedural_complexity.toFixed(2)}</td><td class="num">${d.causal_mechanism_depth.toFixed(2)}</td><td class="num">${d.worked_example_quality.toFixed(2)}</td><td class="num">${d.extrinsic_hype_vs_mastery.toFixed(2)}</td></tr>`;
     }).join("") +
-    `<tr class="clickable highlight-row" data-flt="flag:tech">
-       <td>Technical / Speedrun Benchmark (Stress Test)</td>
-       <td class="num">${techPts.length}</td>
-       <td class="num">${avg(techPts, 3).toFixed(2)}</td>
-       <td class="num">${avg(techPts, 4).toFixed(2)}</td>
-       <td class="num">${avg(techPts, 5).toFixed(2)}</td>
-       <td class="num">${avg(techPts, 6).toFixed(2)}</td>
-     </tr>`;
-  domainTbody.querySelectorAll("tr").forEach((tr) => {
-    tr.addEventListener("click", () => renderScatter(tr.dataset.flt));
-  });
+    `<tr class="highlight-row"><td>Technical &amp; Speedrun Deep Dives (Benchmark)</td><td class="num">${techPts.length}</td><td class="num">${avg(techPts, 3).toFixed(2)}</td><td class="num">${avg(techPts, 4).toFixed(2)}</td><td class="num">${avg(techPts, 5).toFixed(2)}</td><td class="num">${avg(techPts, 6).toFixed(2)}</td></tr>`;
 
   // =========================================================================
-  // 3. FIGURE 3: MONOCHROME HATCHED VS SOLID POST-PATCH DECAY CHART + TABLE
+  // 3. FIGURE 3: POST-PATCH SHIFT (5 CLEAREST SHIFTS, PLAIN ENGLISH)
   // =========================================================================
   const DECAY_ROWS = [
-    { key: "patch_or_edge_case_audit", src: "response_types", short: ["Patch /", "Edge Audit"], lbl: "Patch / Edge-Case Audit", abcs: "ABCs Ch. C & U", quote: "“Patched in 1.003.001 on PS5 — the trailer police truck no longer lets you drive into Pay ’n’ Spray.”", note: "Patch auditing nearly doubles (+12.3 pp) as latecomers discover exploits broken by Title Update 1.003.001." },
-    { key: "challenges_or_debunks_claim", src: "binary_metrics", short: ["Debunks", "Claim"], lbl: "Challenges / Debunks Claim", abcs: "ABCs Ch. U (Undoing)", quote: "“Clickbait — Rockstar hotfixed this two days ago and the pinned comment still claims it works.”", note: "Skepticism and claim debunking surge by +8.6 pp in newest comments as outdated tutorials remain top-ranked." },
-    { key: "frustrated_stuck", src: "efficacy", short: ["Frustrated", "/ Stuck"], lbl: "Frustrated / Stuck Efficacy", abcs: "ABCs Ch. Y (Yes I Can)", quote: "“Spent an hour farming the sheriff spawn in Port Gellhorn and it despawned anyway. Giving up.”", note: "Learner frustration rises nearly 50% relative (10.7% → 15.9%) when brittle recipes fail without causal mental models." },
-    { key: "mastery_confident", src: "efficacy", short: ["Mastery", "Efficacy"], lbl: "Mastery / Confident Efficacy", abcs: "ABCs Ch. Y (Yes I Can)", quote: "“Got the unmarked Bison registered on my second attempt — stored safely in my La Perle garage!”", note: "Expressed mastery drops sharply (−5.5 pp) between the early upvoted wave and post-patch arrivals." },
-    { key: "peer_teaching_scaffolding", src: "response_types", short: ["Peer", "Teaching"], lbl: "Peer Teaching / Scaffolding", abcs: "ABCs Ch. T & L", quote: "“You have to finish Randy’s Chapter 3 mission for the Keyless Cloner first, then unhook the trailer outside.”", note: "Early helpful peers move on to newer glitches, causing peer-scaffolding rates to fall by −7.9 pp right when novices need help most." },
-    { key: "reports_empirical_test", src: "binary_metrics", short: ["Empirical", "Test"], lbl: "Firsthand Empirical Test", abcs: "ABCs Ch. H & F", quote: "“Tested on Xbox Series X v1.0.3.1 — still works for monster trucks if you reload near the boundary.”", note: "Roughly a third of commenters in both waves run hands-on verification tests in their own playthroughs." },
+    { key: "patch_or_edge_case_audit", src: "response_types", short: ["Reports", "Patched"], lbl: "Reports it’s patched", quote: "“Patched in 1.003.001 on PS5 — the trailer police truck no longer lets you drive into Pay ’n’ Spray.”", note: "Reports that a trick stopped working nearly double after the December 8 hotfix." },
+    { key: "challenges_or_debunks_claim", src: "binary_metrics", short: ["Calls Out", "Video"], lbl: "Calls out broken video", quote: "“Clickbait — Rockstar hotfixed this two days ago and the pinned comment still claims it works.”", note: "Skepticism surges as outdated tutorials stay at the top of search results." },
+    { key: "frustrated_stuck", src: "efficacy", short: ["Feels", "Frustrated"], lbl: "Feels frustrated / stuck", quote: "“Spent an hour farming the sheriff spawn in Port Gellhorn and it despawned anyway. Giving up.”", note: "Frustration climbs by roughly half when brittle recipes fail without any explanation to adapt from." },
+    { key: "mastery_confident", src: "efficacy", short: ["Says It", "Worked"], lbl: "Says it worked", quote: "“Got the unmarked Bison saved on my second try — parked safely in my La Perle garage!”", note: "Success reports fall noticeably once latecomers try the same steps on the newer patch." },
+    { key: "peer_teaching_scaffolding", src: "response_types", short: ["Peers", "Helping"], lbl: "Peers helping each other", quote: "“You have to finish Randy’s Chapter 3 mission for the Keyless Cloner first, then unhook the trailer outside.”", note: "Early helpful commenters move on to newer glitches, so peer help drops just when latecomers need it most." },
   ];
 
   const decaySvg = document.getElementById("decay-svg");
+  const shiftList = document.getElementById("shift-list");
   const decayTbody = document.getElementById("decay-tbody");
   const decayDetail = document.getElementById("decay-detail");
 
@@ -473,39 +365,32 @@
     decaySvg.innerHTML = "";
     addHatchPattern(decaySvg, "hatch-decay");
 
-    const W = 600, H = 320, ml = 56, mr = 18, mt = 44, mb = 58;
+    const W = 580, H = 315, ml = 54, mr = 18, mt = 44, mb = 58;
     const plotW = W - ml - mr;
     const plotH = H - mt - mb;
-    const yMax = 40;
+    const yMax = 35;
     const yS = (v) => (H - mb) - (v / yMax) * plotH;
 
-    // Horizontal dotted gridlines ONLY (0, 10, 20, 30, 40%)
-    [0, 10, 20, 30, 40].forEach((v) => {
+    [0, 10, 20, 30].forEach((v) => {
       const y = yS(v);
-      if (v > 0) {
-        decaySvg.appendChild(el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: "#c4c8c2", "stroke-dasharray": "2 3", "stroke-width": 1 }));
-      }
+      if (v > 0) decaySvg.appendChild(el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: "#c4c8c2", "stroke-dasharray": "2 3", "stroke-width": 1 }));
       decaySvg.appendChild(el("line", { x1: ml - 5, x2: ml, y1: y, y2: y, stroke: "#111111", "stroke-width": 1.2 }));
       decaySvg.appendChild(el("text", { x: ml - 10, y: y + 4, fill: "#111111", "font-size": 11, "font-family": SANS, "text-anchor": "end" }, v + "%"));
     });
 
-    // Open-L spines
     decaySvg.appendChild(el("line", { x1: ml, y1: mt, x2: ml, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
     decaySvg.appendChild(el("line", { x1: ml, y1: H - mb, x2: W - mr, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
-    decaySvg.appendChild(el("text", {
-      x: 15, y: mt + plotH / 2, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS,
-      "text-anchor": "middle", transform: `rotate(-90 15 ${mt + plotH / 2})`,
-    }, "Share of Top-Level Comments (%)"));
+    decaySvg.appendChild(el("text", { x: 15, y: mt + plotH / 2, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle", transform: `rotate(-90 15 ${mt + plotH / 2})` }, "Share of Comments (%)"));
 
-    // Boxed Legend (Hatched vs Solid Black)
-    decaySvg.appendChild(el("rect", { x: ml + 8, y: 8, width: 416, height: 26, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
+    // Legend
+    decaySvg.appendChild(el("rect", { x: ml + 8, y: 8, width: 396, height: 26, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
     decaySvg.appendChild(el("rect", { x: ml + 18, y: 15, width: 16, height: 12, fill: "url(#hatch-decay)", stroke: "#111111", "stroke-width": 1 }));
-    decaySvg.appendChild(el("text", { x: ml + 40, y: 25, fill: "#111111", "font-size": 11, "font-weight": 600, "font-family": SANS }, "Top / Early Comments (n = 4,402)"));
-    decaySvg.appendChild(el("rect", { x: ml + 232, y: 15, width: 16, height: 12, fill: "#1a1a1a", stroke: "#111111", "stroke-width": 1 }));
-    decaySvg.appendChild(el("text", { x: ml + 254, y: 25, fill: "#111111", "font-size": 11, "font-weight": 600, "font-family": SANS }, "Newest / Post-Patch (n = 1,582)"));
+    decaySvg.appendChild(el("text", { x: ml + 40, y: 25, fill: "#111111", "font-size": 11, "font-weight": 600, "font-family": SANS }, "Early Top Comments"));
+    decaySvg.appendChild(el("rect", { x: ml + 196, y: 15, width: 16, height: 12, fill: "#1a1a1a", stroke: "#111111", "stroke-width": 1 }));
+    decaySvg.appendChild(el("text", { x: ml + 218, y: 25, fill: "#111111", "font-size": 11, "font-weight": 600, "font-family": SANS }, "Recent Post-Patch Comments"));
 
     const step = plotW / DECAY_ROWS.length;
-    const bw = 24;
+    const bw = 28;
 
     DECAY_ROWS.forEach((item, idx) => {
       const row = D.top_vs_newest[item.src][item.key];
@@ -513,64 +398,56 @@
       const isAct = idx === activeIdx;
 
       if (isAct) {
-        decaySvg.appendChild(el("rect", {
-          x: cx - step * 0.44, y: mt, width: step * 0.88, height: plotH, fill: "#ebf0f3",
-        }));
+        decaySvg.appendChild(el("rect", { x: cx - step * 0.44, y: mt, width: step * 0.88, height: plotH, fill: "#ebf0f3" }));
       }
-
       const h1 = (row.top_pct / yMax) * plotH;
       const h2 = (row.newest_pct / yMax) * plotH;
 
       const grp = el("g", { style: "cursor:pointer" });
       grp.appendChild(el("rect", { x: cx - bw - 2, y: H - mb - h1, width: bw, height: h1, fill: "url(#hatch-decay)", stroke: "#111111", "stroke-width": 1.1 }));
       grp.appendChild(el("rect", { x: cx + 2, y: H - mb - h2, width: bw, height: h2, fill: "#1a1a1a", stroke: "#111111", "stroke-width": 1.1 }));
-      // Invisible click target covering group
       grp.appendChild(el("rect", { x: cx - step * 0.45, y: mt, width: step * 0.9, height: plotH + 42, fill: "transparent" }));
       grp.addEventListener("click", () => renderDecay(idx));
       decaySvg.appendChild(grp);
 
-      // Clean 2-line X labels (ZERO numbers stamped on bars!)
-      decaySvg.appendChild(el("text", {
-        x: cx, y: H - mb + 17, fill: "#111111", "font-size": 11, "font-weight": isAct ? 700 : 500, "font-family": SANS, "text-anchor": "middle",
-      }, item.short[0]));
-      decaySvg.appendChild(el("text", {
-        x: cx, y: H - mb + 31, fill: "#111111", "font-size": 11, "font-weight": isAct ? 700 : 500, "font-family": SANS, "text-anchor": "middle",
-      }, item.short[1]));
+      decaySvg.appendChild(el("text", { x: cx, y: H - mb + 18, fill: "#111111", "font-size": 11.2, "font-weight": isAct ? 700 : 500, "font-family": SANS, "text-anchor": "middle" }, item.short[0]));
+      decaySvg.appendChild(el("text", { x: cx, y: H - mb + 32, fill: "#111111", "font-size": 11.2, "font-weight": isAct ? 700 : 500, "font-family": SANS, "text-anchor": "middle" }, item.short[1]));
     });
 
-    // Paired Precision Table
-    decayTbody.innerHTML = DECAY_ROWS.map((item, idx) => {
+    // Plain-English clickable shift list
+    shiftList.innerHTML = DECAY_ROWS.map((item, idx) => {
+      const row = D.top_vs_newest[item.src][item.key];
+      const dir = row.diff_pp > 0 ? "Up" : "Down";
+      return `
+        <button type="button" class="shift-btn" data-idx="${idx}" aria-selected="${idx === activeIdx}">
+          <b>${item.lbl}</b>
+          <span>${dir} from ${Math.round(row.top_pct)}% to ${Math.round(row.newest_pct)}%</span>
+        </button>`;
+    }).join("");
+    shiftList.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => renderDecay(Number(btn.dataset.idx)));
+    });
+
+    // Technical table inside <details>
+    decayTbody.innerHTML = DECAY_ROWS.map((item) => {
       const row = D.top_vs_newest[item.src][item.key];
       const sign = row.diff_pp > 0 ? "+" : "";
-      return `
-        <tr class="clickable" data-idx="${idx}" aria-selected="${idx === activeIdx}">
-          <td>${item.lbl}</td>
-          <td class="num">${row.top_pct.toFixed(1)}%</td>
-          <td class="num">${row.newest_pct.toFixed(1)}%</td>
-          <td class="num">${sign}${row.diff_pp.toFixed(1)}</td>
-          <td class="num">${fmtP(row.p)}</td>
-        </tr>`;
+      return `<tr><td>${item.lbl}</td><td class="num">${row.top_pct.toFixed(1)}%</td><td class="num">${row.newest_pct.toFixed(1)}%</td><td class="num">${sign}${row.diff_pp.toFixed(1)} pts</td><td class="num">${fmtP(row.p)}</td></tr>`;
     }).join("");
-    decayTbody.querySelectorAll("tr").forEach((tr) => {
-      tr.addEventListener("click", () => renderDecay(Number(tr.dataset.idx)));
-    });
 
-    // Active quote callout
     const cur = DECAY_ROWS[activeIdx];
     const row = D.top_vs_newest[cur.src][cur.key];
-    const sign = row.diff_pp > 0 ? "+" : "";
     decayDetail.innerHTML = `
-      <span class="tag">${cur.abcs} &middot; Shift ${sign}${row.diff_pp.toFixed(1)} pp (p ${fmtP(row.p)})</span>
-      <h3>${cur.lbl}</h3>
+      <h3>${cur.lbl} (${row.top_pct.toFixed(0)}% &rarr; ${row.newest_pct.toFixed(0)}%)</h3>
       <blockquote>${cur.quote}</blockquote>
       <p>${cur.note}</p>
-      <p class="footnote">Matched sample: ${D.top_vs_newest.n_dual_stream_videos} dual-stream YouTube videos (${D.top_vs_newest.n_top_comments.toLocaleString()} Top vs. ${D.top_vs_newest.n_newest_comments.toLocaleString()} Newest comments). Quotes are anonymized illustrative composites.</p>
+      <p class="footnote">Illustrative composite quote based on patterns across 145 matched YouTube videos (viewer names and verbatim text are omitted for privacy).</p>
     `;
   }
   renderDecay(0);
 
   // =========================================================================
-  // 4A. FIGURE 4A: DEPTH-0 VS DEPTH>=1 PEER-TEACHING LIFT (MONOCHROME BARS)
+  // 4A. FIGURE 4A: MAIN COMMENTS VS. REPLIES
   // =========================================================================
   const liftSvg = document.getElementById("lift-svg");
   const liftTbody = document.getElementById("lift-tbody");
@@ -592,25 +469,19 @@
 
     [0, 10, 20, 30].forEach((v) => {
       const y = yS(v);
-      if (v > 0) {
-        liftSvg.appendChild(el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: "#c4c8c2", "stroke-dasharray": "2 3", "stroke-width": 1 }));
-      }
+      if (v > 0) liftSvg.appendChild(el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: "#c4c8c2", "stroke-dasharray": "2 3", "stroke-width": 1 }));
       liftSvg.appendChild(el("line", { x1: ml - 5, x2: ml, y1: y, y2: y, stroke: "#111111", "stroke-width": 1.2 }));
       liftSvg.appendChild(el("text", { x: ml - 10, y: y + 4, fill: "#111111", "font-size": 11, "font-family": SANS, "text-anchor": "end" }, v + "%"));
     });
     liftSvg.appendChild(el("line", { x1: ml, y1: mt, x2: ml, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
     liftSvg.appendChild(el("line", { x1: ml, y1: H - mb, x2: W - mr, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
-    liftSvg.appendChild(el("text", {
-      x: 15, y: mt + plotH / 2, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS,
-      "text-anchor": "middle", transform: `rotate(-90 15 ${mt + plotH / 2})`,
-    }, "Peer Teaching Rate (%)"));
+    liftSvg.appendChild(el("text", { x: 15, y: mt + plotH / 2, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle", transform: `rotate(-90 15 ${mt + plotH / 2})` }, "Comments Offering Peer Help (%)"));
 
-    // Legend
-    liftSvg.appendChild(el("rect", { x: ml + 8, y: 8, width: 356, height: 24, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
+    liftSvg.appendChild(el("rect", { x: ml + 8, y: 8, width: 354, height: 24, fill: "#ffffff", stroke: "#111111", "stroke-width": 0.9 }));
     liftSvg.appendChild(el("rect", { x: ml + 16, y: 14, width: 15, height: 11, fill: "url(#hatch-lift)", stroke: "#111111", "stroke-width": 1 }));
-    liftSvg.appendChild(el("text", { x: ml + 37, y: 24, fill: "#111111", "font-size": 10.8, "font-weight": 600, "font-family": SANS }, "Depth 0 (top-level)"));
-    liftSvg.appendChild(el("rect", { x: ml + 178, y: 14, width: 15, height: 11, fill: "#1a1a1a", stroke: "#111111", "stroke-width": 1 }));
-    liftSvg.appendChild(el("text", { x: ml + 199, y: 24, fill: "#111111", "font-size": 10.8, "font-weight": 600, "font-family": SANS }, "Depth ≥ 1 (nested replies)"));
+    liftSvg.appendChild(el("text", { x: ml + 37, y: 24, fill: "#111111", "font-size": 10.8, "font-weight": 600, "font-family": SANS }, "Main Comments"));
+    liftSvg.appendChild(el("rect", { x: ml + 162, y: 14, width: 15, height: 11, fill: "#1a1a1a", stroke: "#111111", "stroke-width": 1 }));
+    liftSvg.appendChild(el("text", { x: ml + 183, y: 24, fill: "#111111", "font-size": 10.8, "font-weight": 600, "font-family": SANS }, "Replies to Another Comment"));
 
     const step = plotW / liftPlats.length;
     const bw = 34;
@@ -623,43 +494,44 @@
 
       liftSvg.appendChild(el("rect", { x: cx - bw - 3, y: H - mb - h0, width: bw, height: h0, fill: "url(#hatch-lift)", stroke: "#111111", "stroke-width": 1.1 }));
       liftSvg.appendChild(el("rect", { x: cx + 3, y: H - mb - h1, width: bw, height: h1, fill: "#1a1a1a", stroke: "#111111", "stroke-width": 1.1 }));
+      if (k === "tiktok") {
+        liftSvg.appendChild(el("text", { x: cx, y: H - mb - Math.max(h0, h1) - 8, fill: "#2c4454", "font-size": 11, "font-weight": 700, "font-family": SANS, "text-anchor": "middle" }, "2.5× higher"));
+      }
       liftSvg.appendChild(el("text", { x: cx, y: H - mb + 20, fill: "#111111", "font-size": 12, "font-weight": 600, "font-family": SANS, "text-anchor": "middle" }, name));
     });
 
     liftTbody.innerHTML = liftPlats.map(({ k, name }) => {
       const r = D.depth_lift[k];
-      const isHi = k === "tiktok";
       return `
-        <tr class="${isHi ? "highlight-row" : ""}">
-          <td>${name} <span style="color:#5c6268;font-weight:400">(n=${(r.n_depth0 + r.n_depth1plus).toLocaleString()})</span></td>
+        <tr class="${k === "tiktok" ? "highlight-row" : ""}">
+          <td>${name}</td>
           <td class="num">${r.peer_teaching_d0_pct.toFixed(1)}%</td>
           <td class="num">${r.peer_teaching_d1_pct.toFixed(1)}%</td>
           <td class="num">${r.op_reply_d1_pct.toFixed(1)}%</td>
-          <td class="num">${fmtP(r.peer_teaching_p)}</td>
         </tr>`;
     }).join("");
   })();
 
   // =========================================================================
-  // 4B. FIGURE 4B: PARENT -> DIRECT REPLY HORIZONTAL MONOCHROME BAR CHART
+  // 4B. FIGURE 4B: HOW PLAYERS REPLY TO EACH OTHER
   // =========================================================================
   const dyadSvg = document.getElementById("dyad-svg");
   const dyadCallout = document.getElementById("dyad-callout");
   const dyadChips = document.querySelectorAll("#dyad-chips .chip");
   const CHILD_ORDER = [
-    { key: "peer_teaching_scaffolding", lbl: "Peer Teaching / Scaffolding" },
-    { key: "troubleshooting_failure", lbl: "Follow-up Question / Stuck" },
-    { key: "patch_or_edge_case_audit", lbl: "Patch / Edge-Case Audit" },
-    { key: "replication_success", lbl: "Success Confirmation" },
-    { key: "causal_theorizing_or_transfer", lbl: "Causal / Transfer Idea" },
-    { key: "social_appreciation_or_hype", lbl: "Thanks / Social / Other" },
+    { key: "peer_teaching_scaffolding", lbl: "Peer Help / Tip" },
+    { key: "troubleshooting_failure", lbl: "Follow-Up Question" },
+    { key: "patch_or_edge_case_audit", lbl: "Patch / Version Check" },
+    { key: "replication_success", lbl: "Says It Worked" },
+    { key: "causal_theorizing_or_transfer", lbl: "Explains Why / New Idea" },
+    { key: "social_appreciation_or_hype", lbl: "Thanks / Casual Chat" },
   ];
   const PARENT_LBL = {
     troubleshooting_failure: "Stuck / Question",
-    peer_teaching_scaffolding: "Peer Teaching",
-    patch_or_edge_case_audit: "Patch Audit",
-    causal_theorizing_or_transfer: "Causal / Transfer",
-    replication_success: "Success Report",
+    peer_teaching_scaffolding: "Peer Help",
+    patch_or_edge_case_audit: "Patch Check",
+    causal_theorizing_or_transfer: "Why / New Idea",
+    replication_success: "Says It Worked",
   };
 
   function renderDyad(pKey) {
@@ -668,28 +540,22 @@
     if (!info) return;
     dyadSvg.innerHTML = "";
 
-    const W = 540, H = 275, ml = 188, mr = 54, mt = 14, mb = 44;
+    const W = 540, H = 275, ml = 168, mr = 54, mt = 14, mb = 44;
     const plotW = W - ml - mr;
     const plotH = H - mt - mb;
     const xMax = 45;
     const xS = (v) => ml + (Math.min(xMax, v) / xMax) * plotW;
 
-    // Vertical dotted gridlines (0, 15, 30, 45%)
     [0, 15, 30, 45].forEach((v) => {
       const x = xS(v);
-      if (v > 0) {
-        dyadSvg.appendChild(el("line", { x1: x, x2: x, y1: mt, y2: H - mb, stroke: "#c4c8c2", "stroke-dasharray": "2 3", "stroke-width": 1 }));
-      }
+      if (v > 0) dyadSvg.appendChild(el("line", { x1: x, x2: x, y1: mt, y2: H - mb, stroke: "#c4c8c2", "stroke-dasharray": "2 3", "stroke-width": 1 }));
       dyadSvg.appendChild(el("line", { x1: x, x2: x, y1: H - mb, y2: H - mb + 5, stroke: "#111111", "stroke-width": 1.2 }));
       dyadSvg.appendChild(el("text", { x, y: H - mb + 19, fill: "#111111", "font-size": 11, "font-family": SANS, "text-anchor": "middle" }, v + "%"));
     });
 
-    // Open-L spines
     dyadSvg.appendChild(el("line", { x1: ml, y1: mt, x2: ml, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
     dyadSvg.appendChild(el("line", { x1: ml, y1: H - mb, x2: W - mr, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
-    dyadSvg.appendChild(el("text", {
-      x: ml + plotW / 2, y: H - 6, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle",
-    }, `Share of Direct Replies to “${PARENT_LBL[pKey]}” (%)`));
+    dyadSvg.appendChild(el("text", { x: ml + plotW / 2, y: H - 6, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle" }, `How players reply to “${PARENT_LBL[pKey]}” (%)`));
 
     const vals = CHILD_ORDER.map((ch) => {
       let pct = (info.child_dist[ch.key] || 0) * 100;
@@ -706,35 +572,29 @@
       const isTop = v.pct === maxPct;
       const fill = isTop ? "#1a1a1a" : v.pct >= 15 ? "#7a7f85" : "#d0d3cf";
 
-      dyadSvg.appendChild(el("text", {
-        x: ml - 10, y: cy + 4, fill: "#111111", "font-size": 11.5, "font-weight": isTop ? 700 : 400, "font-family": SANS, "text-anchor": "end",
-      }, v.lbl));
-      dyadSvg.appendChild(el("rect", {
-        x: ml, y: cy - bh / 2, width: bw, height: bh, fill, stroke: "#111111", "stroke-width": 1,
-      }));
-      dyadSvg.appendChild(el("text", {
-        x: ml + bw + 7, y: cy + 4, fill: "#111111", "font-size": 11, "font-weight": isTop ? 700 : 500, "font-family": SANS,
-      }, v.pct.toFixed(1) + "%"));
+      dyadSvg.appendChild(el("text", { x: ml - 10, y: cy + 4, fill: "#111111", "font-size": 11.5, "font-weight": isTop ? 700 : 400, "font-family": SANS, "text-anchor": "end" }, v.lbl));
+      dyadSvg.appendChild(el("rect", { x: ml, y: cy - bh / 2, width: bw, height: bh, fill, stroke: "#111111", "stroke-width": 1 }));
+      dyadSvg.appendChild(el("text", { x: ml + bw + 7, y: cy + 4, fill: "#111111", "font-size": 11, "font-weight": isTop ? 700 : 500, "font-family": SANS }, Math.round(v.pct) + "%"));
     });
 
-    dyadCallout.innerHTML = `Across <strong>${info.n_replies.toLocaleString()}</strong> direct replies to <strong>${PARENT_LBL[pKey]}</strong>: <strong>${info.child_corrective_fb_pct.toFixed(1)}%</strong> deliver actionable corrective feedback, and <strong>${info.child_op_reply_pct.toFixed(1)}%</strong> come from the original poster / video creator.`;
+    dyadCallout.innerHTML = `Across <strong>${info.n_replies.toLocaleString()}</strong> direct replies to <strong>${PARENT_LBL[pKey]}</strong>, <strong>${Math.round(info.child_corrective_fb_pct)}%</strong> offer a concrete fix or tip, and <strong>${Math.round(info.child_op_reply_pct)}%</strong> come from the video creator or original poster.`;
   }
   dyadChips.forEach((b) => b.addEventListener("click", () => renderDyad(b.dataset.parent)));
   renderDyad("troubleshooting_failure");
 
   // =========================================================================
-  // 5. FIGURE 5: MONOCHROME 4-PLATFORM ABCS DOT PROFILE + 6 PLATES GALLERY
+  // 5. FIGURE 5: 4-PLATFORM PROFILE + PRINTABLE FIGURES
   // =========================================================================
   const PROFILE_DIMS = [
-    ["worked_example_quality", 3, "Worked Example (0–3)"],
-    ["just_in_time_scaffolding", 3, "JIT Scaffolding (0–3)"],
-    ["procedural_complexity", 3, "Complexity (0–3)"],
-    ["spatial_visual_structuring", 2, "Visual Structuring (0–2)"],
-    ["extrinsic_hype_vs_mastery", 3, "Clickbait Hype (0–3)"],
-    ["undoing_misconceptions", 2, "Undoing Misc. (0–2)"],
-    ["contrasting_cases", 1, "Contrasting Cases (0–1)"],
-    ["community_norms_epistemic", 2, "Epistemic Norms (0–2)"],
-    ["causal_mechanism_depth", 3, "Causal Depth (0–3)"],
+    ["worked_example_quality", 3, "Step-by-step walkthrough"],
+    ["just_in_time_scaffolding", 3, "Error warnings included"],
+    ["procedural_complexity", 3, "Fragile multi-step glitch"],
+    ["spatial_visual_structuring", 2, "Visual & map pointers"],
+    ["extrinsic_hype_vs_mastery", 3, "Clickbait / hype framing"],
+    ["undoing_misconceptions", 2, "Corrects common myths"],
+    ["contrasting_cases", 1, "Compares what works vs. fails"],
+    ["community_norms_epistemic", 2, "Fact-checking & patch notes"],
+    ["causal_mechanism_depth", 3, "Explains why it works"],
   ];
   const activePlats = new Set(["youtube", "reddit", "tiktok"]);
   const profileSvg = document.getElementById("profile-svg");
@@ -749,51 +609,40 @@
 
   function renderProfile() {
     profileSvg.innerHTML = "";
-    const W = 500, H = 350, ml = 162, mr = 22, mt = 14, mb = 48;
+    const W = 500, H = 350, ml = 186, mr = 20, mt = 14, mb = 48;
     const plotW = W - ml - mr;
     const plotH = H - mt - mb;
     const xS = (pct) => ml + (pct / 100) * plotW;
 
     [0, 25, 50, 75, 100].forEach((v) => {
       const x = xS(v);
-      if (v > 0) {
-        profileSvg.appendChild(el("line", { x1: x, x2: x, y1: mt, y2: H - mb, stroke: "#d8dbd5", "stroke-dasharray": "2 3", "stroke-width": 1 }));
-      }
+      if (v > 0) profileSvg.appendChild(el("line", { x1: x, x2: x, y1: mt, y2: H - mb, stroke: "#d8dbd5", "stroke-dasharray": "2 3", "stroke-width": 1 }));
       profileSvg.appendChild(el("line", { x1: x, x2: x, y1: H - mb, y2: H - mb + 5, stroke: "#111111", "stroke-width": 1.2 }));
       profileSvg.appendChild(el("text", { x, y: H - mb + 19, fill: "#111111", "font-size": 11, "font-family": SANS, "text-anchor": "middle" }, v + "%"));
     });
     profileSvg.appendChild(el("line", { x1: ml, y1: mt, x2: ml, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
     profileSvg.appendChild(el("line", { x1: ml, y1: H - mb, x2: W - mr, y2: H - mb, stroke: "#111111", "stroke-width": 1.3 }));
-    profileSvg.appendChild(el("text", {
-      x: ml + plotW / 2, y: H - 8, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle",
-    }, "Platform Mean (% of Rubric Maximum)"));
+    profileSvg.appendChild(el("text", { x: ml + plotW / 2, y: H - 8, fill: "#111111", "font-size": 11.5, "font-weight": 600, "font-family": SANS, "text-anchor": "middle" }, "Platform Average (% of Top Rating)"));
 
     const rowH = plotH / PROFILE_DIMS.length;
     PROFILE_DIMS.forEach(([dim, scale, label], i) => {
       const cy = mt + rowH * (i + 0.5);
-      // Subtle guide line across row
       profileSvg.appendChild(el("line", { x1: ml, x2: W - mr, y1: cy, y2: cy, stroke: "#f0f2ee", "stroke-width": 1 }));
-      profileSvg.appendChild(el("text", {
-        x: ml - 10, y: cy + 4, fill: "#111111", "font-size": 11, "font-family": SANS, "text-anchor": "end",
-      }, label));
+      profileSvg.appendChild(el("text", { x: ml - 10, y: cy + 4, fill: "#111111", "font-size": 11.2, "font-family": SANS, "text-anchor": "end" }, label));
 
       const pts = [];
       ["youtube", "reddit", "tiktok", "x"].forEach((p) => {
         if (!activePlats.has(p)) return;
         const pct = Math.max(0, Math.min(100, ((D.platforms[dim][p]?.mean || 0) / scale) * 100));
-        pts.push({ p, x: xS(pct), pct });
+        pts.push({ p, x: xS(pct) });
       });
-
       if (pts.length >= 2) {
         const xs = pts.map((o) => o.x);
-        profileSvg.appendChild(el("line", {
-          x1: Math.min(...xs), x2: Math.max(...xs), y1: cy, y2: cy, stroke: "#9aa0a6", "stroke-width": 1.8,
-        }));
+        profileSvg.appendChild(el("line", { x1: Math.min(...xs), x2: Math.max(...xs), y1: cy, y2: cy, stroke: "#9aa0a6", "stroke-width": 1.8 }));
       }
       pts.forEach(({ p, x }) => profileSvg.appendChild(drawPlatMarker(p, x, cy)));
     });
   }
-
   profileBtns.forEach((b) => {
     b.addEventListener("click", () => {
       const p = b.dataset.plat;
@@ -805,43 +654,42 @@
   });
   renderProfile();
 
-  // Publication Plates Gallery (All 6 newly regenerated Schwartz & Greeno monochrome figures)
   const PLATES = [
     {
-      title: "Plate 1 · Four-Platform ABCs Learning Mechanics (N = 922)",
-      img: "figures/fig1_platform_abcs.png",
-      pdf: "figures/fig1_platform_abcs.pdf",
-      cap: '<strong class="cap-lead">Plate 1.</strong> <em>Platform media affordances shape nine informal-learning mechanics.</em> Grouped monochrome bars with upper +1 SEM error bars showing mean scores normalized to 0–100% of each rubric’s scale maximum across YouTube (n = 431), TikTok (n = 243), Reddit (n = 196), and X/Twitter (n = 52). All nine cross-platform Kruskal–Wallis tests are significant (p < 0.001).',
+      title: "1. How Teaching Style Differs Across Platforms",
+      img: "figures/fig1_platform_styles.png",
+      pdf: "figures/fig1_platform_styles.pdf",
+      cap: '<strong class="cap-lead">Plate 1.</strong> Average scores across 922 posts converted to a shared 0–100% scale. YouTube leads in walkthroughs and error warnings; TikTok leads in fragile steps and hype; Reddit stays calmest.',
     },
     {
-      title: "Plate 2 · Efficiency vs. Innovation Gap (N = 922)",
+      title: "2. Many Steps, Few Explanations",
       img: "figures/fig2_efficiency_vs_innovation.png",
       pdf: "figures/fig2_efficiency_vs_innovation.pdf",
-      cap: '<strong class="cap-lead">Plate 2.</strong> <em>High procedural complexity coincides with near-zero causal explanation.</em> Scatterplot of Procedural Complexity (0–3) versus Causal Mechanism Depth (0–3) across 922 in-study artifacts. Of 529 high-complexity tutorials (≥1.5), 94.0% score below 1.0 on causal depth and 0.0% reach ≥2.0, while technical benchmark items (n = 110) more than double causal depth (p = 3.9 × 10⁻⁸).',
+      cap: '<strong class="cap-lead">Plate 2.</strong> Every study post plotted by how many fragile steps it requires versus how deeply it explains why the trick works, alongside topic averages.',
     },
     {
-      title: "Plate 3 · Community Learner Discourse by Platform & Domain (N = 15,956)",
+      title: "3. What Players Talk About in Comments",
       img: "figures/fig3_learner_discourse.png",
       pdf: "figures/fig3_learner_discourse.pdf",
-      cap: '<strong class="cap-lead">Plate 3.</strong> <em>Unregisterable-vehicle glitches spark the highest causal theorizing and transfer ideation.</em> Share of coded community comments (%) categorized by dominant learner move across platforms (Panel A) and glitch domains (Panel B). Units are percentage of coded comments within each stratum.',
+      cap: '<strong class="cap-lead">Plate 3.</strong> Breakdown of all 15,956 coded comments by platform (left) and glitch topic (right). Blocked-vehicle glitches spark the highest share of causal discussion and new-variant ideas.',
     },
     {
-      title: "Plate 4 · Artifact Pedagogy Predicting Community Responses",
+      title: "4. How Tutorial Style Connects to Reader Reactions",
       img: "figures/fig4_pedagogy_to_outcomes.png",
       pdf: "figures/fig4_pedagogy_to_outcomes.pdf",
-      cap: '<strong class="cap-lead">Plate 4.</strong> <em>How artifact instruction correlates with downstream learner discourse.</em> Spearman rank correlations (ρ, −1 to +1) linking artifact ABCs rubric scores to artifact-level comment shares across 618 artifacts with coded discourse. Extrinsic clickbait hype strongly predicts Claim Debunking (ρ = +0.36***), while Contrasting Cases and Undoing Misconceptions align with lower stuck/troubleshooting rates.',
+      cap: '<strong class="cap-lead">Plate 4.</strong> How strongly each tutorial habit lines up with reader reactions across 512 posts with at least five comments. Heavy clickbait hype is the strongest predictor of readers calling out a video (+0.33).',
     },
     {
-      title: "Plate 5 · Post-Patch Temporal Decay on YouTube (145 Matched Videos)",
+      title: "5. What Changes After a Game Patch",
       img: "figures/fig5_top_vs_newest_patch_decay.png",
       pdf: "figures/fig5_top_vs_newest_patch_decay.pdf",
-      cap: '<strong class="cap-lead">Plate 5.</strong> <em>Patch 1.003.001 triggers simultaneous recipe failure and peer-support attrition.</em> Paired comparison of Top/early comments (hatched, n = 4,402) versus Newest/post-patch comments (solid black, n = 1,582) on the same 145 YouTube videos, in percentage of depth-0 comments (%). Patch audits jump +12.3 pp (p < 10⁻²⁸) while peer teaching falls −7.9 pp (p < 10⁻¹²).',
+      cap: '<strong class="cap-lead">Plate 5.</strong> Early upvoted comments versus recent post-patch comments on the same 145 YouTube glitch videos.',
     },
     {
-      title: "Plate 6 · Reply-Depth Symmetry & 3,427 Peer-Tutoring Dyads",
+      title: "6. Peer Help in Replies & How Players Respond",
       img: "figures/fig6_depth_symmetry_and_dyads.png",
       pdf: "figures/fig6_depth_symmetry_and_dyads.pdf",
-      cap: '<strong class="cap-lead">Plate 6.</strong> <em>Nested reply threads reveal hidden peer tutoring and structured parent → reply transitions.</em> Panel A compares Depth-0 versus Depth≥1 peer-teaching rates (%) across TikTok, YouTube, and Reddit; Panel B shows conditional reply transition probabilities (%) across 3,427 linked parent → child dyads.',
+      cap: '<strong class="cap-lead">Plate 6.</strong> Peer help in main comments versus direct replies (left) and how players respond to each opening comment type across 3,427 linked pairs (right).',
     },
   ];
   const figBtns = document.querySelectorAll("#fig-chips .chip");
@@ -865,34 +713,32 @@
   renderPlate(0);
 
   // =========================================================================
-  // 6. RELIABILITY BARS (HUMAN-READABLE LABELS), PATCH LOG & COPY BIBTEX
+  // 6. RELIABILITY BARS (INSIDE DRAWER), PATCH LOG & COPY BIBTEX
   // =========================================================================
   const REL_LABELS = {
-    // Artifacts
-    just_in_time_scaffolding: "JIT Scaffolding (0–3)",
-    glitch_domain: "Glitch Domain (5-class)",
-    extrinsic_hype_vs_mastery: "Clickbait / Hype Framing (0–3)",
-    spatial_visual_structuring: "Visual Structuring (0–2)",
-    worked_example_quality: "Worked Example Quality (0–3)",
-    adaptive_transfer_prompt: "Adaptive Transfer Prompt (0–2)",
-    self_efficacy_framing: "Self-Efficacy Framing (0–2)",
-    procedural_complexity: "Procedural Complexity (0–3)",
-    undoing_misconceptions: "Undoing Misconceptions (0–2)",
-    analogy_or_prior_knowledge: "Analogy / Prior Knowledge (0–2)",
-    artifact_role: "Artifact Role (categorical)",
-    causal_mechanism_depth: "Causal Mechanism Depth (0–3)",
-    contrasting_cases: "Contrasting Cases (0–1)",
-    community_norms_epistemic: "Epistemic Norms (0–2)",
-    // Comments
-    reports_empirical_test: "Reports Empirical Test (0–1)",
-    mentions_patch_or_version: "Mentions Patch / Version (0–1)",
-    challenges_or_debunks_claim: "Challenges / Debunks Claim (0–1)",
-    shows_transfer_or_innovation: "Transfer / Innovation Variant (0–1)",
-    collaborative_norm_signal: "Collaborative Norm Signal (0–1)",
-    self_efficacy_valence: "Self-Efficacy Valence (4-class)",
-    learner_response_type: "Learner Response Type (7-class)",
-    provides_corrective_feedback: "Corrective Feedback (0–2)",
-    shows_self_explanation_or_mechanism: "Causal / Self-Explanation (0–1)",
+    just_in_time_scaffolding: "Error warnings included",
+    glitch_domain: "Glitch topic (5 groups)",
+    extrinsic_hype_vs_mastery: "Clickbait / hype framing",
+    spatial_visual_structuring: "Visual & map pointers",
+    worked_example_quality: "Step-by-step walkthrough",
+    adaptive_transfer_prompt: "Suggests variations / transfer",
+    self_efficacy_framing: "Encouraging vs. discouraging tone",
+    procedural_complexity: "Fragile multi-step glitch",
+    undoing_misconceptions: "Corrects common myths",
+    analogy_or_prior_knowledge: "Uses analogy / prior game",
+    artifact_role: "Type of post (5 roles)",
+    causal_mechanism_depth: "Explains why it works",
+    contrasting_cases: "Compares what works vs. fails",
+    community_norms_epistemic: "Fact-checking & patch notes",
+    reports_empirical_test: "Tested it themselves",
+    mentions_patch_or_version: "Mentions patch / version",
+    challenges_or_debunks_claim: "Calls out broken video",
+    shows_transfer_or_innovation: "Tries new variant",
+    collaborative_norm_signal: "Constructive peer norm",
+    self_efficacy_valence: "Player confidence / frustration",
+    learner_response_type: "Main comment category",
+    provides_corrective_feedback: "Offers concrete fix / tip",
+    shows_self_explanation_or_mechanism: "Explains why in comment",
   };
 
   const relBars = document.getElementById("rel-bars");
@@ -906,16 +752,11 @@
 
     relBars.innerHTML = entries.map(([k, v]) => {
       const cls = v >= 0.8 ? "" : v >= 0.67 ? "mid" : "low";
-      const lbl = REL_LABELS[k] || k;
       return `
         <div class="rel-row">
-          <span class="rel-name" title="${k}">${lbl}</span>
-          <div class="rel-track">
-            <div class="rel-fill ${cls}" style="width:${Math.max(3, Math.min(100, v * 100))}%"></div>
-            <span class="rel-tick" style="left:67%" title="Acceptable threshold (α = 0.67)"></span>
-            <span class="rel-tick strong" style="left:80%" title="Strong threshold (α = 0.80)"></span>
-          </div>
-          <span class="rel-val">${v.toFixed(3)}</span>
+          <span class="rel-name" title="${k}">${REL_LABELS[k] || k}</span>
+          <div class="rel-track"><div class="rel-fill ${cls}" style="width:${Math.max(3, Math.min(100, v * 100))}%"></div></div>
+          <span class="rel-val">${v.toFixed(2)}</span>
         </div>`;
     }).join("");
   }
@@ -934,7 +775,7 @@
     copyBtn.addEventListener("click", () => {
       navigator.clipboard?.writeText(bibPre.textContent).then(() => {
         copyBtn.textContent = "Copied ✓";
-        setTimeout(() => { copyBtn.textContent = "Copy BibTeX"; }, 1800);
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
       });
     });
   }

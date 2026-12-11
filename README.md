@@ -1,132 +1,123 @@
-# How Gamers Learn Complex Exploits: A Multi-Platform Informal Learning Dataset of GTA 6 Glitches (v3.0)
+# How Gamers Learn Complex Exploits: GTA 6 Informal Learning Dataset (v3.0)
 
-[Explore the interactive guide](https://devanwaltonai-blip.github.io/gta6-learning-dataset/) · [Download v3.0 bundle (ZIP)](https://devanwaltonai-blip.github.io/gta6-learning-dataset/gta6-learning-v3.zip) · [Codebook](CODEBOOK.md) · [Learning-Science Rubric](RUBRIC.md) · [Dataset Card & Ethics](DATASET_CARD.md) · [Patch Timeline](data/patch_timeline.csv) · [Quickstart Explorer](examples/explore_dataset.py)
+[Explore the interactive guide](https://devanwaltonai-blip.github.io/gta6-learning-dataset/) · [Download v3.0 bundle (ZIP)](https://devanwaltonai-blip.github.io/gta6-learning-dataset/gta6-learning-v3.zip) · [Codebook](CODEBOOK.md) · [Scoring Rubric](RUBRIC.md) · [Dataset Card & Limits](DATASET_CARD.md) · [Update Timeline](data/patch_timeline.csv) · [Quickstart Script](examples/explore_dataset.py)
 
-How do players informally teach, debug, verify, and generalize complex, brittle procedures in the wild—such as registering normally **unregisterable vehicles** (police cruisers, sheriff trucks, monster trucks, Rhino tanks, military vehicles, locked street-racing cars) in *Grand Theft Auto VI* while Rockstar actively patches exploits?
+When a trick in *Grand Theft Auto VI*—like saving a police cruiser, Rhino tank, or monster truck that the game refuses to let you keep—takes five fragile steps and breaks every time Rockstar ships a patch, how do players actually learn it?
 
-This open learning-science dataset pairs **1,489 collected GTA 6 artifacts** (**1,317 text-complete artifacts coded across three independent decision models; 922 in the primary learning study**, **100% with exact ISO 8601 UTC timestamps** aligned to Rockstar's launch and patch log) across **YouTube, Reddit (including `r/gtaglitches`), TikTok, and X/Twitter** with **15,956 coded community responses** across 618 artifacts—including **145 matched YouTube videos with dual `top` vs. `newest` comment streams** and **3,427 anonymized parent → reply peer-tutoring dyads** symmetrically spanning Reddit, YouTube, and TikTok. Every pedagogical and discourse dimension is grounded directly in **Schwartz, Tsang, & Blair (2016), *The ABCs of How We Learn: 26 Scientifically Proven Approaches, How They Work, and When to Use Them***.
+This open dataset pairs **922 timestamped tutorials and discussions** across **YouTube, Reddit (including `r/gtaglitches`), TikTok, and X/Twitter** (selected from 1,489 collected posts; 1,317 rated across three independent models) with **15,956 coded player comments**. That includes **145 YouTube videos sampled twice** (early upvoted comments vs. recent post-patch comments) and **3,427 direct comment-to-reply conversations** spanning Reddit, YouTube, and TikTok.
 
 ---
 
-## Dataset at a Glance
+## Key Findings at a Glance
 
-| File | Unit of Analysis | Coverage |
+### 1. Nine in Ten Complex Glitch Guides Never Explain Why They Work
+When a glitch chains together a mission lock, a trailer spawn, and a garage boundary, blindly copying button presses leaves players helpless as soon as anything changes. Stated another way, players learn *what* to press, not *why* the game allows it.
+- Across all **529 high-complexity tutorials** (rated `1.5` or higher on our 0-to-3 step-fragility scale), **94.0%** score below `1.0 / 3` on explaining the underlying game logic, and **0.0%** provide a deep systems explanation (`≥ 2.0`).
+- **Sanity check against sampling bias:** To make sure our scoring could recognize deep explanations when present, we also collected **110 technical and speedrun breakdowns**. Their average explanation score more than doubles (`0.73` vs. `0.34`; Welch `t = 5.89`, `p < 0.000001`). Deep explainers exist in *GTA 6*—they are simply absent from mainstream glitch guides.
+
+![Many Steps, Few Explanations](figures/fig2_efficiency_vs_innovation.png)
+
+### 2. Patches Push Tricks Into Longer Chains While Peer Help Fades
+Using exact UTC publication dates across all 922 posts aligned to Rockstar’s verified update log (`data/patch_timeline.csv`):
+- Across **Game Launch** (`v1.002`, 374 posts) → **Update `1.003.000`** (253 posts) → **Hotfix `1.003.001`** (273 posts), step fragility climbs steadily (`1.43 → 1.73 → 1.98` out of 3) and patch mentions jump (`21% → 34% → 51%`), while explanations of why the trick works fall (`0.46 → 0.35 → 0.30`).
+- Comparing early upvoted comments (`4,402`) against recent post-patch comments (`1,582`) on the **same 145 YouTube videos**, reports that a glitch is patched nearly double (`14% → 26%`), skeptical call-outs jump (`19% → 27%`), and frustration rises (`11% → 16%`)—at the exact moment peer help drops (`19% → 11%`).
+
+![What Changes After a Game Patch](figures/fig5_top_vs_newest_patch_decay.png)
+
+### 3. On TikTok, Most Peer Help Is Buried Inside Reply Threads
+Reading only main, top-level comments makes TikTok look nearly devoid of peer help (`6.2%`). Collecting matched direct replies beneath those comments reveals a very different story:
+- **Peer help jumps 2.5× inside TikTok replies** (`6.2% → 15.4%`), with concrete corrective tips also rising (`15.3% → 18.2%`).
+- **Creator participation separates Reddit from video platforms:** Reddit maintains the highest peer-help rate (`20.9%` in main comments, `24.0%` in replies), largely because **34.8% of nested Reddit replies come directly from the original poster**, versus `6.0%` on TikTok and `3.2%` on YouTube.
+- **How players reply to each other (`3,427` linked pairs):** When someone says they are stuck (`934` direct replies), **35%** of replies step in with peer help (`31%` give a concrete fix). Patch checks (`551` replies) draw **32%** cross-checks on other consoles/versions.
+
+![Peer Help in Replies and How Players Respond](figures/fig6_depth_symmetry_and_dyads.png)
+
+### 4. Each Platform Encourages a Different Teaching Style
+- **YouTube** (`431` videos) leads in complete step-by-step walkthroughs (`1.49/3`), error warnings (`1.77/3`), and comparing what works vs. fails (`55%`).
+- **TikTok** (`243` videos) packs in the most fragile glitch steps (`2.06/3`) alongside the heaviest clickbait hype (`1.86/3`).
+- **Reddit** (`196` threads) stays calmest (lowest clickbait hype at `0.56/3`). Inside the dedicated `r/gtaglitches` subreddit (`24` posts), walkthrough quality is **3.4× higher** than in general *GTA 6* subreddits (`1.46` vs. `0.43`), yet explanations of why glitches work remain just as low (`0.21` vs. `0.24`).
+- **X / Twitter** (`52` posts, `547` replies) acts mainly as a fast, high-hype discovery feed.
+- **Tutorial style connects to reader reactions:** Across `512` posts with at least five comments, heavy clickbait hype is the strongest predictor of readers calling out or debunking a post (`+0.33`).
+
+![How Teaching Style Differs Across Four Platforms](figures/fig1_platform_styles.png)
+
+![What Players Talk About in Comments](figures/fig3_learner_discourse.png)
+
+![How Tutorial Style Connects to Reader Reactions](figures/fig4_pedagogy_to_outcomes.png)
+
+---
+
+## Dataset Files
+
+| File | What Each Row Represents | Coverage |
 | --- | --- | --- |
-| [data/artifacts.csv](data/artifacts.csv) | One public YouTube video, Reddit post, TikTok video, or X post | **1,489 collected**, **1,317 tri-model coded**, **922 in study** (`431` YouTube, `243` TikTok, `196` Reddit, `52` X; `902` primary unique copies; `922/922` exact ISO timestamps) |
-| [data/comments.csv](data/comments.csv) | One coded substantive community response (top-level + matched nested replies across platforms) | **15,956 coded responses** (`9,363` YouTube, `3,945` TikTok, `2,101` Reddit, `547` X) across **618 study artifacts**, with **3,427 linked `parent_comment_key` tutoring edges** and **532 OP/creator replies** |
-| [data/patch_timeline.csv](data/patch_timeline.csv) | Verified Rockstar GTA 6 launch & Title Update log | Official launch (`2026-11-19`), Patch `1.003.000` (`2026-11-30`), Patch `1.003.001` (`2026-12-08`), and snapshot (`2026-12-10`) |
-| [data/reliability.json](data/reliability.json) | Tri-model inter-rater reliability + per-provider calibration means | **1,317 artifacts** and a stratified **4,252-comment 4-platform reliability panel** (`4,052` in-study released) |
-| [data/analysis_summary.json](data/analysis_summary.json) | Precomputed statistical tables | 4-platform profiles, patch-era ratchet, Top-vs-Newest decay, `r/gtaglitches` tests, depth-0 controlled & depth-1 tutoring lift, dyad transitions, Spearman correlations |
+| [data/artifacts.csv](data/artifacts.csv) | One public YouTube video, Reddit post, TikTok clip, or X post | **1,489 collected**, **1,317 rated by 3 models**, **922 in study** (`431` YouTube, `243` TikTok, `196` Reddit, `52` X; `902` unique primary copies; 100% exact UTC timestamps) |
+| [data/comments.csv](data/comments.csv) | One coded player comment or nested reply | **15,956 comments** (`9,363` YouTube, `3,945` TikTok, `2,101` Reddit, `547` X) across **618 posts**, with **3,427 linked reply pairs** (`parent_comment_key`) and **532 creator/OP replies** |
+| [data/patch_timeline.csv](data/patch_timeline.csv) | Verified *GTA 6* launch & update milestone | Launch (`2026-11-19`), Update `1.003.000` (`2026-11-30`), Hotfix `1.003.001` (`2026-12-08`), and snapshot (`2026-12-10`) |
+| [data/reliability.json](data/reliability.json) | Three-model agreement metrics & calibration averages | All **1,317 posts** and a **4,252-comment** 4-platform verification panel |
+| [data/analysis_summary.json](data/analysis_summary.json) | Precomputed summary tables | Reproduces every figure and comparison reported here |
 
-### Study Sample by Glitch Domain (`in_study = 1`, N = 922)
+### Study Posts by Topic (`in_study = 1`, 922 Posts)
 
-| Glitch / Task Domain | Artifacts | Coded Comments | Mean Procedural Complexity (0–3) | Mean Worked Example Quality (0–3) | Mean Causal Mechanism Depth (0–3) |
+| Topic | Posts | Coded Comments | Fragile Steps (0–3) | Walkthrough Quality (0–3) | Explains Why (0–3) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `unregisterable_vehicles` (police cars, tanks, monster trucks, locked race cars) | 144 | 2,778 | 2.03 | 1.37 | 0.34 |
-| `vehicle_registration_mechanics` (Pay 'n' Spray, Keyless Cloner, tracker tiers, warnings) | 143 | 2,101 | 1.18 | 1.04 | 0.40 |
-| `money_duplication` (bag/van/car duplication, infinite cash) | 266 | 5,307 | 2.26 | 1.43 | 0.35 |
-| `combat_movement_oob` (god mode, invisibility, wall breaches, speedrun skips, OOB) | 116 | 890 | 1.87 | 1.20 | 0.28 |
-| `other_game_mechanic` (hidden unlocks, technical/engine breakdowns, mythbusters) | 253 | 4,880 | 1.19 | 1.11 | 0.41 |
+| Blocked / unregisterable vehicles | 144 | 2,778 | 2.03 | 1.37 | 0.34 |
+| Vehicle registration rules | 143 | 2,101 | 1.18 | 1.04 | 0.40 |
+| Money & item duplication | 266 | 5,307 | 2.26 | 1.43 | 0.35 |
+| God mode & wall breaches (OOB) | 116 | 890 | 1.87 | 1.20 | 0.28 |
+| Other mechanics & technical deep dives | 253 | 4,880 | 1.19 | 1.11 | 0.41 |
 
 ---
 
-## Key Learning-Science Findings
+## Rating Quality & Epistemic Limits
 
-### 1. The "Symbol Pushing" Gap & Technical Benchmark Stress Test (*ABCs* Ch. K & W)
-- **57.4%** of study artifacts (529/922) tackle **high-complexity multi-step procedures** (`procedural_complexity >= 1.5`), yet **94.0%** of those high-complexity artifacts score below `1.0 / 3.0` on **Causal Mechanism Depth** and **0.0%** reach a deep systems-level mental model (`>= 2.0`).
-- **Stress test against sampling bias**: Explicitly targeting speedrun/engine/despawn breakdowns (`n = 110` technical benchmark artifacts) **more than doubles Causal Mechanism Depth** (`0.73` vs. `0.34`, Welch `t = 5.89`, **`p = 3.9 × 10⁻⁸`**) and yields `7.3%` deep-causal (`>= 2.0`) explainers—proving that deep systems explanations *do* exist in GTA 6's ecosystem, but are almost completely decoupled from high-complexity glitch recipes.
+Three independent AI coding models (`gemini-decision-1`, `gpt-6-luna`, `jev-latest`) rated every text-complete post (`1,317`) and a stratified 4-platform comment panel (`4,252`). On Krippendorff’s `α` (`0` = chance, `1` = perfect agreement), core dimensions reach **0.76–0.90** for posts (`0.90` error warnings, `0.89` topic, `0.88` clickbait hype, `0.87` visual pointers, `0.85` walkthrough quality, `0.83` step fragility, `0.76` explaining why) and **0.71–0.90** for comments (`0.90` firsthand test, `0.85` patch mention, `0.76` call-out/debunk, `0.74` new variant, `0.71` main comment type, `0.71` concrete fix). Subtler cues (`0.52–0.61`, such as comparing cases or causal remarks inside short comments) are flagged as exploratory in [data/reliability.json](data/reliability.json).
 
-![Efficiency vs. Innovation Gap](figures/fig2_efficiency_vs_innovation.png)
-
-### 2. The Patch Complexity Ratchet & Post-Patch Temporal Decay
-Using exact ISO 8601 timestamps across all 922 study artifacts (`data/patch_timeline.csv`):
-- Across Rockstar's three eras (**Launch `1.002`**, `n = 374` → **Patch `1.003.000`**, `n = 253` → **Patch `1.003.001`**, `n = 273`), **Procedural Complexity escalates monotonically** (`1.43 → 1.73 → 1.98`) and **patch mentions climb** (`20.6% → 33.6% → 50.9%`), yet **Causal Mechanism Depth drops monotonically** (`0.46 → 0.35 → 0.30`).
-- On **145 matched dual-stream YouTube videos** (`top` vs. `newest` comments), **Patch / Edge-Case Auditing nearly doubles** (`13.7% → 25.9%`, **`p = 6.0 × 10⁻²⁹`**), **Claim Debunking jumps** (`18.1% → 26.8%`), and **Frustrated / Stuck efficacy surges** (`10.7% → 15.9%`), while **Peer Teaching collapses** (`19.0% → 11.1%`, **`p = 7.2 × 10⁻¹³`**).
-
-![Temporal Post-Patch Decay on YouTube Glitch Tutorials](figures/fig5_top_vs_newest_patch_decay.png)
-
-### 3. Reply-Depth Symmetry, TikTok's "Hidden Peer Tutoring," & 3,427 Multi-Turn Dyads
-Collecting matched `reply_depth = 1` nested replies on YouTube (`1,233`) and TikTok (`1,409`) alongside Reddit (`912` depth 1–2) eliminates the top-level-only reply confound and reveals two striking CSCW/learning-science dynamics:
-- **TikTok's hidden peer tutoring**: Top-level TikTok comments show only `6.2%` peer teaching, but nested TikTok replies jump **2.5× to `15.4%`** (`z = 9.51`, **`p = 1.8 × 10⁻²¹`**), with corrective feedback rising `15.3% → 18.2%` (`p = 4.4 × 10⁻⁵`).
-- **OP/creator engagement drives platform differences**: Even at matched reply depths, Reddit leads in peer teaching (`20.9%` d0, `24.0%` d≥1), largely because **34.8% of nested Reddit replies come from the original poster**, compared with just `6.0%` on TikTok and `3.2%` on YouTube.
-- **Multi-turn peer-tutoring dyads (`N = 3,427` linked edges)**: When a learner posts a **Stuck / Question** comment (`n = 934` direct replies), **`35.4%`** of replies deliver **Peer Teaching / Scaffolding** (`30.5%` corrective feedback). **Patch Audits** (`n = 551`) trigger **`31.9%`** peer cross-audits, and **Causal / Transfer Ideas** (`n = 230`) trigger **`28.7%`** empirical edge-case tests.
-
-![Reply-Depth Symmetry and Multi-Turn Peer-Tutoring Dyads](figures/fig6_depth_symmetry_and_dyads.png)
-
-### 4. Four-Platform Profiles, `r/gtaglitches` Community of Practice, & Pedagogy → Discourse
-- **Four platforms (`p < 0.001` across all 13 numeric ABCs dimensions)**: YouTube (`n = 431`) leads in Worked Examples (`1.50`), JIT Scaffolding (`1.77`), and Contrasting Cases (`54.5%`); TikTok (`n = 243`) has the highest Procedural Complexity (`2.06`) and Clickbait Hype (`1.86`); Reddit (`n = 196`) has the lowest Hype (`0.56`) and highest peer teaching; X/Twitter (`n = 52`, `547` replies) functions as a high-hype viral discovery channel.
-- **`r/gtaglitches` vs. general GTA 6 subreddits**: `r/gtaglitches` posts score **3.4× higher in Worked Example Quality** (`1.46` vs. `0.43`, `p < 10⁻⁸`) and **2.2× stronger in Epistemic Norms** (`0.65` vs. `0.30`, `p = 0.0013`), yet still show low Causal Mechanism Depth (`0.21` vs. `0.24`, `p = 0.47`).
-- **Pedagogy → Discourse**: Contrasting Cases and Undoing Misconceptions significantly reduce learner stuck/troubleshooting rates while raising peer teaching; Causal Mechanism Depth, Worked Examples, and JIT Scaffolding predict Learner Transfer / Innovation; Extrinsic Clickbait Hype triggers heavy Claim Debunking (`ρ = +0.36***`) and suppresses Causal Self-Explanation.
-
-![Cross-Platform ABCs Learning Mechanics](figures/fig1_platform_abcs.png)
-
-![Community Learner Discourse](figures/fig3_learner_discourse.png)
-
-![Artifact Pedagogy vs Community Responses](figures/fig4_pedagogy_to_outcomes.png)
-
----
-
-## Tri-Model Inter-Rater Reliability & Human Validation Protocol
-
-Three independent calibrated decision models (`gemini-decision-1`, `gpt-6-luna`, `jev-latest`) scored all **1,317 text-complete artifacts** and a stratified **4,252-comment 4-platform panel** (`4,052` in-study). Full metrics—including **per-provider calibration means**—live in [data/reliability.json](data/reliability.json).
-
-| Artifact Dimension (N = 1,317) | Krippendorff's α | Comment Dimension (N = 4,252) | Krippendorff's α |
-| --- | ---: | --- | ---: |
-| `just_in_time_scaffolding` | 0.901 | `reports_empirical_test` | 0.896 |
-| `glitch_domain` (5-class) | 0.888 | `mentions_patch_or_version` | 0.852 |
-| `extrinsic_hype_vs_mastery` | 0.882 | `challenges_or_debunks_claim` | 0.757 |
-| `spatial_visual_structuring` | 0.871 | `shows_transfer_or_innovation` | 0.742 |
-| `worked_example_quality` | 0.850 | `collaborative_norm_signal` | 0.723 |
-| `adaptive_transfer_prompt` | 0.846 | `self_efficacy_valence` (4-class) | 0.713 |
-| `self_efficacy_framing` | 0.839 | `learner_response_type` (7-class) | 0.711 |
-| `procedural_complexity` | 0.834 | `provides_corrective_feedback` | 0.705 |
-| `undoing_misconceptions` | 0.825 | `shows_self_explanation_or_mechanism` | 0.520 *(exploratory)* |
-| `analogy_or_prior_knowledge` | 0.780 | | |
-| `artifact_role` (5-class) | 0.762 | | |
-| `causal_mechanism_depth` | 0.760 | | |
-| `contrasting_cases` | 0.612 | | |
-| `community_norms_epistemic` | 0.584 *(exploratory)* | | |
-
-**Blind Human Ground-Truth Validation**: Running `pipeline/export_and_analyze.py` generates blind stratified human-audit sheets (`raw/human_audit_artifacts.csv`, `n = 100` oversampling borderline/high-uncertainty items; `raw/human_audit_comments.csv`, `n = 150`). After blind human annotation, run `python -m pipeline.eval_human_audit` to compute human-vs-ensemble Krippendorff's α, Cohen's κ, Pearson `r`, MAE, and per-provider calibration bias.
+We also highlight three important boundaries (detailed further in [DATASET_CARD.md](DATASET_CARD.md)):
+1. **Public comments are not private gameplay:** Comments show what players choose to share publicly, not controlled pre/post skill tests.
+2. **Targeted collection, not a random poll:** We intentionally oversampled blocked-vehicle glitches and technical deep dives to compare them directly.
+3. **Human validation ready:** The pipeline exports blind stratified human-audit sheets (`raw/human_audit_artifacts.csv`, `n = 100`; `raw/human_audit_comments.csv`, `n = 150`, gitignored locally) and `python -m pipeline.eval_human_audit` for human-vs-model agreement checks.
 
 ---
 
 ## Quickstart
 
-Validate release integrity and reproduce counts with zero external dependencies (Python 3.9+):
+Check dataset integrity and print summary tables using Python 3.9+ (zero external libraries required):
 
 ```bash
 python verify.py
 python examples/explore_dataset.py
 ```
 
-Or analyze in pandas:
+Or explore in `pandas`:
 
 ```python
 import pandas as pd
 
 artifacts = pd.read_csv("data/artifacts.csv", dtype={"artifact_id": "string"})
-comments = pd.read_csv("data/comments.csv", dtype={"artifact_id": "string", "comment_key": "string", "parent_comment_key": "string"})
+comments = pd.read_csv(
+    "data/comments.csv",
+    dtype={"artifact_id": "string", "comment_key": "string", "parent_comment_key": "string"},
+)
 
-# Deduplicated primary study sample with exact patch eras
+# Compare step fragility vs. explanation depth across Rockstar update eras
 study = artifacts.query("in_study == 1 and is_primary_copy == 1")
-print(study.groupby("patch_era")[["procedural_complexity", "causal_mechanism_depth"]].mean().round(3))
+print(study.groupby("patch_era")[["procedural_complexity", "causal_mechanism_depth"]].mean().round(2))
 
-# Trace multi-turn peer-tutoring dyads (parent -> direct reply)
-dyads = comments.merge(
+# Trace direct comment -> reply pairs
+pairs = comments.merge(
     comments[["comment_key", "learner_response_type"]].rename(
         columns={"comment_key": "parent_comment_key", "learner_response_type": "parent_type"}
     ),
     on="parent_comment_key",
     how="inner",
 )
-print(pd.crosstab(dyads["parent_type"], dyads["learner_response_type"], normalize="index").round(3))
+print(pd.crosstab(pairs["parent_type"], pairs["learner_response_type"], normalize="index").round(2))
 ```
 
 ---
 
 ## Privacy & Citation
 
-- **Privacy**: Public creator/channel handles, subreddit names, and canonical URLs are retained for provenance. Individual Reddit post authors, commenter usernames, original comment IDs, raw transcripts, raw comment text, and media files are **omitted** from the public release (local raw data and blind audit sheets in `raw/` are gitignored).
-- **Theoretical Reference**: Schwartz, D. L., Tsang, J. M., & Blair, K. P. (2016). *The ABCs of How We Learn: 26 Scientifically Proven Approaches, How They Work, and When to Use Them*. W. W. Norton & Company.
-- **Suggested Dataset Citation**: *How Gamers Learn Complex Exploits: A Multi-Platform Informal Learning Dataset of GTA 6 Glitches (v3.0, December 2026)*.
+- **Privacy:** Public URLs, channel names, creator handles, and subreddit names are kept for provenance. Individual Reddit post authors, commenter usernames, platform comment IDs, raw transcripts, raw comment text, and media files are **omitted** from the public release.
+- **Suggested Citation:** *GTA 6 Informal Learning Dataset: Teaching Brittle Glitches Against a Live Patch Clock (v3.0, December 2026)*.

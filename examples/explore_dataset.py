@@ -1,7 +1,7 @@
 """Dependency-free quickstart exploration script for the GTA 6 Informal Learning Dataset.
 
 Runs with Python 3.9+ standard library only. Loads data/artifacts.csv and data/comments.csv,
-prints cross-platform and glitch-domain ABCs profiles, and inspects learner responses on
+prints cross-platform and glitch-domain learning profiles, and inspects learner responses on
 unregisterable-vehicle glitches.
 """
 
@@ -42,7 +42,7 @@ def main() -> None:
         ("contrasting_cases", "Contrast"),
         ("extrinsic_hype_vs_mastery", "Hype"),
     ]
-    print("=== 1. Cross-Platform ABCs Learning-Mechanics Means ===")
+    print("=== 1. Cross-Platform Learning-Style Means ===")
     header = f"{'Platform':10s} {'N':>4s} " + " ".join(f"{lbl:>9s}" for _, lbl in cols)
     print(header)
     for plat in ("youtube", "reddit", "tiktok", "x"):

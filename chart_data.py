@@ -63,9 +63,9 @@ def main() -> None:
         "counts": summary["corpus_counts"],
         "efficiency_gap": summary["efficiency_innovation_gap"],
         "patch_eras": summary["patch_era_artifact_profiles"],
-        "domains": summary["domain_abcs_profiles"],
+        "domains": summary["domain_learning_profiles"],
         "platforms": {
-            k: summary["platform_abcs_profiles"][k]
+            k: summary["platform_learning_profiles"][k]
             for k in (
                 "worked_example_quality",
                 "procedural_complexity",

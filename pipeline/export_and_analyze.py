@@ -235,7 +235,7 @@ def _compute_panel_reliability(
             valid_rs = [v for v in pair_r.values() if v is not None]
             dims[qname] = {
                 "kind": qkind,
-                "abcs_chapters": q.get("abcs_chapters", []),
+                "learning_constructs": q.get("learning_constructs", []),
                 "n_panel": len(panel_ids),
                 "n_tri_model": len(panel3_ids),
                 "krippendorff_alpha": round(alpha, 4) if alpha is not None else None,
@@ -259,7 +259,7 @@ def _compute_panel_reliability(
             valid_ex = [v for v in pair_exact.values() if v is not None]
             dims[qname] = {
                 "kind": qkind,
-                "abcs_chapters": q.get("abcs_chapters", []),
+                "learning_constructs": q.get("learning_constructs", []),
                 "n_panel": len(panel_ids),
                 "n_tri_model": len(panel3_ids),
                 "krippendorff_alpha": round(alpha, 4) if alpha is not None else None,
@@ -758,7 +758,7 @@ def run_statistical_analysis(art_rows: list[dict[str, Any]], cm_rows: list[dict[
         if len(groups) >= 2 and all(len(g) >= 3 for g in groups):
             h_stat, p_val = _kruskal_wallis(groups)
             kw_tests[col] = {"H": round(h_stat, 3), "df": len(groups) - 1, "p": float(f"{p_val:.4g}")}
-    summary["platform_abcs_profiles"] = plat_stats
+    summary["platform_learning_profiles"] = plat_stats
     summary["platform_kruskal_wallis"] = kw_tests
 
     # 2. Glitch domain profiles
@@ -774,7 +774,7 @@ def run_statistical_analysis(art_rows: list[dict[str, Any]], cm_rows: list[dict[
         for col in dom_cols:
             vals = [v for r in grp if (v := _fval(r, col)) is not None]
             dom_stats[dom][col] = round(float(np.mean(vals)), 4) if vals else None
-    summary["domain_abcs_profiles"] = dom_stats
+    summary["domain_learning_profiles"] = dom_stats
 
     # 3. Efficiency vs. Innovation gap + Technical Benchmark Stress Test
     pc_all = [v for r in study if (v := _fval(r, "procedural_complexity")) is not None]
@@ -1087,7 +1087,7 @@ def make_figures(art_rows: list[dict[str, Any]], cm_rows: list[dict[str, Any]], 
     plat_labels = {"youtube": "YouTube", "reddit": "Reddit", "tiktok": "TikTok", "x": "X / Twitter"}
     present_plats = [p for p in PLATFORMS_ORDER if sum(1 for r in study if r["platform"] == p) >= 5]
 
-    # --- FIG 1: Cross-Platform ABCs Learning-Mechanics Profile ---
+    # --- FIG 1: Cross-Platform learning-science Learning-Mechanics Profile ---
     dims_fig1 = [
         ("worked_example_quality", 3.0, "Worked Example\n(Ch. W / O)"),
         ("procedural_complexity", 3.0, "Procedural\nComplexity (D / H)"),
@@ -1119,11 +1119,11 @@ def make_figures(art_rows: list[dict[str, Any]], cm_rows: list[dict[str, Any]], 
     ax.set_xticklabels([lbl for _, _, lbl in dims_fig1], fontsize=8.6)
     ax.set_ylabel("Normalized Mean Score (0 = Absent, 1 = Scale Max)", fontsize=10)
     ax.set_ylim(0, 1.04)
-    ax.set_title("GTA 6 Informal Learning Mechanics Across 4 Platforms (The ABCs of How We Learn)", fontsize=12, fontweight="bold", pad=12)
+    ax.set_title("GTA 6 Informal Learning Mechanics Across 4 Platforms (informal learning principles", fontsize=12, fontweight="bold", pad=12)
     ax.legend(frameon=False, ncol=n_p, loc="upper right")
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "fig1_platform_abcs.png", dpi=220)
-    fig.savefig(FIG_DIR / "fig1_platform_abcs.pdf")
+    fig.savefig(FIG_DIR / "fig1_platform_styles.png", dpi=220)
+    fig.savefig(FIG_DIR / "fig1_platform_styles.pdf")
     plt.close(fig)
 
     # --- FIG 2: Efficiency vs. Innovation Gap ---
@@ -1150,7 +1150,7 @@ def make_figures(art_rows: list[dict[str, Any]], cm_rows: list[dict[str, Any]], 
     ax1.set_ylim(-0.2, 3.15)
     ax1.set_xlabel("Procedural Complexity of Glitch / Task (0–3)", fontsize=10)
     ax1.set_ylabel("Causal Mechanism Depth / 'Why It Works' (0–3)", fontsize=10)
-    ax1.set_title("A. Efficiency vs. Innovation Gap (ABCs Ch. K & W)", fontsize=11, fontweight="bold")
+    ax1.set_title("A. Efficiency vs. Innovation Gap (learning-science Ch. K & W)", fontsize=11, fontweight="bold")
     ax1.legend(frameon=True, facecolor="white", edgecolor="#DDD", loc="upper left", fontsize=8.3)
 
     dom_order = [

@@ -35,7 +35,7 @@ One row per unique public GTA 6 post or video collected across YouTube, Reddit, 
 | `duplicate_group_id`, `is_primary_copy` | str / 0-1 | Exact normalized-title duplicate/cross-post group label; `is_primary_copy = 1` marks the canonical highest-engagement copy so researchers can cleanly deduplicate cross-posts. |
 | `script_clone_cluster_id` | string | Candidate shared-script cluster linked transitively by Jaccard similarity `>= 0.28` across filtered content tokens (≥ 25 unique tokens). A match indicates high lexical overlap, not proven copying. |
 | `coded`, `in_study`, `models_present` | int | `coded = 1` if scored; `in_study = 1` if `coded == 1`, ensemble `is_informal_learning >= 0.60`, and not a generic weekly megathread; `models_present` = contributing models (`0–3`). |
-| `<dim>`, `<dim>_sd`, `<dim>_prob`, `<dim>_agree3`, `<dim>_{gemini,openai,typesafe}` | float/str | Ensemble and per-provider scores for all 15 ABCs dimensions defined in [RUBRIC.md](RUBRIC.md). |
+| `<dim>`, `<dim>_sd`, `<dim>_prob`, `<dim>_agree3`, `<dim>_{gemini,openai,typesafe}` | float/str | Ensemble and per-provider scores for all 15 informal-learning dimensions defined in [RUBRIC.md](RUBRIC.md). |
 | `mean_uncertainty` | float | Descriptive dispersion index averaging normalized SDs (numeric dimensions) and `1 - winning_prob` (choice dimensions). |
 
 ---

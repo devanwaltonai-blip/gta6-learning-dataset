@@ -21,7 +21,7 @@ from typing import Any
 from pipeline.db import get_conn, insert_comment
 from pipeline.monid_client import MonidClient
 
-HASH_SALT = "gta6-abcs-learning-dataset-v1"
+HASH_SALT = "gta6-informal-learning-dataset-v1"
 BOT_AUTHORS = {"automoderator", "bot", "[deleted]", "deleted", "remindmebot", "sneakpeekbot"}
 _DB_LOCK = threading.Lock()
 

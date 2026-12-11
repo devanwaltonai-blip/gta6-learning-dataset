@@ -67,346 +67,6 @@
     "unique_artifacts_with_comments": 618,
     "comments_tri_model_panel": 4052
   },
-  "platform_abcs_profiles": {
-    "is_informal_learning": {
-      "youtube": {
-        "n": 431,
-        "mean": 0.8394,
-        "sd": 0.0903,
-        "median": 0.8407
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.8219,
-        "sd": 0.108,
-        "median": 0.8315
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 0.7639,
-        "sd": 0.0752,
-        "median": 0.7639
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.7153,
-        "sd": 0.0785,
-        "median": 0.695
-      }
-    },
-    "worked_example_quality": {
-      "youtube": {
-        "n": 431,
-        "mean": 1.492,
-        "sd": 0.4997,
-        "median": 1.4905
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.6003,
-        "sd": 0.6518,
-        "median": 0.3116
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 1.3268,
-        "sd": 0.4109,
-        "median": 1.3375
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.4071,
-        "sd": 0.4256,
-        "median": 0.1324
-      }
-    },
-    "procedural_complexity": {
-      "youtube": {
-        "n": 431,
-        "mean": 1.7693,
-        "sd": 0.8078,
-        "median": 1.8823
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 1.0518,
-        "sd": 0.7695,
-        "median": 0.8883
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 2.0637,
-        "sd": 0.628,
-        "median": 2.1347
-      },
-      "x": {
-        "n": 52,
-        "mean": 1.1654,
-        "sd": 0.3791,
-        "median": 1.1152
-      }
-    },
-    "causal_mechanism_depth": {
-      "youtube": {
-        "n": 431,
-        "mean": 0.5348,
-        "sd": 0.4554,
-        "median": 0.3876
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.2763,
-        "sd": 0.3839,
-        "median": 0.152
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 0.2724,
-        "sd": 0.2396,
-        "median": 0.1709
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.1315,
-        "sd": 0.1361,
-        "median": 0.0991
-      }
-    },
-    "contrasting_cases": {
-      "youtube": {
-        "n": 431,
-        "mean": 0.5444,
-        "sd": 0.2883,
-        "median": 0.6077
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.2064,
-        "sd": 0.2143,
-        "median": 0.1172
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 0.223,
-        "sd": 0.2179,
-        "median": 0.1385
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.1184,
-        "sd": 0.1807,
-        "median": 0.0418
-      }
-    },
-    "just_in_time_scaffolding": {
-      "youtube": {
-        "n": 431,
-        "mean": 1.7695,
-        "sd": 0.7173,
-        "median": 1.9548
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.7269,
-        "sd": 0.7967,
-        "median": 0.2849
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 1.2245,
-        "sd": 0.7373,
-        "median": 1.2718
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.2899,
-        "sd": 0.3434,
-        "median": 0.1363
-      }
-    },
-    "undoing_misconceptions": {
-      "youtube": {
-        "n": 431,
-        "mean": 0.7644,
-        "sd": 0.3739,
-        "median": 0.7575
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.3849,
-        "sd": 0.3752,
-        "median": 0.2238
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 0.427,
-        "sd": 0.3508,
-        "median": 0.3038
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.2169,
-        "sd": 0.2624,
-        "median": 0.1363
-      }
-    },
-    "analogy_or_prior_knowledge": {
-      "youtube": {
-        "n": 431,
-        "mean": 0.2796,
-        "sd": 0.3131,
-        "median": 0.121
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.0851,
-        "sd": 0.1522,
-        "median": 0.0349
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 0.0763,
-        "sd": 0.1095,
-        "median": 0.0438
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.0372,
-        "sd": 0.0406,
-        "median": 0.0282
-      }
-    },
-    "spatial_visual_structuring": {
-      "youtube": {
-        "n": 431,
-        "mean": 1.362,
-        "sd": 0.2777,
-        "median": 1.383
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.8635,
-        "sd": 0.494,
-        "median": 0.8059
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 1.2044,
-        "sd": 0.3163,
-        "median": 1.1468
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.6693,
-        "sd": 0.5393,
-        "median": 0.4321
-      }
-    },
-    "extrinsic_hype_vs_mastery": {
-      "youtube": {
-        "n": 431,
-        "mean": 1.7385,
-        "sd": 0.7996,
-        "median": 1.8401
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.5572,
-        "sd": 0.6746,
-        "median": 0.214
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 1.856,
-        "sd": 0.7437,
-        "median": 1.9744
-      },
-      "x": {
-        "n": 52,
-        "mean": 1.5715,
-        "sd": 0.9014,
-        "median": 1.6889
-      }
-    },
-    "community_norms_epistemic": {
-      "youtube": {
-        "n": 431,
-        "mean": 0.41,
-        "sd": 0.3635,
-        "median": 0.2622
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.3561,
-        "sd": 0.3726,
-        "median": 0.1946
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 0.3531,
-        "sd": 0.3077,
-        "median": 0.2397
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.2718,
-        "sd": 0.2834,
-        "median": 0.1167
-      }
-    },
-    "adaptive_transfer_prompt": {
-      "youtube": {
-        "n": 431,
-        "mean": 0.4849,
-        "sd": 0.2617,
-        "median": 0.5061
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.2016,
-        "sd": 0.2147,
-        "median": 0.111
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 0.3463,
-        "sd": 0.2476,
-        "median": 0.2846
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.1061,
-        "sd": 0.0606,
-        "median": 0.0876
-      }
-    },
-    "self_efficacy_framing": {
-      "youtube": {
-        "n": 431,
-        "mean": 0.7688,
-        "sd": 0.3444,
-        "median": 0.7807
-      },
-      "reddit": {
-        "n": 196,
-        "mean": 0.2884,
-        "sd": 0.3253,
-        "median": 0.1476
-      },
-      "tiktok": {
-        "n": 243,
-        "mean": 0.5393,
-        "sd": 0.4129,
-        "median": 0.423
-      },
-      "x": {
-        "n": 52,
-        "mean": 0.1245,
-        "sd": 0.1279,
-        "median": 0.0863
-      }
-    }
-  },
   "platform_kruskal_wallis": {
     "is_informal_learning": {
       "H": 143.392,
@@ -472,73 +132,6 @@
       "H": 301.132,
       "df": 3,
       "p": 5.659e-65
-    }
-  },
-  "domain_abcs_profiles": {
-    "combat_movement_oob": {
-      "n": 116,
-      "worked_example_quality": 1.1667,
-      "procedural_complexity": 1.8446,
-      "causal_mechanism_depth": 0.2706,
-      "contrasting_cases": 0.2238,
-      "just_in_time_scaffolding": 1.1243,
-      "undoing_misconceptions": 0.3816,
-      "extrinsic_hype_vs_mastery": 1.5481,
-      "community_norms_epistemic": 0.329,
-      "adaptive_transfer_prompt": 0.3659,
-      "self_efficacy_framing": 0.5815
-    },
-    "money_duplication": {
-      "n": 266,
-      "worked_example_quality": 1.3714,
-      "procedural_complexity": 2.2043,
-      "causal_mechanism_depth": 0.3423,
-      "contrasting_cases": 0.4236,
-      "just_in_time_scaffolding": 1.4507,
-      "undoing_misconceptions": 0.5499,
-      "extrinsic_hype_vs_mastery": 2.2736,
-      "community_norms_epistemic": 0.4884,
-      "adaptive_transfer_prompt": 0.39,
-      "self_efficacy_framing": 0.6642
-    },
-    "other_game_mechanic": {
-      "n": 253,
-      "worked_example_quality": 1.0246,
-      "procedural_complexity": 1.0721,
-      "causal_mechanism_depth": 0.4893,
-      "contrasting_cases": 0.4388,
-      "just_in_time_scaffolding": 1.267,
-      "undoing_misconceptions": 0.6836,
-      "extrinsic_hype_vs_mastery": 1.0658,
-      "community_norms_epistemic": 0.3908,
-      "adaptive_transfer_prompt": 0.324,
-      "self_efficacy_framing": 0.5217
-    },
-    "unregisterable_vehicles": {
-      "n": 144,
-      "worked_example_quality": 1.3706,
-      "procedural_complexity": 2.028,
-      "causal_mechanism_depth": 0.3401,
-      "contrasting_cases": 0.2629,
-      "just_in_time_scaffolding": 1.4733,
-      "undoing_misconceptions": 0.4828,
-      "extrinsic_hype_vs_mastery": 1.5282,
-      "community_norms_epistemic": 0.3354,
-      "adaptive_transfer_prompt": 0.4156,
-      "self_efficacy_framing": 0.6458
-    },
-    "vehicle_registration_mechanics": {
-      "n": 143,
-      "worked_example_quality": 1.032,
-      "procedural_complexity": 1.1694,
-      "causal_mechanism_depth": 0.4368,
-      "contrasting_cases": 0.3351,
-      "just_in_time_scaffolding": 1.1799,
-      "undoing_misconceptions": 0.6081,
-      "extrinsic_hype_vs_mastery": 0.8191,
-      "community_norms_epistemic": 0.2181,
-      "adaptive_transfer_prompt": 0.3506,
-      "self_efficacy_framing": 0.3935
     }
   },
   "efficiency_innovation_gap": {
@@ -2074,5 +1667,412 @@
         "p_value": 0.9425
       }
     ]
+  },
+  "platform_learning_profiles": {
+    "is_informal_learning": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.8394,
+        "sd": 0.0903,
+        "median": 0.8407
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.8219,
+        "sd": 0.108,
+        "median": 0.8315
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.7639,
+        "sd": 0.0752,
+        "median": 0.7639
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.7153,
+        "sd": 0.0785,
+        "median": 0.695
+      }
+    },
+    "worked_example_quality": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.492,
+        "sd": 0.4997,
+        "median": 1.4905
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.6003,
+        "sd": 0.6518,
+        "median": 0.3116
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 1.3268,
+        "sd": 0.4109,
+        "median": 1.3375
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.4071,
+        "sd": 0.4256,
+        "median": 0.1324
+      }
+    },
+    "procedural_complexity": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.7693,
+        "sd": 0.8078,
+        "median": 1.8823
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 1.0518,
+        "sd": 0.7695,
+        "median": 0.8883
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 2.0637,
+        "sd": 0.628,
+        "median": 2.1347
+      },
+      "x": {
+        "n": 52,
+        "mean": 1.1654,
+        "sd": 0.3791,
+        "median": 1.1152
+      }
+    },
+    "causal_mechanism_depth": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.5348,
+        "sd": 0.4554,
+        "median": 0.3876
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.2763,
+        "sd": 0.3839,
+        "median": 0.152
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.2724,
+        "sd": 0.2396,
+        "median": 0.1709
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.1315,
+        "sd": 0.1361,
+        "median": 0.0991
+      }
+    },
+    "contrasting_cases": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.5444,
+        "sd": 0.2883,
+        "median": 0.6077
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.2064,
+        "sd": 0.2143,
+        "median": 0.1172
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.223,
+        "sd": 0.2179,
+        "median": 0.1385
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.1184,
+        "sd": 0.1807,
+        "median": 0.0418
+      }
+    },
+    "just_in_time_scaffolding": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.7695,
+        "sd": 0.7173,
+        "median": 1.9548
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.7269,
+        "sd": 0.7967,
+        "median": 0.2849
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 1.2245,
+        "sd": 0.7373,
+        "median": 1.2718
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.2899,
+        "sd": 0.3434,
+        "median": 0.1363
+      }
+    },
+    "undoing_misconceptions": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.7644,
+        "sd": 0.3739,
+        "median": 0.7575
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.3849,
+        "sd": 0.3752,
+        "median": 0.2238
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.427,
+        "sd": 0.3508,
+        "median": 0.3038
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.2169,
+        "sd": 0.2624,
+        "median": 0.1363
+      }
+    },
+    "analogy_or_prior_knowledge": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.2796,
+        "sd": 0.3131,
+        "median": 0.121
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.0851,
+        "sd": 0.1522,
+        "median": 0.0349
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.0763,
+        "sd": 0.1095,
+        "median": 0.0438
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.0372,
+        "sd": 0.0406,
+        "median": 0.0282
+      }
+    },
+    "spatial_visual_structuring": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.362,
+        "sd": 0.2777,
+        "median": 1.383
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.8635,
+        "sd": 0.494,
+        "median": 0.8059
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 1.2044,
+        "sd": 0.3163,
+        "median": 1.1468
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.6693,
+        "sd": 0.5393,
+        "median": 0.4321
+      }
+    },
+    "extrinsic_hype_vs_mastery": {
+      "youtube": {
+        "n": 431,
+        "mean": 1.7385,
+        "sd": 0.7996,
+        "median": 1.8401
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.5572,
+        "sd": 0.6746,
+        "median": 0.214
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 1.856,
+        "sd": 0.7437,
+        "median": 1.9744
+      },
+      "x": {
+        "n": 52,
+        "mean": 1.5715,
+        "sd": 0.9014,
+        "median": 1.6889
+      }
+    },
+    "community_norms_epistemic": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.41,
+        "sd": 0.3635,
+        "median": 0.2622
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.3561,
+        "sd": 0.3726,
+        "median": 0.1946
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.3531,
+        "sd": 0.3077,
+        "median": 0.2397
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.2718,
+        "sd": 0.2834,
+        "median": 0.1167
+      }
+    },
+    "adaptive_transfer_prompt": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.4849,
+        "sd": 0.2617,
+        "median": 0.5061
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.2016,
+        "sd": 0.2147,
+        "median": 0.111
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.3463,
+        "sd": 0.2476,
+        "median": 0.2846
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.1061,
+        "sd": 0.0606,
+        "median": 0.0876
+      }
+    },
+    "self_efficacy_framing": {
+      "youtube": {
+        "n": 431,
+        "mean": 0.7688,
+        "sd": 0.3444,
+        "median": 0.7807
+      },
+      "reddit": {
+        "n": 196,
+        "mean": 0.2884,
+        "sd": 0.3253,
+        "median": 0.1476
+      },
+      "tiktok": {
+        "n": 243,
+        "mean": 0.5393,
+        "sd": 0.4129,
+        "median": 0.423
+      },
+      "x": {
+        "n": 52,
+        "mean": 0.1245,
+        "sd": 0.1279,
+        "median": 0.0863
+      }
+    }
+  },
+  "domain_learning_profiles": {
+    "combat_movement_oob": {
+      "n": 116,
+      "worked_example_quality": 1.1667,
+      "procedural_complexity": 1.8446,
+      "causal_mechanism_depth": 0.2706,
+      "contrasting_cases": 0.2238,
+      "just_in_time_scaffolding": 1.1243,
+      "undoing_misconceptions": 0.3816,
+      "extrinsic_hype_vs_mastery": 1.5481,
+      "community_norms_epistemic": 0.329,
+      "adaptive_transfer_prompt": 0.3659,
+      "self_efficacy_framing": 0.5815
+    },
+    "money_duplication": {
+      "n": 266,
+      "worked_example_quality": 1.3714,
+      "procedural_complexity": 2.2043,
+      "causal_mechanism_depth": 0.3423,
+      "contrasting_cases": 0.4236,
+      "just_in_time_scaffolding": 1.4507,
+      "undoing_misconceptions": 0.5499,
+      "extrinsic_hype_vs_mastery": 2.2736,
+      "community_norms_epistemic": 0.4884,
+      "adaptive_transfer_prompt": 0.39,
+      "self_efficacy_framing": 0.6642
+    },
+    "other_game_mechanic": {
+      "n": 253,
+      "worked_example_quality": 1.0246,
+      "procedural_complexity": 1.0721,
+      "causal_mechanism_depth": 0.4893,
+      "contrasting_cases": 0.4388,
+      "just_in_time_scaffolding": 1.267,
+      "undoing_misconceptions": 0.6836,
+      "extrinsic_hype_vs_mastery": 1.0658,
+      "community_norms_epistemic": 0.3908,
+      "adaptive_transfer_prompt": 0.324,
+      "self_efficacy_framing": 0.5217
+    },
+    "unregisterable_vehicles": {
+      "n": 144,
+      "worked_example_quality": 1.3706,
+      "procedural_complexity": 2.028,
+      "causal_mechanism_depth": 0.3401,
+      "contrasting_cases": 0.2629,
+      "just_in_time_scaffolding": 1.4733,
+      "undoing_misconceptions": 0.4828,
+      "extrinsic_hype_vs_mastery": 1.5282,
+      "community_norms_epistemic": 0.3354,
+      "adaptive_transfer_prompt": 0.4156,
+      "self_efficacy_framing": 0.6458
+    },
+    "vehicle_registration_mechanics": {
+      "n": 143,
+      "worked_example_quality": 1.032,
+      "procedural_complexity": 1.1694,
+      "causal_mechanism_depth": 0.4368,
+      "contrasting_cases": 0.3351,
+      "just_in_time_scaffolding": 1.1799,
+      "undoing_misconceptions": 0.6081,
+      "extrinsic_hype_vs_mastery": 0.8191,
+      "community_norms_epistemic": 0.2181,
+      "adaptive_transfer_prompt": 0.3506,
+      "self_efficacy_framing": 0.3935
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "rubric_version": "gta6_abcs_v1",
+  "rubric_version": "gta6_learning_v1",
   "models": {
     "gemini": "gemini-decision-1",
     "openai": "gpt-6-luna",
@@ -11,11 +11,6 @@
     "dimensions": {
       "is_informal_learning": {
         "kind": "binary",
-        "abcs_chapters": [
-          "P: Participation",
-          "T: Teaching",
-          "Q: Question Driven"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.4951,
@@ -33,10 +28,6 @@
       },
       "glitch_domain": {
         "kind": "choice",
-        "abcs_chapters": [
-          "K: Knowledge",
-          "P: Participation"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.8876,
@@ -50,12 +41,6 @@
       },
       "artifact_role": {
         "kind": "choice",
-        "abcs_chapters": [
-          "T: Teaching",
-          "W: Worked Examples",
-          "Q: Question Driven",
-          "U: Undoing"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.7624,
@@ -69,10 +54,6 @@
       },
       "worked_example_quality": {
         "kind": "score",
-        "abcs_chapters": [
-          "W: Worked Examples",
-          "O: Observation"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.85,
@@ -90,10 +71,6 @@
       },
       "procedural_complexity": {
         "kind": "score",
-        "abcs_chapters": [
-          "D: Deliberate Practice",
-          "H: Hands On"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.8337,
@@ -111,11 +88,6 @@
       },
       "causal_mechanism_depth": {
         "kind": "score",
-        "abcs_chapters": [
-          "S: Self-Explanation",
-          "E: Elaboration",
-          "K: Knowledge (Efficiency vs. Innovation)"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.7598,
@@ -133,9 +105,6 @@
       },
       "contrasting_cases": {
         "kind": "binary",
-        "abcs_chapters": [
-          "C: Contrasting Cases"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.6121,
@@ -153,10 +122,6 @@
       },
       "just_in_time_scaffolding": {
         "kind": "score",
-        "abcs_chapters": [
-          "J: Just-in-Time Telling",
-          "F: Feedback"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.9005,
@@ -174,9 +139,6 @@
       },
       "undoing_misconceptions": {
         "kind": "score",
-        "abcs_chapters": [
-          "U: Undoing"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.8249,
@@ -194,10 +156,6 @@
       },
       "analogy_or_prior_knowledge": {
         "kind": "binary",
-        "abcs_chapters": [
-          "A: Analogy",
-          "E: Elaboration"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.78,
@@ -215,9 +173,6 @@
       },
       "spatial_visual_structuring": {
         "kind": "score",
-        "abcs_chapters": [
-          "V: Visualization"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.8711,
@@ -235,10 +190,6 @@
       },
       "extrinsic_hype_vs_mastery": {
         "kind": "score",
-        "abcs_chapters": [
-          "R: Reward",
-          "X: eXcitement"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.8818,
@@ -256,11 +207,6 @@
       },
       "community_norms_epistemic": {
         "kind": "score",
-        "abcs_chapters": [
-          "N: Norms",
-          "P: Participation",
-          "B: Belonging"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.5841,
@@ -278,10 +224,6 @@
       },
       "adaptive_transfer_prompt": {
         "kind": "binary",
-        "abcs_chapters": [
-          "G: Generation",
-          "K: Knowledge (Innovation)"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.8461,
@@ -299,9 +241,6 @@
       },
       "self_efficacy_framing": {
         "kind": "score",
-        "abcs_chapters": [
-          "Y: Yes I Can"
-        ],
         "n_panel": 1317,
         "n_tri_model": 1317,
         "krippendorff_alpha": 0.8394,
@@ -325,14 +264,6 @@
     "dimensions": {
       "learner_response_type": {
         "kind": "choice",
-        "abcs_chapters": [
-          "F: Feedback",
-          "T: Teaching",
-          "Q: Question Driven",
-          "S: Self-Explanation",
-          "U: Undoing",
-          "L: Listening & Sharing"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.7114,
@@ -346,11 +277,6 @@
       },
       "provides_corrective_feedback": {
         "kind": "binary",
-        "abcs_chapters": [
-          "F: Feedback",
-          "T: Teaching",
-          "J: Just-in-Time Telling"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.705,
@@ -368,10 +294,6 @@
       },
       "reports_empirical_test": {
         "kind": "binary",
-        "abcs_chapters": [
-          "H: Hands On",
-          "F: Feedback"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.8962,
@@ -389,10 +311,6 @@
       },
       "mentions_patch_or_version": {
         "kind": "binary",
-        "abcs_chapters": [
-          "K: Knowledge",
-          "N: Norms"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.8524,
@@ -410,10 +328,6 @@
       },
       "challenges_or_debunks_claim": {
         "kind": "binary",
-        "abcs_chapters": [
-          "U: Undoing",
-          "C: Contrasting Cases"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.7566,
@@ -431,10 +345,6 @@
       },
       "shows_self_explanation_or_mechanism": {
         "kind": "binary",
-        "abcs_chapters": [
-          "S: Self-Explanation",
-          "E: Elaboration"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.5202,
@@ -452,10 +362,6 @@
       },
       "shows_transfer_or_innovation": {
         "kind": "binary",
-        "abcs_chapters": [
-          "K: Knowledge (Innovation)",
-          "G: Generation"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.7419,
@@ -473,9 +379,6 @@
       },
       "self_efficacy_valence": {
         "kind": "choice",
-        "abcs_chapters": [
-          "Y: Yes I Can"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.7132,
@@ -489,11 +392,6 @@
       },
       "collaborative_norm_signal": {
         "kind": "binary",
-        "abcs_chapters": [
-          "L: Listening and Sharing",
-          "N: Norms",
-          "B: Belonging"
-        ],
         "n_panel": 4252,
         "n_tri_model": 4252,
         "krippendorff_alpha": 0.7232,

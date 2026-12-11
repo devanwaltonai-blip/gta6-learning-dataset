@@ -1,5 +1,5 @@
-"""Learning-science coding rubric grounded in Schwartz, Tsang, & Blair (2016),
-'The ABCs of How We Learn: 26 Scientifically Proven Approaches, How They Work, and When to Use Them'.
+"""Learning-science coding rubric grounded in informal learning research
+'informal learning principles
 
 Defines 15 artifact-level dimensions (YouTube tutorials, Reddit guides/inquiries, TikTok tutorials)
 and 9 community-response dimensions (learner comments and nested peer replies).
@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Any
 
-RUBRIC_VERSION = "gta6_abcs_v1"
+RUBRIC_VERSION = "gta6_learning_v1"
 
 ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "is_informal_learning",
         "kind": "binary",
-        "abcs_chapters": ["P: Participation", "T: Teaching", "Q: Question Driven"],
+        "learning_constructs": ["P: Participation", "T: Teaching", "Q: Question Driven"],
         "instructions": (
             "Does this GTA 6 post or video genuinely involve informal learning around accomplishing a task, "
             "executing a glitch/exploit/workaround, understanding a game mechanic (such as registering restricted "
@@ -27,7 +27,7 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "glitch_domain",
         "kind": "choice",
-        "abcs_chapters": ["K: Knowledge", "P: Participation"],
+        "learning_constructs": ["K: Knowledge", "P: Participation"],
         "instructions": "Select the primary GTA 6 task or glitch domain addressed by this artifact.",
         "choices": {
             "unregisterable_vehicles": (
@@ -53,7 +53,7 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "artifact_role",
         "kind": "choice",
-        "abcs_chapters": ["T: Teaching", "W: Worked Examples", "Q: Question Driven", "U: Undoing"],
+        "learning_constructs": ["T: Teaching", "W: Worked Examples", "Q: Question Driven", "U: Undoing"],
         "instructions": "Select the primary informal-learning role of this post or video.",
         "choices": {
             "procedural_tutorial": (
@@ -76,9 +76,9 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "worked_example_quality",
         "kind": "score",
-        "abcs_chapters": ["W: Worked Examples", "O: Observation"],
+        "learning_constructs": ["W: Worked Examples", "O: Observation"],
         "instructions": (
-            "Rate the quality of the Worked Example / procedural demonstration (ABCs Ch. W & O): "
+            "Rate the quality of the Worked Example / procedural demonstration (learning-science Ch. W & O): "
             "How clearly and completely does the artifact break the procedure into reproducible, ordered steps "
             "with concrete preconditions (chapter, location, spawn cue, vehicle/tool, inputs)?"
         ),
@@ -92,7 +92,7 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "procedural_complexity",
         "kind": "score",
-        "abcs_chapters": ["D: Deliberate Practice", "H: Hands On"],
+        "learning_constructs": ["D: Deliberate Practice", "H: Hands On"],
         "instructions": (
             "Rate the operational complexity and brittleness of the target GTA 6 procedure itself "
             "(number of chained steps, timing/spatial precision, state-machine dependencies, RNG spawn conditions, or mission/chapter setups)."
@@ -107,10 +107,10 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "causal_mechanism_depth",
         "kind": "score",
-        "abcs_chapters": ["S: Self-Explanation", "E: Elaboration", "K: Knowledge (Efficiency vs. Innovation)"],
+        "learning_constructs": ["S: Self-Explanation", "E: Elaboration", "K: Knowledge (Efficiency vs. Innovation)"],
         "instructions": (
             "Rate how deeply the artifact explains WHY the glitch or game system behaves as it does under the hood "
-            "(ABCs Ch. S, E, K — supporting conceptual understanding and adaptive innovation rather than blind 'symbol pushing')."
+            "(learning-science Ch. S, E, K — supporting conceptual understanding and adaptive innovation rather than blind 'symbol pushing')."
         ),
         "levels": [
             "0: Pure blind recipe ('do X then Y') or no causal explanation of why it works or fails",
@@ -122,20 +122,20 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "contrasting_cases",
         "kind": "binary",
-        "abcs_chapters": ["C: Contrasting Cases"],
+        "learning_constructs": ["C: Contrasting Cases"],
         "instructions": (
             "Does the artifact explicitly compare two or more concrete cases so learners can discern a critical feature "
-            "(ABCs Ch. C — e.g., police truck WITH trailer vs. WITHOUT trailer, standard vs. advanced tracker, real vs. glitched cop car, "
+            "(learning-science Ch. C — e.g., police truck WITH trailer vs. WITHOUT trailer, standard vs. advanced tracker, real vs. glitched cop car, "
             "patched vs. unpatched behavior, Jason vs. Lucia, or method A vs. method B)?"
         ),
     },
     {
         "name": "just_in_time_scaffolding",
         "kind": "score",
-        "abcs_chapters": ["J: Just-in-Time Telling", "F: Feedback"],
+        "learning_constructs": ["J: Just-in-Time Telling", "F: Feedback"],
         "instructions": (
             "Rate how thoroughly the artifact anticipates learner bottlenecks/failure modes and supplies timely diagnostic "
-            "scaffolding (ABCs Ch. J & F — e.g., 'if it doesn't spawn, drive away and loop back', 'if you get blocked, finish Randy's mission first')."
+            "scaffolding (learning-science Ch. J & F — e.g., 'if it doesn't spawn, drive away and loop back', 'if you get blocked, finish Randy's mission first')."
         ),
         "levels": [
             "0: No anticipation of failure modes or troubleshooting advice",
@@ -147,10 +147,10 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "undoing_misconceptions",
         "kind": "score",
-        "abcs_chapters": ["U: Undoing"],
+        "learning_constructs": ["U: Undoing"],
         "instructions": (
             "To what extent does the artifact explicitly surface and correct a player misconception, false assumption, "
-            "or misleading tutorial claim (ABCs Ch. U — e.g., clarifying that a 'bugged' car actually requires Chapter 3 Keyless Cloner, "
+            "or misleading tutorial claim (learning-science Ch. U — e.g., clarifying that a 'bugged' car actually requires Chapter 3 Keyless Cloner, "
             "or correcting false claims about how glitched cop cars behave)?"
         ),
         "levels": [
@@ -162,19 +162,19 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "analogy_or_prior_knowledge",
         "kind": "binary",
-        "abcs_chapters": ["A: Analogy", "E: Elaboration"],
+        "learning_constructs": ["A: Analogy", "E: Elaboration"],
         "instructions": (
             "Does the artifact explicitly draw an analogy to another game (e.g., GTA 5, GTA Online, RDR2), "
-            "another in-game mechanic, or an everyday concept to help learners grasp the underlying principle (ABCs Ch. A & E)?"
+            "another in-game mechanic, or an everyday concept to help learners grasp the underlying principle (learning-science Ch. A & E)?"
         ),
     },
     {
         "name": "spatial_visual_structuring",
         "kind": "score",
-        "abcs_chapters": ["V: Visualization"],
+        "learning_constructs": ["V: Visualization"],
         "instructions": (
             "Rate how strongly the artifact structures spatial, locational, or sequential cues for the learner "
-            "(ABCs Ch. V — exact map landmarks/districts, visual alignment markers like garage lines, menu paths, or structured step/chapter organization)."
+            "(learning-science Ch. V — exact map landmarks/districts, visual alignment markers like garage lines, menu paths, or structured step/chapter organization)."
         ),
         "levels": [
             "0: No concrete spatial landmarks, visual cues, or structural signposting",
@@ -185,10 +185,10 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "extrinsic_hype_vs_mastery",
         "kind": "score",
-        "abcs_chapters": ["R: Reward", "X: eXcitement"],
+        "learning_constructs": ["R: Reward", "X: eXcitement"],
         "instructions": (
             "Rate how heavily the artifact relies on sensationalist clickbait, artificial urgency, or extrinsic reward hype "
-            "(ABCs Ch. R & X — e.g., 'INSANE UNLIMITED MONEY!! DO THIS BEFORE PATCHED!!') versus calm, mastery-oriented instruction."
+            "(learning-science Ch. R & X — e.g., 'INSANE UNLIMITED MONEY!! DO THIS BEFORE PATCHED!!') versus calm, mastery-oriented instruction."
         ),
         "levels": [
             "0: Calm, matter-of-fact, curiosity- or mastery-oriented framing",
@@ -200,9 +200,9 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "community_norms_epistemic",
         "kind": "score",
-        "abcs_chapters": ["N: Norms", "P: Participation", "B: Belonging"],
+        "learning_constructs": ["N: Norms", "P: Participation", "B: Belonging"],
         "instructions": (
-            "Rate the presence of constructive epistemic community norms (ABCs Ch. N & P): "
+            "Rate the presence of constructive epistemic community norms (learning-science Ch. N & P): "
             "crediting the original glitch founder, specifying exact patch/version/platform, warning about save-file/despawn/ban risks, "
             "or explicitly inviting peer replication and verification."
         ),
@@ -215,18 +215,18 @@ ARTIFACT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "adaptive_transfer_prompt",
         "kind": "binary",
-        "abcs_chapters": ["G: Generation", "K: Knowledge (Innovation)"],
+        "learning_constructs": ["G: Generation", "K: Knowledge (Innovation)"],
         "instructions": (
             "Does the artifact invite or show learners how to generalize, test variations, apply the glitch to other "
-            "vehicles/locations/scenarios, or adapt the principle beyond the single demonstrated target (ABCs Ch. G & K)?"
+            "vehicles/locations/scenarios, or adapt the principle beyond the single demonstrated target (learning-science Ch. G & K)?"
         ),
     },
     {
         "name": "self_efficacy_framing",
         "kind": "score",
-        "abcs_chapters": ["Y: Yes I Can"],
+        "learning_constructs": ["Y: Yes I Can"],
         "instructions": (
-            "Rate how actively the artifact supports learner persistence and self-efficacy (ABCs Ch. Y — "
+            "Rate how actively the artifact supports learner persistence and self-efficacy (learning-science Ch. Y — "
             "normalizing failed attempts or RNG retries, reassuring novices that tricky steps are doable, or celebrating mastery)."
         ),
         "levels": [
@@ -242,7 +242,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "learner_response_type",
         "kind": "choice",
-        "abcs_chapters": ["F: Feedback", "T: Teaching", "Q: Question Driven", "S: Self-Explanation", "U: Undoing", "L: Listening & Sharing"],
+        "learning_constructs": ["F: Feedback", "T: Teaching", "Q: Question Driven", "S: Self-Explanation", "U: Undoing", "L: Listening & Sharing"],
         "instructions": "Select the primary informal-learning or community response move made by this commenter.",
         "choices": {
             "replication_success": (
@@ -271,7 +271,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "provides_corrective_feedback",
         "kind": "binary",
-        "abcs_chapters": ["F: Feedback", "T: Teaching", "J: Just-in-Time Telling"],
+        "learning_constructs": ["F: Feedback", "T: Teaching", "J: Just-in-Time Telling"],
         "instructions": (
             "Does this comment provide actionable diagnostic, corrective, or clarifying information that helps other learners "
             "succeed, avoid a mistake, or fix a broken step?"
@@ -280,7 +280,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "reports_empirical_test",
         "kind": "binary",
-        "abcs_chapters": ["H: Hands On", "F: Feedback"],
+        "learning_constructs": ["H: Hands On", "F: Feedback"],
         "instructions": (
             "Does the commenter report firsthand empirical testing of the glitch or mechanic in their own playthrough "
             "(whether it succeeded, partially worked, or failed)?"
@@ -289,7 +289,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "mentions_patch_or_version",
         "kind": "binary",
-        "abcs_chapters": ["K: Knowledge", "N: Norms"],
+        "learning_constructs": ["K: Knowledge", "N: Norms"],
         "instructions": (
             "Does the comment explicitly mention a game patch/version number, hotfix/update status, platform (PS5/Xbox/PC), "
             "or story chapter/mission prerequisite?"
@@ -298,7 +298,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "challenges_or_debunks_claim",
         "kind": "binary",
-        "abcs_chapters": ["U: Undoing", "C: Contrasting Cases"],
+        "learning_constructs": ["U: Undoing", "C: Contrasting Cases"],
         "instructions": (
             "Does the commenter dispute, correct, debunk, or qualify a claim made in the tutorial/post "
             "(e.g., 'patched', 'clickbait', 'sirens don't move traffic like real cop cars', 'that's not a glitch')?"
@@ -307,7 +307,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "shows_self_explanation_or_mechanism",
         "kind": "binary",
-        "abcs_chapters": ["S: Self-Explanation", "E: Elaboration"],
+        "learning_constructs": ["S: Self-Explanation", "E: Elaboration"],
         "instructions": (
             "Does the commenter explain or hypothesize WHY a glitch, bug, spawn rule, or registration restriction works "
             "in terms of underlying game logic, engine state, or design rules?"
@@ -316,7 +316,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "shows_transfer_or_innovation",
         "kind": "binary",
-        "abcs_chapters": ["K: Knowledge (Innovation)", "G: Generation"],
+        "learning_constructs": ["K: Knowledge (Innovation)", "G: Generation"],
         "instructions": (
             "Does the commenter extend the technique to a new target (another blocked car, mission, save, or setup), "
             "combine glitches, or propose a creative workaround/adaptation?"
@@ -325,7 +325,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "self_efficacy_valence",
         "kind": "choice",
-        "abcs_chapters": ["Y: Yes I Can"],
+        "learning_constructs": ["Y: Yes I Can"],
         "instructions": "Classify the commenter's expressed task self-efficacy or emotional stance toward executing the procedure.",
         "choices": {
             "mastery_confident": "Expresses success, mastery, or confidence ('got it!', 'works every time', 'figured it out').",
@@ -337,7 +337,7 @@ COMMENT_QUESTIONS: list[dict[str, Any]] = [
     {
         "name": "collaborative_norm_signal",
         "kind": "binary",
-        "abcs_chapters": ["L: Listening and Sharing", "N: Norms", "B: Belonging"],
+        "learning_constructs": ["L: Listening and Sharing", "N: Norms", "B: Belonging"],
         "instructions": (
             "Does the commenter explicitly collaborate with or support the community — e.g., building on another commenter's tip, "
             "crediting a discoverer, warning others to save them time/loss, or expressing genuine gratitude for help?"

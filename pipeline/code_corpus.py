@@ -1,7 +1,7 @@
 """Stage 3: Resumable tri-model calibrated decision coding for GTA 6 artifacts and community comments.
 
 Uses Google Gemini Decision 1, OpenAI GPT-6 Luna Decisions, and TypeSafe Jev with
-the ABCs of How We Learn (2016) rubric in pipeline/rubric.py.
+the learning-science of How We Learn (2016) rubric in pipeline/rubric.py.
 
 Usage:
   python -u -m pipeline.code_corpus --mode artifacts --providers gemini openai typesafe
