@@ -6,6 +6,7 @@ authors:
   - family-names: "Walton"
     given-names: "Devan"
 version: "3.0.0"
+doi: "10.5281/zenodo.25077457"
 date-released: "2026-12-10"
 repository-code: "https://github.com/devanwaltonai-blip/gta6-learning-dataset"
 url: "https://devanwaltonai-blip.github.io/gta6-learning-dataset/"

@@ -1,5 +1,9 @@
 # Dataset Card: GTA 6 Informal Learning Dataset (`gta6-learning-dataset`, v3.0)
 
+- **Author:** Devan Walton
+- **DOI:** [10.5281/zenodo.25077457](https://doi.org/10.5281/zenodo.25077457)
+- **License:** CC-BY-4.0
+
 ## Summary
 
 This dataset documents how players informally teach, debug, fact-check, and adapt complex video-game glitches in **Grand Theft Auto VI (GTA 6)**—with a primary focus on **saving normally blocked or unregisterable vehicles** (police cruisers, sheriff trucks, monster trucks, Rhino tanks, military vehicles, locked street-racing cars) alongside car-registration rules, money-duplication glitches, god-mode/wall-breach exploits, and technical/speedrun breakdowns.
